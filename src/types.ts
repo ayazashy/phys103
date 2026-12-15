@@ -199,6 +199,7 @@ export interface ProgressState {
   dashboardTargetMode?: DashboardTargetMode;
   dashboardLastExamType?: ScopeId;
   dashboardLastCount?: number;
+  recentFinalsCount?: number;
   profile?: LearnerProfile;
   foundationRead?: Record<string, boolean>;
   skillStatus?: Record<string, SkillStudyStatus>;

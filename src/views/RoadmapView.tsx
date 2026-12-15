@@ -109,6 +109,29 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   const daysLeft = computeDaysLeft(profile?.examDate);
   const foundationReadMap = progress.foundationRead ?? {};
   const skillStatusMap = progress.skillStatus ?? {};
+  const finalExamsList = useMemo(
+    () => dataset.exams.filter((e) => e.examType === 'final'),
+    [dataset.exams]
+  );
+  const recentFinalsCount = Math.max(
+    1,
+    Math.min(Math.max(1, finalExamsList.length), progress.recentFinalsCount ?? 8)
+  );
+  const dynamicRecentBySkill = useMemo(() => {
+    const recentIds = new Set(finalExamsList.slice(0, recentFinalsCount).map((e) => e.id));
+    const qCounts: Record<string, number> = {};
+    const examSets: Record<string, Set<string>> = {};
+    for (const q of dataset.questions) {
+      if (q.examType === 'final' && recentIds.has(q.examId)) {
+        qCounts[q.skillId] = (qCounts[q.skillId] ?? 0) + 1;
+        if (!examSets[q.skillId]) examSets[q.skillId] = new Set();
+        examSets[q.skillId].add(q.examId);
+      }
+    }
+    const distinct: Record<string, number> = {};
+    for (const [sid, s] of Object.entries(examSets)) distinct[sid] = s.size;
+    return { qCounts, distinct };
+  }, [dataset.questions, finalExamsList, recentFinalsCount]);
   const readSkillsCount = useMemo(
     () => dataset.skills.filter((s) => foundationReadMap[s.id]).length,
     [dataset.skills, foundationReadMap]
@@ -701,7 +724,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                 <th className="px-2 py-2 text-center hidden sm:table-cell">النصفي 1</th>
                 <th className="px-2 py-2 text-center hidden sm:table-cell">النصفي 2</th>
                 <th className="px-2 py-2 text-center">النهائي</th>
-                <th className="px-2 py-2 text-center hidden md:table-cell">حديث ({dataset.meta.recentFinalCount})</th>
+                <th className="px-2 py-2 text-center hidden md:table-cell">حديث ({recentFinalsCount})</th>
                 <th className="px-2 py-2 text-center">الإتقان</th>
                 <th className="px-3 py-2 text-center"></th>
               </tr>
@@ -757,8 +780,8 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                       <span className="text-slate-400 text-[10px]"> ({sk.distinctFinals}/{dataset.meta.totalFinalExams})</span>
                     </td>
                     <td dir="ltr" className="px-2 py-2 text-center whitespace-nowrap font-mono hidden md:table-cell tabular-nums">
-                      <strong>{sk.recentFinalCount}</strong>
-                      <span className="text-slate-400 text-[10px]"> ({sk.distinctRecentFinals}/{dataset.meta.recentFinalCount})</span>
+                      <strong>{dynamicRecentBySkill.qCounts[sk.id] ?? 0}</strong>
+                      <span className="text-slate-400 text-[10px]"> ({dynamicRecentBySkill.distinct[sk.id] ?? 0}/{recentFinalsCount})</span>
                     </td>
                     <td dir="ltr" className="px-2 py-2 text-center font-mono text-slate-700 dark:text-slate-300 tabular-nums">
                       {targetTot > 0 ? `${solvedOk}/${targetTot}` : '—'}
@@ -768,12 +791,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                         <button
                           type="button"
                           data-skill-foundation={sk.id}
-                          onClick={() =>
-                            onOpenSkill(sk.id, {
-                              ...(targetTot > 0 ? openOpts : { examType: 'all' }),
-                              openFoundation: true,
-                            })
-                          }
+                          onClick={() => onOpenSkill(sk.id, { openFoundation: true })}
                           className={`px-2 py-1 rounded border text-[11px] font-bold cursor-pointer whitespace-nowrap ${
                             isRead
                               ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
@@ -784,8 +802,8 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                         </button>
                         <button
                           type="button"
-                          disabled={targetTot === 0 && sk.allCount === 0}
-                          onClick={() => onOpenSkill(sk.id, targetTot > 0 ? openOpts : { examType: 'all' })}
+                          disabled={sk.allCount === 0}
+                          onClick={() => onOpenSkill(sk.id)}
                           className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 disabled:opacity-40 text-white text-[11px] font-bold cursor-pointer whitespace-nowrap"
                         >
                           تدرب
@@ -913,12 +931,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                             </span>
                             <button
                               type="button"
-                              onClick={() =>
-                                onOpenSkill(sk.id, {
-                                  ...(skTot > 0 ? openOpts : { examType: 'all' }),
-                                  openFoundation: true,
-                                })
-                              }
+                              onClick={() => onOpenSkill(sk.id, { openFoundation: true })}
                               className={`px-2 py-0.5 rounded border text-[11px] font-bold cursor-pointer ${
                                 isRead
                                   ? 'border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
@@ -929,7 +942,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                             </button>
                             <button
                               type="button"
-                              onClick={() => onOpenSkill(sk.id, skTot > 0 ? openOpts : { examType: 'all' })}
+                              onClick={() => onOpenSkill(sk.id)}
                               className="px-2.5 py-0.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
                             >
                               تدرب

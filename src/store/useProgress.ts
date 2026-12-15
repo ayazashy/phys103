@@ -41,6 +41,7 @@ const DEFAULT_STATE: ProgressState = {
   dashboardTargetMode: 'all',
   dashboardLastExamType: 'final',
   dashboardLastCount: 8,
+  recentFinalsCount: 8,
   profile: DEFAULT_PROFILE,
   foundationRead: {},
   skillStatus: {},
@@ -102,6 +103,10 @@ function readInitialState(): ProgressState {
         typeof parsed.dashboardLastCount === 'number' && parsed.dashboardLastCount >= 1
           ? Math.round(parsed.dashboardLastCount)
           : 8,
+      recentFinalsCount:
+        typeof parsed.recentFinalsCount === 'number' && parsed.recentFinalsCount >= 1
+          ? Math.min(30, Math.round(parsed.recentFinalsCount))
+          : 8,
       profile: sanitizeProfile(parsed.profile),
       foundationRead:
         parsed.foundationRead && typeof parsed.foundationRead === 'object' ? parsed.foundationRead : {},
@@ -137,12 +142,24 @@ export function useProgress() {
     }));
   }, []);
 
-  const saveProfile = useCallback((nextProfile: LearnerProfile) => {
+  const saveProfile = useCallback((nextProfile: LearnerProfile, recentFinalsCount?: number) => {
     const clean = sanitizeProfile({ ...nextProfile, onboarded: true });
     setState((prev) => ({
       ...prev,
       profile: clean,
       dashboardTargetMode: clean.goalTarget,
+      recentFinalsCount:
+        typeof recentFinalsCount === 'number' && recentFinalsCount >= 1
+          ? Math.min(30, Math.round(recentFinalsCount))
+          : prev.recentFinalsCount ?? 8,
+    }));
+  }, []);
+
+  const setRecentFinalsCount = useCallback((count: number) => {
+    const clean = Math.max(1, Math.min(30, Math.round(count) || 8));
+    setState((prev) => ({
+      ...prev,
+      recentFinalsCount: clean,
     }));
   }, []);
 
@@ -293,6 +310,10 @@ export function useProgress() {
               typeof parsed.dashboardLastCount === 'number' && parsed.dashboardLastCount >= 1
                 ? Math.round(parsed.dashboardLastCount)
                 : 8,
+            recentFinalsCount:
+              typeof parsed.recentFinalsCount === 'number' && parsed.recentFinalsCount >= 1
+                ? Math.min(30, Math.round(parsed.recentFinalsCount))
+                : 8,
             profile: sanitizeProfile(parsed.profile),
             foundationRead:
               parsed.foundationRead && typeof parsed.foundationRead === 'object' ? parsed.foundationRead : {},
@@ -307,6 +328,10 @@ export function useProgress() {
         return {
           ...prev,
           profile: parsed.profile ? sanitizeProfile(parsed.profile) : prev.profile,
+          recentFinalsCount:
+            typeof parsed.recentFinalsCount === 'number' && parsed.recentFinalsCount >= 1
+              ? Math.min(30, Math.round(parsed.recentFinalsCount))
+              : prev.recentFinalsCount ?? 8,
           answers: { ...prev.answers, ...(parsed.answers || {}) },
           bookmarks: { ...prev.bookmarks, ...(parsed.bookmarks || {}) },
           foundationRead: { ...(prev.foundationRead || {}), ...(parsed.foundationRead || {}) },
@@ -334,6 +359,7 @@ export function useProgress() {
     state,
     toggleTheme,
     saveProfile,
+    setRecentFinalsCount,
     dismissOnboarding,
     recordAnswer,
     setLastQuestionId,

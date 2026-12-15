@@ -12,13 +12,33 @@
   }
 }
 
-/* Keep KaTeX strictly LTR and scrollable instead of clipping on narrow viewports */
+/* Keep KaTeX strictly LTR; never spawn scrollbars on inline math in stems or options */
+.math-inline {
+  display: inline;
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow: visible;
+}
+
+.math-inline .katex {
+  display: inline;
+  white-space: normal;
+  overflow: visible;
+  font-size: 1.02em;
+}
+
+.math-inline .katex .base {
+  display: inline-block;
+  margin-top: 0.05em;
+  margin-bottom: 0.05em;
+}
+
 .katex-display {
   direction: ltr;
   text-align: center;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.25rem 0;
+  padding: 0.35rem 0.25rem;
   margin: 0.35rem 0;
   max-width: 100%;
 }
@@ -26,5 +46,5 @@
 .katex {
   direction: ltr;
   unicode-bidi: isolate;
-  font-size: 1.03em;
+  font-size: 1.02em;
 }

@@ -29,7 +29,7 @@ export const LatexBlock: React.FC<{ tex: string; displayMode?: boolean; classNam
   return (
     <div
       dir="ltr"
-      className={`overflow-x-auto max-w-full ${className}`}
+      className={`max-w-full overflow-x-auto overflow-y-hidden py-0.5 ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -42,7 +42,7 @@ export const MathText: React.FC<MathTextProps> = ({ text, className = '', dir = 
   const tokens = text.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g);
 
   return (
-    <span dir={dir} className={`inline leading-relaxed ${className}`}>
+    <span dir={dir} className={`inline leading-relaxed break-words ${className}`}>
       {tokens.map((tok, idx) => {
         if (!tok) return null;
         if (tok.startsWith('$$') && tok.endsWith('$$') && tok.length > 4) {
@@ -51,7 +51,7 @@ export const MathText: React.FC<MathTextProps> = ({ text, className = '', dir = 
             <span
               key={idx}
               dir="ltr"
-              className="block my-1.5 overflow-x-auto max-w-full"
+              className="block my-1.5 max-w-full overflow-x-auto overflow-y-hidden"
               dangerouslySetInnerHTML={{ __html: renderKatexSafe(expr, true) }}
             />
           );
@@ -62,7 +62,7 @@ export const MathText: React.FC<MathTextProps> = ({ text, className = '', dir = 
             <span
               key={idx}
               dir="ltr"
-              className="inline-block align-middle max-w-full overflow-x-auto"
+              className="math-inline"
               dangerouslySetInnerHTML={{ __html: renderKatexSafe(expr, false) }}
             />
           );

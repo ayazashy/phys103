@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import type { LearnerGoalTarget, LearnerProfile } from '../types';
+import type { ExamInfo, LearnerGoalTarget, LearnerProfile } from '../types';
 import { todayLocalIso } from '../store/useProgress';
 
 interface GoalSetupModalProps {
   open: boolean;
   initialProfile?: LearnerProfile;
+  recentFinalsCount: number;
+  finalExams: ExamInfo[];
   isFirstRun: boolean;
-  onSave: (profile: LearnerProfile) => void;
+  onSave: (profile: LearnerProfile, recentFinalsCount: number) => void;
   onClose: () => void;
 }
 
@@ -30,16 +32,22 @@ function addDaysIso(days: number): string {
 export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
   open,
   initialProfile,
+  recentFinalsCount,
+  finalExams,
   isFirstRun,
   onSave,
   onClose,
 }) => {
+  const maxFinals = Math.max(1, finalExams.length);
   const [name, setName] = useState(initialProfile?.name ?? '');
   const [goalTarget, setGoalTarget] = useState<LearnerGoalTarget>(
     initialProfile?.goalTarget ?? 'final'
   );
   const [dailyGoal, setDailyGoal] = useState<number>(initialProfile?.dailyGoal ?? 15);
   const [examDate, setExamDate] = useState<string>(initialProfile?.examDate ?? '');
+  const [recentCount, setRecentCount] = useState<number>(
+    Math.max(1, Math.min(maxFinals, recentFinalsCount || 8))
+  );
   const [err, setErr] = useState('');
 
   useEffect(() => {
@@ -48,11 +56,18 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
       setGoalTarget(initialProfile?.goalTarget ?? 'final');
       setDailyGoal(initialProfile?.dailyGoal ?? 15);
       setExamDate(initialProfile?.examDate ?? '');
+      setRecentCount(Math.max(1, Math.min(maxFinals, recentFinalsCount || 8)));
       setErr('');
     }
-  }, [open, initialProfile]);
+  }, [open, initialProfile, recentFinalsCount, maxFinals]);
 
   if (!open) return null;
+
+  const selectedRecent = finalExams.slice(0, recentCount);
+  const rangeLabel =
+    selectedRecent.length > 1
+      ? `${selectedRecent[selectedRecent.length - 1].term} — ${selectedRecent[0].term}`
+      : selectedRecent[0]?.term ?? '';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,27 +76,30 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
       setErr('اكتب اسمك أولاً');
       return;
     }
-    onSave({
-      name: cleanName,
-      goalTarget,
-      examDate: examDate.trim(),
-      dailyGoal: Math.max(1, Math.min(100, Number(dailyGoal) || 15)),
-      onboarded: true,
-    });
+    onSave(
+      {
+        name: cleanName,
+        goalTarget,
+        examDate: examDate.trim(),
+        dailyGoal: Math.max(1, Math.min(100, Number(dailyGoal) || 15)),
+        onboarded: true,
+      },
+      Math.max(1, Math.min(maxFinals, Number(recentCount) || 8))
+    );
   };
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="إعداد الهدف"
+      aria-label="الإعدادات والهدف"
       data-goal-modal="true"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55"
     >
-      <div className="w-full max-w-md bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-700 rounded-md overflow-hidden">
+      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-700 rounded-md">
         <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
-            {isFirstRun ? 'بداية رحلتك · 103 فيز' : 'تعديل الهدف'}
+            {isFirstRun ? 'بداية رحلتك · 103 فيز' : 'الإعدادات والهدف'}
           </h2>
           <button
             type="button"
@@ -181,6 +199,57 @@ export const GoalSetupModal: React.FC<GoalSetupModalProps> = ({
                   if (!Number.isNaN(v)) setDailyGoal(Math.max(1, Math.min(100, v)));
                 }}
                 className="w-16 px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-center font-mono text-xs font-bold text-slate-900 dark:text-slate-100"
+              />
+            </div>
+          </div>
+
+          {/* Editable Recent Finals Count */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="learner-recent-finals" className="font-bold text-slate-700 dark:text-slate-200">
+                النهائيات الحديثة
+              </label>
+              <div className="flex items-center gap-1.5">
+                {rangeLabel && (
+                  <span dir="ltr" className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                    {rangeLabel}
+                  </span>
+                )}
+                <span className="font-mono font-bold text-rose-700 dark:text-rose-400 tabular-nums">
+                  آخر {recentCount}
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {[3, 5, 8, 10, 12]
+                .filter((n) => n <= maxFinals)
+                .map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    data-recent-preset={n}
+                    onClick={() => setRecentCount(n)}
+                    className={`flex-1 py-1.5 rounded border font-mono text-xs font-bold cursor-pointer ${
+                      recentCount === n
+                        ? 'bg-rose-700 text-white border-rose-700'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-400'
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+              <input
+                id="learner-recent-finals"
+                data-recent-finals-input="true"
+                type="number"
+                min={1}
+                max={maxFinals}
+                value={recentCount}
+                onChange={(e) => {
+                  const v = parseInt(e.target.value, 10);
+                  if (!Number.isNaN(v)) setRecentCount(Math.max(1, Math.min(maxFinals, v)));
+                }}
+                className="w-14 px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-center font-mono text-xs font-bold text-slate-900 dark:text-slate-100"
               />
             </div>
           </div>

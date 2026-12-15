@@ -124,6 +124,8 @@ export default function App() {
                 {
                   chapterId: sk?.chapterId ?? 'all',
                   skillId,
+                  examType: 'all',
+                  recency: 'all',
                   sortOrder: 'priority',
                 },
                 opts
@@ -148,6 +150,7 @@ export default function App() {
             onMarkFoundationRead={markFoundationRead}
             onSetSkillStatus={setSkillStatus}
             onSetSkillNote={setSkillNote}
+            onOpenSettings={() => setGoalModalOpen(true)}
           />
         ) : activeTab === 'exams' ? (
           <ExamsView
@@ -163,9 +166,11 @@ export default function App() {
       <GoalSetupModal
         open={Boolean(dataset) && (goalModalOpen || isFirstRun)}
         initialProfile={progress.profile}
+        recentFinalsCount={progress.recentFinalsCount ?? 8}
+        finalExams={dataset ? dataset.exams.filter((e) => e.examType === 'final') : []}
         isFirstRun={isFirstRun && !goalModalOpen}
-        onSave={(nextProfile) => {
-          saveProfile(nextProfile);
+        onSave={(nextProfile, nextRecentCount) => {
+          saveProfile(nextProfile, nextRecentCount);
           setGoalModalOpen(false);
         }}
         onClose={() => {
