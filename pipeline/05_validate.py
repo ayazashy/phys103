@@ -31,6 +31,7 @@ OPT_BLEED_RE = re.compile(r"(?:\b(?:what is|find the|calculate the|determine the
 
 TRUSTED_KEY_SOURCES = {
     "official_key_pdf",
+    "official_key_verified",
     "highlight_yellow",
     "red_text",
     "yellow_highlight",

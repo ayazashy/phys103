@@ -419,6 +419,100 @@ def main() -> None:
                 stats["deduped"] += before - len(doc["questions"])
                 atomic_write_json(qfile, doc)
 
+    # 5. Apply explicit verified manual repairs (pipeline/manual_repairs.json) across ALL exams
+    manual_path = PIPELINE_DIR / "manual_repairs.json"
+    if manual_path.exists():
+        manual_list = load_json(manual_path, [])
+        if isinstance(manual_list, dict):
+            manual_list = manual_list.get("repairs", [])
+        manual_by_exam: dict[str, list[dict]] = {}
+        for item in manual_list:
+            manual_by_exam.setdefault(item["examId"], []).append(item)
+        for eid, mlist in manual_by_exam.items():
+            qfile = PARSED_DIR / f"{eid}.questions.json"
+            doc = load_json(qfile, {})
+            if not doc:
+                continue
+            by_id = {q["id"]: q for q in doc.get("questions", [])}
+            exam_consts = doc.get("constants", [])
+            for q_raw in mlist:
+                qid = q_raw.get("id") or f"{eid}_q{int(q_raw['qNumber'])}"
+                ex_q = by_id.get(qid)
+                # Preserve existing stem/options/page if repair only updates answer key or specific fields
+                merged_raw = {**(ex_q or {}), **q_raw, "id": qid}
+                if "page" not in q_raw and ex_q and ex_q.get("sourcePage"):
+                    merged_raw["page"] = ex_q["sourcePage"]
+                norm = normalize_question_record(postproc, parse_mod, manifest_by_id, merged_raw, ex_q, exam_consts, stats)
+                by_id[qid] = norm
+                stats["manual_repairs"] = stats.get("manual_repairs", 0) + 1
+            doc["questions"] = sorted(by_id.values(), key=lambda x: (x["qNumber"], x["id"]))
+            atomic_write_json(qfile, doc)
+
+    # 6. Deterministic Unicode, Arabic-gloss & OCR-hygiene pass across all parsed exams
+    ARABIC_GLOSS_FIXES = {
+        "٠٠٢ ةرود ﻲﻓ ﺔﻘﯿﻗﺪﻟا": "200 دورة في الدقيقة",
+        "ﻣﺴﺎر ﺑﯿﻀﺎوي": "مسار بيضاوي",
+        "ﺑﯿﻀﺎوي ﺳﺒﺎق ﻀﻤﺎرﻣ": "مضمار سباق بيضاوي",
+        "ﻧﻘﻄﺔ رﺻﺪ ﻟﻠﺴﺮﻋﺎت اﻟﻤﺨﺎﻟﻔﺔ": "نقطة رصد للسرعات المخالفة",
+        "ﻋﻤﻖ ﺑﺌﺮ": "عمق بئر",
+        "ﺑﺪون اﻧﺰﻻق": "بدون انزلاق",
+        "ارﺟﻮﺣﺔ ": "أرجوحة",
+        "ارﺟﻮﺣﺔ": "أرجوحة",
+        " ﺗﺴﺮب اﻟﻤﻘﻄﻮرة اﻟﺮﻣﻞ": "تسرب المقطورة الرمل",
+        "ﺗﺴﺮب اﻟﻤﻘﻄﻮرة اﻟﺮﻣﻞ": "تسرب المقطورة الرمل",
+    }
+    import re as _re
+    import unicodedata as _ud
+
+    def _clean_text(s: str, qnum: int | None = None) -> str:
+        if not s:
+            return s
+        for bad, good in ARABIC_GLOSS_FIXES.items():
+            if bad in s:
+                s = s.replace(bad, good)
+        # Normalize presentation forms, math alphanumerics, ligatures, weird spaces
+        out_chars = []
+        for ch in s:
+            o = ord(ch)
+            if 0x1D400 <= o <= 0x1D7FF or 0xFB50 <= o <= 0xFEFF or ch in ("\ufb01", "\ufb02", "\u2000", "\u2001", "\u2002", "\u2003", "\u00a0"):
+                out_chars.append(_ud.normalize("NFKC", ch))
+            elif ch == "◦":
+                out_chars.append("°")
+            elif ch == "ν":
+                out_chars.append("v")
+            else:
+                out_chars.append(ch)
+        s = "".join(out_chars)
+        s = s.replace("ismost", "is most").replace("Ifthe", "If the").replace("Thesports", "The sports")
+        # Only replace bare m/s2 outside $...$ spans to avoid nested math delimiters
+        parts = _re.split(r"(\$[^$]*\$)", s)
+        for pi in range(0, len(parts), 2):
+            parts[pi] = _re.sub(r"\bm/s2\b", r"$\\text{m/s}^2$", parts[pi])
+            parts[pi] = _re.sub(r"\bm/s3\b", r"$\\text{m/s}^3$", parts[pi])
+        s = "".join(parts)
+        if qnum is not None:
+            s = _re.sub(rf"^\s*{qnum}\s*[\-\.\)]\s+", "", s)
+        return s.strip()
+
+    cleaned_files = 0
+    for qfile in sorted(PARSED_DIR.glob("*.questions.json")):
+        doc = load_json(qfile, {})
+        changed = False
+        for q in doc.get("questions", []):
+            ns = _clean_text(q.get("stem", ""), q.get("qNumber"))
+            if ns != q.get("stem", ""):
+                q["stem"] = ns
+                changed = True
+            for o in q.get("options", []):
+                nt = _clean_text(o.get("text", ""), None)
+                if nt != o.get("text", ""):
+                    o["text"] = nt
+                    changed = True
+        if changed:
+            atomic_write_json(qfile, doc)
+            cleaned_files += 1
+    stats["hygiene_cleaned_exams"] = cleaned_files
+
     print("[patches] done:", stats)
 
 

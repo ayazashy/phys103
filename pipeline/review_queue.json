@@ -224,47 +224,6 @@
       ]
     },
     {
-      "id": "mid1_46-1_q5",
-      "examId": "mid1_46-1",
-      "examType": "mid1",
-      "term": "1446-1",
-      "qNumber": 5,
-      "kind": "mcq",
-      "stem": "Under which of the following conditions is the magnitude of the average velocity of a particle moving in one dimension smaller than the average speed over some time interval:",
-      "stemFigures": [],
-      "options": [
-        {
-          "key": "A",
-          "text": "A particle moves in the +x direction without reversing"
-        },
-        {
-          "key": "B",
-          "text": "There are no conditions for which this is true"
-        },
-        {
-          "key": "C",
-          "text": "A particle moves in the -x direction without reversing"
-        },
-        {
-          "key": "D",
-          "text": "A particle moves in the +x direction and then reverses the direction of its motion"
-        }
-      ],
-      "correctOption": null,
-      "answerSource": "unverified_ambiguous_red_text",
-      "hasHandwriting": false,
-      "hasGarbledMath": true,
-      "chapterId": "ch1",
-      "chapterConfidence": "medium",
-      "constants": [],
-      "sourcePage": 3,
-      "visualNote": "Both options B and D are printed in red text on the page (physically D is correct).",
-      "quarantineReasons": [
-        "garbled_math_needs_uocr",
-        "unverified_answer_key:unverified_ambiguous_red_text"
-      ]
-    },
-    {
       "id": "final_42-1_q26",
       "examId": "final_42-1",
       "examType": "final",
@@ -309,50 +268,45 @@
       ]
     },
     {
-      "id": "final_40-2_q27",
-      "examId": "final_40-2",
-      "examType": "final",
-      "term": "1440-2",
-      "qNumber": 27,
+      "id": "mid2_41-1_q2",
+      "examId": "mid2_41-1",
+      "examType": "mid2",
+      "term": "1441-1",
+      "qNumber": 2,
       "kind": "mcq",
-      "stem": "27 A boy and his cat sit on a seesaw (ارجوحة). The cat has a mass of 2 kg and sits 2 m from the center of rotation. If the boy has a mass of 15 kg, where should he sit so that the seesaw will balance? A",
-      "stemFigures": [
-        "/figures/final_40-2/p4_1.webp"
-      ],
+      "stem": "Three forces act on an object given by $F_1 = (5.00\\mathbf{i} + 12.00\\mathbf{j})\\text{ N}$, $F_2 = (-3.00 - 8.00\\mathbf{j})\\text{ N}$ and $F_3 = (-21\\mathbf{i})\\text{ N}$. The object experiences an acceleration $3\\text{ m/s}^2$. What is the direction of acceleration? And what is the mass of the object?",
+      "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "0.27 m"
+          "text": "$5.2\\text{ kg}, -34.7^\\circ$"
         },
         {
           "key": "B",
-          "text": "0.44 m"
+          "text": "$21\\text{ kg}, 25.4^\\circ$"
         },
         {
           "key": "C",
-          "text": "0.17 m 5"
+          "text": "$7\\text{ kg}, 25.4^\\circ$"
         },
         {
           "key": "D",
-          "text": "0.64 m"
-        },
-        {
-          "key": "E",
-          "text": "0.36 m"
+          "text": "$7\\text{ kg}, -25.4^\\circ$"
         }
       ],
       "correctOption": null,
-      "answerSource": "missing",
+      "answerSource": "unverified_unverified_typo",
       "hasHandwriting": false,
-      "hasGarbledMath": false,
-      "chapterId": "ch11",
-      "chapterConfidence": "high",
-      "constants": [
-        "Take g = 9.8 ms-2 where ever needed"
-      ],
-      "sourcePage": 4,
+      "hasGarbledMath": true,
+      "chapterId": "ch5",
+      "chapterConfidence": "low",
+      "constants": [],
+      "sourcePage": 1,
+      "noDiagramInPdf": true,
+      "solutionNote": "Printed exam typo: $F_2$ omits $\\mathbf{i}$ on $-3.00$, and even reading $F_2 = (-3.00\\mathbf{i} - 8.00\\mathbf{j})\\text{ N}$ gives $\\mathbf{F}_{\\text{net}} = (5 - 3 - 21)\\mathbf{i} + (12 - 8)\\mathbf{j} = (-19\\mathbf{i} + 4\\mathbf{j})\\text{ N}$, so $|\\mathbf{F}_{\\text{net}}| = \\sqrt{377} = 19.42\\text{ N}$, $m = F/a = 6.47\\text{ kg}$, and $\\theta = \\operatorname{atan2}(4, -19) = 168.1^\\circ$ (or $-11.9^\\circ$), matching none of the options. Yellow box reads 'd' ($7\\text{ kg}, -25.4^\\circ$), which would require $|F_y| = 9\\text{ N}$ with $F_x = -19\\text{ N}$ ($\\sqrt{19^2 + 9^2}/3 = 7.01\\text{ kg}$, $\\tan^{-1}(-9/19) = -25.35^\\circ$).",
       "quarantineReasons": [
-        "unverified_answer_key:missing"
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified_typo"
       ]
     },
     {
@@ -815,7 +769,7 @@
         }
       ],
       "correctOption": null,
-      "answerSource": "unverified_page1_key_table",
+      "answerSource": "unverified_unverified_typo",
       "hasHandwriting": false,
       "hasGarbledMath": true,
       "chapterId": "ch1",
@@ -824,7 +778,7 @@
         "$g = 9.8\\text{ m/s}^2$"
       ],
       "sourcePage": 5,
-      "visualNote": "Stem starts at bottom of page 4 and continues at top of page 5 alongside the diagram. All five option expressions (a–e) failed to print on the scanned paper (only labels a)–e) appear); left empty to avoid hallucination.",
+      "solutionNote": "Unrecoverable from source PDF: on page 5, all five option expressions (a–e) failed to print on the scanned paper—only the labels a)–e) appear (with a) circled and page-1 key table listing a). From first-principles physics using the existing diagram (/figures/final_36-2/p5_q23_1.webp), $I_z = 2Ma^2 + 2mb^2$ and $K_R = \\frac{1}{2}I_z\\omega^2 = (Ma^2 + mb^2)\\omega^2$, but the printed distractors are completely absent so status must remain unverified.",
       "quarantineReasons": [
         "empty_option:A",
         "empty_option:B",
@@ -832,7 +786,54 @@
         "empty_option:D",
         "empty_option:E",
         "garbled_math_needs_uocr",
-        "unverified_answer_key:unverified_page1_key_table"
+        "unverified_answer_key:unverified_unverified_typo"
+      ]
+    },
+    {
+      "id": "final_36-1_q23",
+      "examId": "final_36-1",
+      "examType": "final",
+      "term": "1435-1436-1",
+      "qNumber": 23,
+      "kind": "mcq",
+      "stem": "A cord of $1\\text{ m}$ length suspends vertically a wooden block of mass $999\\text{ g}$. A $1\\text{ g}$ bullet travelling horizontally hits the block. If the bullet stays inside the block and the cord moves up, making a maximum angle of $60^\\circ$ to the vertical what was the speed of the bullet.",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$100\\text{ m/s}$"
+        },
+        {
+          "key": "B",
+          "text": "$254\\text{ m/s}$"
+        },
+        {
+          "key": "C",
+          "text": "$316\\text{ m/s}$"
+        },
+        {
+          "key": "D",
+          "text": "$557/\\text{s}$"
+        },
+        {
+          "key": "E",
+          "text": "$210\\text{ m/s}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified_typo",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch9",
+      "chapterConfidence": "low",
+      "constants": [
+        "$g = 9.8\\text{ m/s}^2$"
+      ],
+      "sourcePage": 4,
+      "solutionNote": "Ballistic pendulum (verified on page_0004.jpg): m_b = 1 g, m_w = 999 g, L = 1 m, theta = 60 deg. h = L(1 - cos 60 deg) = 0.5 m; v_after = sqrt(2gh) = 3.13 m/s (3.16 m/s for g=10). v_bullet = ((m_b+m_w)/m_b) v_after = 1000 * 3.13 = 3130 m/s (3162 m/s for g=10). None of options A-E (100, 254, 316, 557, 210 m/s) matches; genuine exam typo.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified_typo"
       ]
     },
     {

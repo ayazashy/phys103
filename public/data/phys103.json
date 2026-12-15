@@ -1,10 +1,13 @@
 {
   "meta": {
     "totalQuestions": 1044,
+    "totalExpectedQuestions": 1067,
+    "totalMissingQuestions": 23,
+    "completeExamsCount": 42,
     "totalExams": 58,
     "totalSkills": 35,
-    "totalMid1Questions": 332,
-    "totalMid2Questions": 246,
+    "totalMid1Questions": 333,
+    "totalMid2Questions": 245,
     "totalFinalQuestions": 466,
     "totalMid1Exams": 23,
     "totalMid2Exams": 17,
@@ -12,8 +15,8 @@
     "recentFinalCount": 8,
     "recentMid1Count": 8,
     "recentMid2Count": 8,
-    "totalRepeats": 148,
-    "totalFigures": 269,
+    "totalRepeats": 154,
+    "totalFigures": 272,
     "chaptersCovered": 10,
     "archiveTotalPdfs": 61
   },
@@ -92,7 +95,7 @@
         "S1.2"
       ],
       "questionCount": 27,
-      "repeatQuestionCount": 2,
+      "repeatQuestionCount": 4,
       "mid1Count": 20,
       "mid2Count": 0,
       "finalCount": 7
@@ -133,9 +136,9 @@
         "S2.3",
         "S2.4"
       ],
-      "questionCount": 189,
-      "repeatQuestionCount": 30,
-      "mid1Count": 123,
+      "questionCount": 191,
+      "repeatQuestionCount": 32,
+      "mid1Count": 125,
       "mid2Count": 0,
       "finalCount": 66
     },
@@ -200,9 +203,9 @@
         "S4.3",
         "S4.4"
       ],
-      "questionCount": 143,
+      "questionCount": 142,
       "repeatQuestionCount": 19,
-      "mid1Count": 93,
+      "mid1Count": 92,
       "mid2Count": 3,
       "finalCount": 47
     },
@@ -239,10 +242,10 @@
         "S5.4",
         "S5.5"
       ],
-      "questionCount": 185,
+      "questionCount": 183,
       "repeatQuestionCount": 21,
       "mid1Count": 25,
-      "mid2Count": 83,
+      "mid2Count": 81,
       "finalCount": 77
     },
     {
@@ -271,10 +274,10 @@
         "S6.1",
         "S6.2"
       ],
-      "questionCount": 56,
+      "questionCount": 57,
       "repeatQuestionCount": 6,
       "mid1Count": 3,
-      "mid2Count": 32,
+      "mid2Count": 33,
       "finalCount": 21
     },
     {
@@ -376,11 +379,11 @@
         "S9.3",
         "S9.4"
       ],
-      "questionCount": 81,
+      "questionCount": 80,
       "repeatQuestionCount": 17,
       "mid1Count": 0,
       "mid2Count": 13,
-      "finalCount": 68
+      "finalCount": 67
     },
     {
       "id": "ch10",
@@ -414,11 +417,11 @@
         "S10.3",
         "S10.4"
       ],
-      "questionCount": 58,
-      "repeatQuestionCount": 11,
+      "questionCount": 59,
+      "repeatQuestionCount": 13,
       "mid1Count": 0,
       "mid2Count": 0,
-      "finalCount": 58
+      "finalCount": 59
     }
   ],
   "skills": [
@@ -476,14 +479,14 @@
       "formulas": [
         "\\bar{v}_x = \\frac{x_f - x_i}{\\Delta t},\\qquad \\bar{v}_{\\text{speed}} = \\frac{d_{\\text{total}}}{\\Delta t}"
       ],
-      "allCount": 18,
-      "mid1Count": 11,
+      "allCount": 19,
+      "mid1Count": 12,
       "mid2Count": 0,
       "finalCount": 7,
       "distinctFinals": 6,
       "recentFinalCount": 5,
       "distinctRecentFinals": 4,
-      "recentMid1Count": 4,
+      "recentMid1Count": 5,
       "recentMid2Count": 0,
       "finalTier": 3,
       "finalRank": 21
@@ -520,14 +523,14 @@
       "formulas": [
         "v = v_0 + a t,\\qquad x - x_0 = v_0 t + \\frac{1}{2}a t^2,\\qquad v^2 = v_0^2 + 2a(x - x_0)"
       ],
-      "allCount": 91,
-      "mid1Count": 58,
+      "allCount": 92,
+      "mid1Count": 59,
       "mid2Count": 0,
       "finalCount": 33,
       "distinctFinals": 15,
       "recentFinalCount": 11,
       "distinctRecentFinals": 6,
-      "recentMid1Count": 24,
+      "recentMid1Count": 25,
       "recentMid2Count": 0,
       "finalTier": 1,
       "finalRank": 3
@@ -630,14 +633,14 @@
       "formulas": [
         "\\vec{v}(t) = \\vec{v}_0 + \\vec{a}t,\\qquad \\vec{r}(t) = \\vec{r}_0 + \\vec{v}_0 t + \\frac{1}{2}\\vec{a}t^2"
       ],
-      "allCount": 29,
-      "mid1Count": 18,
+      "allCount": 28,
+      "mid1Count": 17,
       "mid2Count": 0,
       "finalCount": 11,
       "distinctFinals": 11,
       "recentFinalCount": 2,
       "distinctRecentFinals": 2,
-      "recentMid1Count": 6,
+      "recentMid1Count": 5,
       "recentMid2Count": 0,
       "finalTier": 2,
       "finalRank": 19
@@ -718,15 +721,15 @@
       "formulas": [
         "\\sum \\vec{F} = m\\vec{a},\\qquad \\vec{F}_{12} = -\\vec{F}_{21}"
       ],
-      "allCount": 40,
+      "allCount": 39,
       "mid1Count": 4,
-      "mid2Count": 12,
+      "mid2Count": 11,
       "finalCount": 24,
       "distinctFinals": 15,
       "recentFinalCount": 11,
       "distinctRecentFinals": 7,
       "recentMid1Count": 2,
-      "recentMid2Count": 7,
+      "recentMid2Count": 6,
       "finalTier": 1,
       "finalRank": 7
     },
@@ -806,15 +809,15 @@
       "formulas": [
         "f_{s,\\max} = \\mu_s n,\\qquad f_k = \\mu_k n,\\qquad \\sum F = m a"
       ],
-      "allCount": 81,
+      "allCount": 80,
       "mid1Count": 8,
-      "mid2Count": 40,
+      "mid2Count": 39,
       "finalCount": 33,
       "distinctFinals": 14,
       "recentFinalCount": 20,
       "distinctRecentFinals": 7,
       "recentMid1Count": 1,
-      "recentMid2Count": 23,
+      "recentMid2Count": 22,
       "finalTier": 1,
       "finalRank": 2
     },
@@ -828,15 +831,15 @@
       "formulas": [
         "v_{\\max} = \\sqrt{\\mu_s g r},\\qquad \\tan\\theta = \\frac{v^2}{r g},\\qquad F_c = \\frac{m v^2}{r}"
       ],
-      "allCount": 42,
+      "allCount": 43,
       "mid1Count": 3,
-      "mid2Count": 27,
+      "mid2Count": 28,
       "finalCount": 12,
       "distinctFinals": 10,
       "recentFinalCount": 8,
       "distinctRecentFinals": 6,
       "recentMid1Count": 0,
-      "recentMid2Count": 15,
+      "recentMid2Count": 16,
       "finalTier": 2,
       "finalRank": 15
     },
@@ -926,7 +929,7 @@
       "recentMid1Count": 0,
       "recentMid2Count": 10,
       "finalTier": 2,
-      "finalRank": 11
+      "finalRank": 12
     },
     {
       "id": "S7.4",
@@ -970,7 +973,7 @@
       "recentMid1Count": 0,
       "recentMid2Count": 9,
       "finalTier": 2,
-      "finalRank": 12
+      "finalRank": 13
     },
     {
       "id": "S8.2",
@@ -1026,10 +1029,10 @@
       "formulas": [
         "\\vec{p} = m\\vec{v},\\qquad \\vec{I} = \\Delta\\vec{p} = \\vec{F}_{\\text{avg}}\\Delta t,\\qquad K = \\frac{p^2}{2m}"
       ],
-      "allCount": 56,
+      "allCount": 55,
       "mid1Count": 0,
       "mid2Count": 9,
-      "finalCount": 47,
+      "finalCount": 46,
       "distinctFinals": 16,
       "recentFinalCount": 22,
       "distinctRecentFinals": 7,
@@ -1158,17 +1161,17 @@
       "formulas": [
         "\\tau = r F \\sin\\phi = |\\vec{r}\\times\\vec{F}|,\\qquad \\sum \\tau = 0"
       ],
-      "allCount": 16,
+      "allCount": 17,
       "mid1Count": 0,
       "mid2Count": 0,
-      "finalCount": 16,
-      "distinctFinals": 11,
+      "finalCount": 17,
+      "distinctFinals": 12,
       "recentFinalCount": 6,
       "distinctRecentFinals": 4,
       "recentMid1Count": 0,
       "recentMid2Count": 0,
       "finalTier": 2,
-      "finalRank": 13
+      "finalRank": 11
     },
     {
       "id": "S10.4",
@@ -1201,6 +1204,21 @@
       "titleAr": "1447-2 · النهائي",
       "titleEn": "1447-2 · Final",
       "questionCount": 24,
+      "expectedCount": 27,
+      "missingQuestions": [
+        {
+          "qNumber": 9,
+          "reasonAr": "خطأ بالنسخة"
+        },
+        {
+          "qNumber": 18,
+          "reasonAr": "خطأ بالنسخة"
+        },
+        {
+          "qNumber": 20,
+          "reasonAr": "خطأ بالنسخة"
+        }
+      ],
       "questionIds": [
         "final_47-2-final-103_q1",
         "final_47-2-final-103_q2",
@@ -1240,6 +1258,8 @@
       "titleAr": "1447-2 · النصفي 2",
       "titleEn": "1447-2 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_47-2-mid2-103_q1",
         "mid2_47-2-mid2-103_q2",
@@ -1270,6 +1290,8 @@
       "titleAr": "1447-2 · النصفي 1",
       "titleEn": "1447-2 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_47-2-mid1_q1",
         "mid1_47-2-mid1_q2",
@@ -1300,6 +1322,17 @@
       "titleAr": "1447-1 · النهائي",
       "titleEn": "1447-1 · Final",
       "questionCount": 25,
+      "expectedCount": 27,
+      "missingQuestions": [
+        {
+          "qNumber": 3,
+          "reasonAr": "خطأ بالنسخة"
+        },
+        {
+          "qNumber": 27,
+          "reasonAr": "ناقص بالمسح"
+        }
+      ],
       "questionIds": [
         "final_47-1_q1",
         "final_47-1_q2",
@@ -1340,6 +1373,8 @@
       "titleAr": "1447-1 · النصفي 2",
       "titleEn": "1447-1 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_47-1_q1",
         "mid2_47-1_q2",
@@ -1370,6 +1405,8 @@
       "titleAr": "1447-1 · النصفي 1",
       "titleEn": "1447-1 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_47-1_q1",
         "mid1_47-1_q2",
@@ -1400,6 +1437,8 @@
       "titleAr": "1446-2 · النصفي 2",
       "titleEn": "1446-2 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_46-2_q1",
         "mid2_46-2_q2",
@@ -1430,6 +1469,8 @@
       "titleAr": "1446-2 · النصفي 1",
       "titleEn": "1446-2 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_46-2_q1",
         "mid1_46-2_q2",
@@ -1458,6 +1499,8 @@
       "titleAr": "1446-1 · النهائي",
       "titleEn": "1446-1 · Final",
       "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_46-1_q1",
         "final_46-1_q2",
@@ -1500,6 +1543,8 @@
       "titleAr": "1446-1 · النصفي 2",
       "titleEn": "1446-1 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_46-1_q1",
         "mid2_46-1_q2",
@@ -1529,12 +1574,15 @@
       "term": "1446-1",
       "titleAr": "1446-1 · النصفي 1",
       "titleEn": "1446-1 · Midterm 1",
-      "questionCount": 14,
+      "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_46-1_q1",
         "mid1_46-1_q2",
         "mid1_46-1_q3",
         "mid1_46-1_q4",
+        "mid1_46-1_q5",
         "mid1_46-1_q6",
         "mid1_46-1_q7",
         "mid1_46-1_q8",
@@ -1557,6 +1605,8 @@
       "titleAr": "1445-2 · النصفي 2",
       "titleEn": "1445-2 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_45-2_q1",
         "mid2_45-2_q2",
@@ -1587,6 +1637,8 @@
       "titleAr": "1445-2 · النصفي 1",
       "titleEn": "1445-2 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_45-2_q1",
         "mid1_45-2_q2",
@@ -1604,7 +1656,7 @@
         "mid1_45-2_q14",
         "mid1_45-2_q15"
       ],
-      "isOfficialKey": true,
+      "isOfficialKey": false,
       "isRecent": true,
       "constants": []
     },
@@ -1615,6 +1667,8 @@
       "titleAr": "1445-1 · النهائي",
       "titleEn": "1445-1 · Final",
       "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_45-1_q1",
         "final_45-1_q2",
@@ -1657,6 +1711,8 @@
       "titleAr": "1445-1 · النصفي 2",
       "titleEn": "1445-1 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_45-1_q1",
         "mid2_45-1_q2",
@@ -1687,6 +1743,8 @@
       "titleAr": "1445-1 · النصفي 1",
       "titleEn": "1445-1 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_45-1_q1",
         "mid1_45-1_q2",
@@ -1717,6 +1775,8 @@
       "titleAr": "1444-3 · النصفي 1",
       "titleEn": "1444-3 · Midterm 1",
       "questionCount": 20,
+      "expectedCount": 20,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_44-3_q1",
         "mid1_44-3_q2",
@@ -1750,6 +1810,8 @@
       "titleAr": "1444-1 · النهائي",
       "titleEn": "1444-1 · Final",
       "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_44-1_q1",
         "final_44-1_q2",
@@ -1792,6 +1854,8 @@
       "titleAr": "1444-1 · النصفي 1",
       "titleEn": "1444-1 · Midterm 1",
       "questionCount": 20,
+      "expectedCount": 20,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_44-1_q1",
         "mid1_44-1_q2",
@@ -1827,6 +1891,8 @@
       "titleAr": "1443-2 · النهائي",
       "titleEn": "1443-2 · Final",
       "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_43-2_q1",
         "final_43-2_q2",
@@ -1869,6 +1935,8 @@
       "titleAr": "1443-1 · النهائي",
       "titleEn": "1443-1 · Final",
       "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_43-1_q1",
         "final_43-1_q2",
@@ -1911,6 +1979,8 @@
       "titleAr": "1443-1 · النصفي 1",
       "titleEn": "1443-1 · Midterm 1",
       "questionCount": 20,
+      "expectedCount": 20,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_43-1_q1",
         "mid1_43-1_q2",
@@ -1946,6 +2016,8 @@
       "titleAr": "1442-2 · النصفي 1",
       "titleEn": "1442-2 · Midterm 1",
       "questionCount": 20,
+      "expectedCount": 20,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_42-2_q1",
         "mid1_42-2_q2",
@@ -1981,6 +2053,13 @@
       "titleAr": "1442-1 · النهائي",
       "titleEn": "1442-1 · Final",
       "questionCount": 26,
+      "expectedCount": 27,
+      "missingQuestions": [
+        {
+          "qNumber": 26,
+          "reasonAr": "خطأ بالنسخة"
+        }
+      ],
       "questionIds": [
         "final_42-1_q1",
         "final_42-1_q2",
@@ -2022,6 +2101,8 @@
       "titleAr": "1442-1 · النصفي 1",
       "titleEn": "1442-1 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_42-1_q1",
         "mid1_42-1_q2",
@@ -2051,10 +2132,16 @@
       "term": "1441-1",
       "titleAr": "1441-1 · النصفي 2",
       "titleEn": "1441-1 · Midterm 2",
-      "questionCount": 15,
+      "questionCount": 14,
+      "expectedCount": 15,
+      "missingQuestions": [
+        {
+          "qNumber": 2,
+          "reasonAr": "خطأ بالنسخة"
+        }
+      ],
       "questionIds": [
         "mid2_41-1_q1",
-        "mid2_41-1_q2",
         "mid2_41-1_q3",
         "mid2_41-1_q4",
         "mid2_41-1_q5",
@@ -2080,6 +2167,8 @@
       "titleAr": "1441-1 · النصفي 1",
       "titleEn": "1441-1 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_41-1_q1",
         "mid1_41-1_q2",
@@ -2109,7 +2198,9 @@
       "term": "1440-2",
       "titleAr": "1440-2 · النهائي",
       "titleEn": "1440-2 · Final",
-      "questionCount": 26,
+      "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_40-2_q1",
         "final_40-2_q2",
@@ -2136,7 +2227,8 @@
         "final_40-2_q23",
         "final_40-2_q24",
         "final_40-2_q25",
-        "final_40-2_q26"
+        "final_40-2_q26",
+        "final_40-2_q27"
       ],
       "isOfficialKey": true,
       "isRecent": false,
@@ -2151,6 +2243,8 @@
       "titleAr": "1440-2 · النصفي 2",
       "titleEn": "1440-2 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_40-2_q1",
         "mid2_40-2_q2",
@@ -2181,6 +2275,8 @@
       "titleAr": "1440-2 · النصفي 1",
       "titleEn": "1440-2 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_40-2_q1",
         "mid1_40-2_q2",
@@ -2211,6 +2307,8 @@
       "titleAr": "1440-1 · النهائي",
       "titleEn": "1440-1 · Final",
       "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_40-1_q1",
         "final_40-1_q2",
@@ -2253,6 +2351,8 @@
       "titleAr": "1440-1 · النصفي 2",
       "titleEn": "1440-1 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_40-1_q1",
         "mid2_40-1_q2",
@@ -2283,6 +2383,17 @@
       "titleAr": "1440-1 · النصفي 1",
       "titleEn": "1440-1 · Midterm 1",
       "questionCount": 13,
+      "expectedCount": 15,
+      "missingQuestions": [
+        {
+          "qNumber": 4,
+          "reasonAr": "خطأ بالنسخة"
+        },
+        {
+          "qNumber": 10,
+          "reasonAr": "خطأ بالنسخة"
+        }
+      ],
       "questionIds": [
         "mid1_40-1_q1",
         "mid1_40-1_q2",
@@ -2309,6 +2420,8 @@
       "titleAr": "1439-2 · النهائي",
       "titleEn": "1439-2 · Final",
       "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_39-2_q1",
         "final_39-2_q2",
@@ -2351,6 +2464,8 @@
       "titleAr": "1438-S · النصفي 2",
       "titleEn": "1438-S · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_38-s_q1",
         "mid2_38-s_q2",
@@ -2381,6 +2496,17 @@
       "titleAr": "1438-1 · النصفي 2",
       "titleEn": "1438-1 · Midterm 2",
       "questionCount": 13,
+      "expectedCount": 15,
+      "missingQuestions": [
+        {
+          "qNumber": 1,
+          "reasonAr": "خطأ بالنسخة"
+        },
+        {
+          "qNumber": 11,
+          "reasonAr": "خطأ بالنسخة"
+        }
+      ],
       "questionIds": [
         "mid2_38-1_q2",
         "mid2_38-1_q3",
@@ -2409,6 +2535,17 @@
       "titleAr": "1438-1 · النصفي 1",
       "titleEn": "1438-1 · Midterm 1",
       "questionCount": 13,
+      "expectedCount": 15,
+      "missingQuestions": [
+        {
+          "qNumber": 2,
+          "reasonAr": "خطأ بالنسخة"
+        },
+        {
+          "qNumber": 6,
+          "reasonAr": "خطأ بالنسخة"
+        }
+      ],
       "questionIds": [
         "mid1_38-1_q1",
         "mid1_38-1_q3",
@@ -2437,6 +2574,17 @@
       "titleAr": "1437-2 · النهائي",
       "titleEn": "1437-2 · Final",
       "questionCount": 25,
+      "expectedCount": 27,
+      "missingQuestions": [
+        {
+          "qNumber": 13,
+          "reasonAr": "خطأ بالنسخة"
+        },
+        {
+          "qNumber": 20,
+          "reasonAr": "ناقص بالمسح"
+        }
+      ],
       "questionIds": [
         "final_37-2_q1",
         "final_37-2_q2",
@@ -2477,6 +2625,8 @@
       "titleAr": "1436-1437-2 · النصفي 2",
       "titleEn": "1436-1437-2 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_37-2_q1",
         "mid2_37-2_q2",
@@ -2507,6 +2657,13 @@
       "titleAr": "1437-1 · النهائي",
       "titleEn": "1437-1 · Final",
       "questionCount": 26,
+      "expectedCount": 27,
+      "missingQuestions": [
+        {
+          "qNumber": 16,
+          "reasonAr": "خطأ بالنسخة"
+        }
+      ],
       "questionIds": [
         "final_37-1_q1",
         "final_37-1_q2",
@@ -2548,6 +2705,8 @@
       "titleAr": "1435-1436-s · النهائي",
       "titleEn": "1435-1436-s · Final",
       "questionCount": 20,
+      "expectedCount": 20,
+      "missingQuestions": [],
       "questionIds": [
         "final_36-s_q1",
         "final_36-s_q2",
@@ -2583,6 +2742,8 @@
       "titleAr": "1435-1436-s · النصفي 1",
       "titleEn": "1435-1436-s · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_36-s_q1",
         "mid1_36-s_q2",
@@ -2613,6 +2774,13 @@
       "titleAr": "1435-1436-2 · النهائي",
       "titleEn": "1435-1436-2 · Final",
       "questionCount": 26,
+      "expectedCount": 27,
+      "missingQuestions": [
+        {
+          "qNumber": 23,
+          "reasonAr": "ناقص بالمسح"
+        }
+      ],
       "questionIds": [
         "final_36-2_q1",
         "final_36-2_q2",
@@ -2641,7 +2809,7 @@
         "final_36-2_q26",
         "final_36-2_q27"
       ],
-      "isOfficialKey": true,
+      "isOfficialKey": false,
       "isRecent": false,
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -2654,6 +2822,8 @@
       "titleAr": "1436-2 · النصفي 2",
       "titleEn": "1436-2 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_36-2_q1",
         "mid2_36-2_q2",
@@ -2684,6 +2854,8 @@
       "titleAr": "1436-2 · النصفي 1",
       "titleEn": "1436-2 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_36-2_q1",
         "mid1_36-2_q2",
@@ -2713,7 +2885,14 @@
       "term": "1435-1436-1",
       "titleAr": "1435-1436-1 · النهائي",
       "titleEn": "1435-1436-1 · Final",
-      "questionCount": 27,
+      "questionCount": 26,
+      "expectedCount": 27,
+      "missingQuestions": [
+        {
+          "qNumber": 23,
+          "reasonAr": "خطأ بالنسخة"
+        }
+      ],
       "questionIds": [
         "final_36-1_q1",
         "final_36-1_q2",
@@ -2737,13 +2916,12 @@
         "final_36-1_q20",
         "final_36-1_q21",
         "final_36-1_q22",
-        "final_36-1_q23",
         "final_36-1_q24",
         "final_36-1_q25",
         "final_36-1_q26",
         "final_36-1_q27"
       ],
-      "isOfficialKey": true,
+      "isOfficialKey": false,
       "isRecent": false,
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -2756,6 +2934,8 @@
       "titleAr": "1435-1436-1 · النصفي 2",
       "titleEn": "1435-1436-1 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_36-1_q1",
         "mid2_36-1_q2",
@@ -2786,6 +2966,8 @@
       "titleAr": "1435-1436-1 · النصفي 1",
       "titleEn": "1435-1436-1 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_36-1_q1",
         "mid1_36-1_q2",
@@ -2816,6 +2998,8 @@
       "titleAr": "1435-2 · النصفي 2",
       "titleEn": "1435-2 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_35-2_q1",
         "mid2_35-2_q2",
@@ -2846,6 +3030,8 @@
       "titleAr": "1434-1435-2 · النصفي 1",
       "titleEn": "1434-1435-2 · Midterm 1",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid1_35-2_q1",
         "mid1_35-2_q2",
@@ -2876,6 +3062,8 @@
       "titleAr": "1434-1435-1 · النهائي",
       "titleEn": "1434-1435-1 · Final",
       "questionCount": 25,
+      "expectedCount": 25,
+      "missingQuestions": [],
       "questionIds": [
         "final_35-1_q1",
         "final_35-1_q2",
@@ -2916,6 +3104,8 @@
       "titleAr": "1434-1435-1 · النصفي 2",
       "titleEn": "1434-1435-1 · Midterm 2",
       "questionCount": 15,
+      "expectedCount": 15,
+      "missingQuestions": [],
       "questionIds": [
         "mid2_35-1_q1",
         "mid2_35-1_q2",
@@ -2946,6 +3136,13 @@
       "titleAr": "1433-1434-2 · النصفي 2",
       "titleEn": "1433-1434-2 · Midterm 2",
       "questionCount": 8,
+      "expectedCount": 9,
+      "missingQuestions": [
+        {
+          "qNumber": 9,
+          "reasonAr": "مقالي"
+        }
+      ],
       "questionIds": [
         "mid2_34-2_q1",
         "mid2_34-2_q2",
@@ -2969,6 +3166,13 @@
       "titleAr": "1434-2 · النصفي 1",
       "titleEn": "1434-2 · Midterm 1",
       "questionCount": 8,
+      "expectedCount": 9,
+      "missingQuestions": [
+        {
+          "qNumber": 9,
+          "reasonAr": "مقالي"
+        }
+      ],
       "questionIds": [
         "mid1_34-2_q1",
         "mid1_34-2_q2",
@@ -2992,6 +3196,13 @@
       "titleAr": "1433-2 · النصفي 1",
       "titleEn": "1433-2 · Midterm 1",
       "questionCount": 8,
+      "expectedCount": 9,
+      "missingQuestions": [
+        {
+          "qNumber": 9,
+          "reasonAr": "مقالي"
+        }
+      ],
       "questionIds": [
         "mid1_33-2_q1",
         "mid1_33-2_q2",
@@ -3015,6 +3226,13 @@
       "titleAr": "1433-1 · النصفي 1",
       "titleEn": "1433-1 · Midterm 1",
       "questionCount": 8,
+      "expectedCount": 9,
+      "missingQuestions": [
+        {
+          "qNumber": 9,
+          "reasonAr": "مقالي"
+        }
+      ],
       "questionIds": [
         "mid1_33-1_q1",
         "mid1_33-1_q2",
@@ -3038,6 +3256,13 @@
       "titleAr": "1430-1 · النصفي 1",
       "titleEn": "1430-1 · Midterm 1",
       "questionCount": 8,
+      "expectedCount": 9,
+      "missingQuestions": [
+        {
+          "qNumber": 9,
+          "reasonAr": "مقالي"
+        }
+      ],
       "questionIds": [
         "mid1_30-1_q1",
         "mid1_30-1_q2",
@@ -3061,6 +3286,8 @@
       "titleAr": "نهائي سابق محلول",
       "titleEn": "Archived Final",
       "questionCount": 27,
+      "expectedCount": 27,
+      "missingQuestions": [],
       "questionIds": [
         "final_answer-past-final_q1",
         "final_answer-past-final_q2",
@@ -5044,19 +5271,19 @@
       "options": [
         {
           "key": "A",
-          "text": "15 𝑚"
+          "text": "15 m"
         },
         {
           "key": "B",
-          "text": "30 𝑚"
+          "text": "30 m"
         },
         {
           "key": "C",
-          "text": "45 𝑚"
+          "text": "45 m"
         },
         {
           "key": "D",
-          "text": "90 𝑚"
+          "text": "90 m"
         }
       ],
       "correctOption": "C",
@@ -5368,7 +5595,7 @@
       "section": "4.5",
       "isFinal": false,
       "isRecent": true,
-      "stem": "A car travels at constant speed along the curved path shown from above in Figure. Which vector best represents the car’s acceleration at position A? 3 4 A 2 1",
+      "stem": "A car travels at constant speed along the curved path shown from above in Figure. Which vector best represents the car’s acceleration at position A?",
       "stemFigures": [
         "/figures/mid1_47-2-mid1/p2_2.webp",
         "/figures/mid1_47-2-mid1/p2_3.webp",
@@ -7149,7 +7376,7 @@
       "section": "7.5–7.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "A block of mass 𝐌= 𝟐𝟎 𝐤𝐠 is moving to the right with a 400 J initial kinetic energy. It is pulled along a horizontal rough surface ( 𝝁𝒌 = 𝟎. 𝟐 ) with a constant force 𝐅= 𝟏𝟎𝟎 𝐍 at angle 𝜽= 𝟐𝟓°. Find the final speed of the block after a displacement of 10 m.",
+      "stem": "A block of mass M= 20 kg is moving to the right with a 400 J initial kinetic energy. It is pulled along a horizontal rough surface ( μk = 0. 2 ) with a constant force F= 100 N at angle θ= 25°. Find the final speed of the block after a displacement of 10 m.",
       "stemFigures": [
         "/figures/mid2_47-1/p3_3.webp"
       ],
@@ -7196,7 +7423,7 @@
       "section": "7.8",
       "isFinal": false,
       "isRecent": true,
-      "stem": "An elevator car inside a building has a mass of 1500 kg and is carrying passengers having a total mass of 500 kg. A constant friction force of 3000 N opposes its motion. What power must the elevator motor (placed above the elevator car at the top of the building) deliver to lift the elevator car when its speed is 2 m/s and with constant upward acceleration of 𝟏 𝐦/𝐬$^{𝟐}$?",
+      "stem": "An elevator car inside a building has a mass of 1500 kg and is carrying passengers having a total mass of 500 kg. A constant friction force of 3000 N opposes its motion. What power must the elevator motor (placed above the elevator car at the top of the building) deliver to lift the elevator car when its speed is 2 m/s and with constant upward acceleration of 1 m/s$^{2}$?",
       "stemFigures": [],
       "options": [
         {
@@ -8858,7 +9085,7 @@
       "section": "1.1, 1.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "If the change of position x of a train is given byx = 1 at2 +bt3 (where a is the acceleration). The 2 dimension of a is:",
+      "stem": "If the change of position $x$ of a train is given by $x = \\frac{1}{2}at^2 + bt^3$ (where $a$ is the acceleration). The dimension of $a$ is:",
       "stemFigures": [],
       "options": [
         {
@@ -8951,19 +9178,19 @@
       "options": [
         {
           "key": "A",
-          "text": "−5("
+          "text": "$-5t$"
         },
         {
           "key": "B",
-          "text": "5("
+          "text": "$5t$"
         },
         {
           "key": "C",
-          "text": "−5"
+          "text": "$-5$"
         },
         {
           "key": "D",
-          "text": "5"
+          "text": "$5$"
         }
       ],
       "correctOption": "C",
@@ -8989,24 +9216,24 @@
       "section": "2.5",
       "isFinal": false,
       "isRecent": true,
-      "stem": "An airplane intial landing speed is 50 m/s. If it stops in 500 m, then the accelerattion (assumed to be constant) is: * * * *",
+      "stem": "An airplane initial landing speed is 50 m/s. If it stops in 500 m, then the acceleration (assumed to be constant) is:",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "- 7.5 +,"
+          "text": "$-7.5\\ \\frac{\\text{m}}{\\text{s}^2}$"
         },
         {
           "key": "B",
-          "text": "10 +,"
+          "text": "$10\\ \\frac{\\text{m}}{\\text{s}^2}$"
         },
         {
           "key": "C",
-          "text": "- 2.5 +,"
+          "text": "$-2.5\\ \\frac{\\text{m}}{\\text{s}^2}$"
         },
         {
           "key": "D",
-          "text": "5.0 +,"
+          "text": "$5.0\\ \\frac{\\text{m}}{\\text{s}^2}$"
         }
       ],
       "correctOption": "C",
@@ -10848,26 +11075,26 @@
       "section": "5.8",
       "isFinal": false,
       "isRecent": true,
-      "stem": "Two blocks connected by a rope of negligible mass are being dragged by a horizontal force F as shown in the figure. Suppose that 𝑭=60 N, 𝒎$_{𝟏}$ =10 kg, 𝒎$_{𝟐}$ =20 kg, and the coefficient of kinetic friction between each block and the surface is 0.100. The tension T on the rope is:",
+      "stem": "Two blocks connected by a rope of negligible mass are being dragged by a horizontal force $F$ as shown in the figure. Suppose that $F = 60\\text{ N}$, $m_1 = 10\\text{ kg}$, $m_2 = 20\\text{ kg}$, and the coefficient of kinetic friction between each block and the surface is $0.100$. The tension $T$ on the rope is:",
       "stemFigures": [
         "/figures/mid2_46-1/p2_2.webp"
       ],
       "options": [
         {
           "key": "A",
-          "text": "20.0 N"
+          "text": "$20.0\\text{ N}$"
         },
         {
           "key": "B",
-          "text": "10.2 N"
+          "text": "$10.2\\text{ N}$"
         },
         {
           "key": "C",
-          "text": "59.0 N"
+          "text": "$59.0\\text{ N}$"
         },
         {
           "key": "D",
-          "text": "40.4 N"
+          "text": "$40.4\\text{ N}$"
         }
       ],
       "correctOption": "A",
@@ -11077,7 +11304,7 @@
       "section": "7.2–7.3",
       "isFinal": false,
       "isRecent": true,
-      "stem": "A force 𝐅= ( 𝟔*̂ −𝟐-̂ ) 𝐍 acts on a particle that undergoes a displacement ∆𝐫= ( 𝟑*̂ + -̂ ) m. The work done by the force on the particle is:",
+      "stem": "A force $\\mathbf{F} = (6\\hat{i} - 2\\hat{j})\\text{ N}$ acts on a particle that undergoes a displacement $\\Delta\\mathbf{r} = (3\\hat{i} + \\hat{j})\\text{ m}$. The work done by the force on the particle is:",
       "stemFigures": [],
       "options": [
         {
@@ -11504,7 +11731,7 @@
           "text": "-15"
         }
       ],
-      "correctOption": "C",
+      "correctOption": "D",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -11534,19 +11761,19 @@
       "options": [
         {
           "key": "A",
-          "text": "3\"#"
+          "text": "$3t^2$"
         },
         {
           "key": "B",
-          "text": "−3\""
+          "text": "$-3t$"
         },
         {
           "key": "C",
-          "text": "3\""
+          "text": "$3t$"
         },
         {
           "key": "D",
-          "text": "−3\"#"
+          "text": "$-3t^2$"
         }
       ],
       "correctOption": "C",
@@ -11572,24 +11799,24 @@
       "section": "2.5",
       "isFinal": false,
       "isRecent": true,
-      "stem": "An airport runway is 200 m long. What is the maximum initial landing speed for an airplane, if the accelerattion is assumed to be constant at 5.8 $m/s^{2}$ and the airplane comes to stop at the end of the runway? & & & &",
+      "stem": "An airport runway is 200 m long. What is the maximum initial landing speed for an airplane, if the acceleration is assumed to be constant at $5.8\\text{ m/s}^2$ and the airplane comes to stop at the end of the runway?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "24.5 '"
+          "text": "$24.5\\ \\frac{\\text{m}}{\\text{s}}$"
         },
         {
           "key": "B",
-          "text": "34.1 '"
+          "text": "$34.1\\ \\frac{\\text{m}}{\\text{s}}$"
         },
         {
           "key": "C",
-          "text": "48. 2 '"
+          "text": "$48.2\\ \\frac{\\text{m}}{\\text{s}}$"
         },
         {
           "key": "D",
-          "text": "17.3 '"
+          "text": "$17.3\\ \\frac{\\text{m}}{\\text{s}}$"
         }
       ],
       "correctOption": "C",
@@ -11601,6 +11828,54 @@
           "examId": "mid1_46-1",
           "term": "1446-1",
           "qNumber": 4
+        }
+      ]
+    },
+    {
+      "id": "mid1_46-1_q5",
+      "examId": "mid1_46-1",
+      "examType": "mid1",
+      "term": "1446-1",
+      "qNumber": 5,
+      "chapterId": "ch2",
+      "skillId": "S2.1",
+      "section": "2.1–2.2",
+      "isFinal": false,
+      "isRecent": true,
+      "stem": "Under which of the following conditions is the magnitude of the average velocity of a particle moving in one dimension smaller than the average speed over some time interval:",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "A particle moves in the $+x$ direction without reversing"
+        },
+        {
+          "key": "B",
+          "text": "There are no conditions for which this is true"
+        },
+        {
+          "key": "C",
+          "text": "A particle moves in the $-x$ direction without reversing"
+        },
+        {
+          "key": "D",
+          "text": "A particle moves in the $+x$ direction and then reverses the direction of its motion"
+        }
+      ],
+      "correctOption": "D",
+      "isOfficialKey": true,
+      "constants": [],
+      "repeatCount": 2,
+      "occurrences": [
+        {
+          "examId": "mid1_38-1",
+          "term": "1438-1",
+          "qNumber": 13
+        },
+        {
+          "examId": "mid1_46-1",
+          "term": "1446-1",
+          "qNumber": 5
         }
       ]
     },
@@ -12102,7 +12377,7 @@
       "section": "5.1–5.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "If the only forces acting on a 2 kg mass are N and N, what is the magnitude of the acceleration of the particle?",
+      "stem": "If the only forces acting on a $2\\text{ kg}$ mass are $\\vec{F}_1 = (3\\hat{i} - 8\\hat{j})\\text{ N}$ and $\\vec{F}_2 = (5\\hat{i} + 3\\hat{j})\\text{ N}$, what is the magnitude of the acceleration of the particle?",
       "stemFigures": [
         "/figures/mid2_45-2/p1_1.webp",
         "/figures/mid2_45-2/p1_2.webp"
@@ -12150,7 +12425,7 @@
       "section": "5.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "The Figure shows a box of mass $m_{2}$  = 1.0 kg on a frictionless plane inclined at angle q = 30°. It is connected by a cord of negligible mass to a box of mass $m_{1}$ = 3.0 kg on a horizontal frictionless surface. The pulley is frictionless and massless. If the magnitude of horizontal force is 2.3 N, what is the tension T in the connecting cord?",
+      "stem": "The Figure shows a box of mass $m_2 = 1.0\\text{ kg}$ on a frictionless plane inclined at angle $\\theta = 30^\\circ$. It is connected by a cord of negligible mass to a box of mass $m_1 = 3.0\\text{ kg}$ on a horizontal frictionless surface. The pulley is frictionless and massless. If the magnitude of horizontal force is $2.3\\text{ N}$, what is the tension $T$ in the connecting cord?",
       "stemFigures": [
         "/figures/mid2_45-2/p1_3.webp"
       ],
@@ -12386,7 +12661,7 @@
       "section": "5.8",
       "isFinal": false,
       "isRecent": true,
-      "stem": "An engineer is designing a curved off-ramp for a freeway. Since the off-ramp is curved, he wants to bank it to make it less likely that motorists going too fast will wipe out. If the radius of the curve is r = 80 m, how great q should the banking angle, θ, be so that for a car going at a speed v = 20 m/s, no static friction force whatsoever is required to allow the car to make the curve?",
+      "stem": "An engineer is designing a curved off-ramp for a freeway. Since the off-ramp is curved, he wants to bank it to make it less likely that motorists going too fast will wipe out. If the radius of the curve is $r = 80\\text{ m}$, how great should the banking angle, $\\theta$, be so that for a car going at a speed $v = 20\\text{ m/s}$, no static friction force whatsoever is required to allow the car to make the curve?",
       "stemFigures": [
         "/figures/mid2_45-2/p2_3.webp"
       ],
@@ -12525,7 +12800,7 @@
       "section": "7.5–7.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "As a 6.0 kg object moves from m to m, the constant resultant force acting on it is equal to ( !̂ -2#̂ ) N. If the speed of the object at the initial position is 4.0 m/s, what is its kinetic energy at its final position?",
+      "stem": "As a $6.0\\text{ kg}$ object moves from $(2\\hat{i} + 5\\hat{j})\\text{ m}$ to $(6\\hat{i} - 2\\hat{j})\\text{ m}$, the constant resultant force acting on it is equal to $(\\hat{i} - 2\\hat{j})\\text{ N}$. If the speed of the object at the initial position is $4.0\\text{ m/s}$, what is its kinetic energy at its final position?",
       "stemFigures": [
         "/figures/mid2_45-2/p3_2.webp",
         "/figures/mid2_45-2/p3_3.webp"
@@ -12842,7 +13117,9 @@
       "isFinal": false,
       "isRecent": true,
       "stem": "Suppose an elevator is moving downward . It is slowing down as it approaches the ground level . Determine which velocity versus time graphs best describes the motion of the elevator.",
-      "stemFigures": [],
+      "stemFigures": [
+        "/figures/mid1_45-2/p3_q3_1.webp"
+      ],
       "options": [
         {
           "key": "A",
@@ -12861,8 +13138,8 @@
           "text": "(II)"
         }
       ],
-      "correctOption": "C",
-      "isOfficialKey": true,
+      "correctOption": "D",
+      "isOfficialKey": false,
       "constants": [],
       "repeatCount": 1,
       "occurrences": [
@@ -13230,7 +13507,7 @@
       "section": "4.1–4.2",
       "isFinal": false,
       "isRecent": true,
-      "stem": "! a = -4 ˆj A particle moves in the xy plane with a constant acceleration given by $m/s^{2}$. At t = 0, its ˆ -4iˆ+8ˆj position and velocity are 10i m and ( ) $m/s^{2}$ respectively. What is the distance from the origin to the particle at t = 2 s?",
+      "stem": "A particle moves in the $xy$ plane with a constant acceleration given by $\\vec{a} = -4\\hat{j}\\text{ m/s}^2$. At $t = 0$, its position and velocity are $10\\hat{i}\\text{ m}$ and $(-4\\hat{i} + 8\\hat{j})\\text{ m/s}$ respectively. What is the distance from the origin to the particle at $t = 2\\text{ s}$?",
       "stemFigures": [],
       "options": [
         {
@@ -16047,8 +16324,13 @@
       "correctOption": "B",
       "isOfficialKey": true,
       "constants": [],
-      "repeatCount": 1,
+      "repeatCount": 2,
       "occurrences": [
+        {
+          "examId": "mid1_42-2",
+          "term": "1442-2",
+          "qNumber": 1
+        },
         {
           "examId": "mid1_44-3",
           "term": "1444-3",
@@ -16504,7 +16786,7 @@
       "section": "3.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "The magnitude, r, and diraction, q, for the vector 2⃗1 = −*. 45̂ −.. 47̂ are receptively:",
+      "stem": "The magnitude, $r$, and direction, $\\theta$, for the vector $\\vec{A} = -3.5\\hat{i} - 2.5\\hat{j}$ are respectively:",
       "stemFigures": [],
       "options": [
         {
@@ -16597,19 +16879,19 @@
       "options": [
         {
           "key": "A",
-          "text": "®"
+          "text": "$\\rightarrow$"
         },
         {
           "key": "B",
-          "text": "¯"
+          "text": "$\\downarrow$"
         },
         {
           "key": "C",
-          "text": "↘"
+          "text": "$\\searrow$"
         },
         {
           "key": "D",
-          "text": "↗"
+          "text": "$\\nearrow$"
         }
       ],
       "correctOption": "B",
@@ -16720,12 +17002,12 @@
       "examType": "mid1",
       "term": "1444-3",
       "qNumber": 17,
-      "chapterId": "ch4",
-      "skillId": "S4.1",
-      "section": "4.1–4.2",
+      "chapterId": "ch2",
+      "skillId": "S2.3",
+      "section": "2.5",
       "isFinal": false,
       "isRecent": true,
-      "stem": "A particle moves in the xy plane, starting from the origin at t = 0 with an initial velocity having an x component of 18 m/s and a y component of -12 m/s. The particle experiences an acceleration in the x direction, given by a = 3.0 $m/s^{2}$. Calculate the speed of the particle at t = 5.0 s $_{x}$",
+      "stem": "A particle moves in the $xy$ plane, starting from the origin at $t = 0$ with an initial velocity having an $x$ component of $18\\text{ m/s}$ and a $y$ component of $-12\\text{ m/s}$. The particle experiences an acceleration in the $x$ direction, given by $a_x = 3.0\\text{ m/s}^2$. Calculate the speed of the particle at $t = 5.0\\text{ s}$.",
       "stemFigures": [],
       "options": [
         {
@@ -16854,7 +17136,7 @@
       "section": "4.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "A tire 0.50 m in radius rotates at a constant rate of 200 rev/min (٠٠٢ ةرود ﻲﻓ ﺔﻘﯿﻗﺪﻟا). Find the speed of a small stone lodged (اﺳﺘﻘﺮت) in the tread of the tire (on its outer edge)?",
+      "stem": "A tire 0.50 m in radius rotates at a constant rate of 200 rev/min (200 دورة في الدقيقة). Find the speed of a small stone lodged (استقرت) in the tread of the tire (on its outer edge)?",
       "stemFigures": [],
       "options": [
         {
@@ -18188,19 +18470,19 @@
       "options": [
         {
           "key": "A",
-          "text": "v = 9.8 *̂ , a = 9.8 *̂"
+          "text": "$v = 9.8\\hat{j},\\ a = 9.8\\hat{j}$"
         },
         {
           "key": "B",
-          "text": "v = 0 , a = -9.8 *̂"
+          "text": "$v = 0,\\ a = -9.8\\hat{j}$"
         },
         {
           "key": "C",
-          "text": "v = -9.8 *̂ , a = 0"
+          "text": "$v = -9.8\\hat{j},\\ a = 0$"
         },
         {
           "key": "D",
-          "text": "v = 0 , a = 0"
+          "text": "$v = 0,\\ a = 0$"
         }
       ],
       "correctOption": "B",
@@ -18685,7 +18967,7 @@
       "section": "4.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "A car travels in an elliptical path (ﻣﺴﺎر ﺑﯿﻀﺎوي) as shown in the figure. $v_{A}$= 25 m/s, West, and $v_{B}$ = 20 m/s, North. The ratio of the magnitude of the centripetal acceleration at B to that at A, ($a_{B}$ / $a_{A}$) is:",
+      "stem": "A car travels in an elliptical path (مسار بيضاوي) as shown in the figure. $v_{A}$= 25 m/s, West, and $v_{B}$ = 20 m/s, North. The ratio of the magnitude of the centripetal acceleration at B to that at A, ($a_{B}$ / $a_{A}$) is:",
       "stemFigures": [
         "/figures/mid1_44-1/p3_1.webp"
       ],
@@ -19378,7 +19660,7 @@
       "section": "2.5",
       "isFinal": true,
       "isRecent": true,
-      "stem": "The x components of a spacecraft’s initial velocity and acceleration are v0x = 22 m/s, and $a_{x}$ = 24 $m/s^{2}$ respectively. The corresponding y components are v = 14 m/s, and a = 12 $m/s^{2}$. At time t = 0$y_{y}$ 7 s, the magnitude of the spacecraft’s final velocity is:",
+      "stem": "The $x$ components of a spacecraft’s initial velocity and acceleration are $v_{0x} = 22\\text{ m/s}$, and $a_x = 24\\text{ m/s}^2$ respectively. The corresponding $y$ components are $v_{0y} = 14\\text{ m/s}$, and $a_y = 12\\text{ m/s}^2$. At time $t = 7\\text{ s}$, the magnitude of the spacecraft’s final velocity is:",
       "stemFigures": [],
       "options": [
         {
@@ -20078,24 +20360,24 @@
       "section": "8.5",
       "isFinal": true,
       "isRecent": true,
-      "stem": "If we know the potential energy function U(x) for a conservative system in which a one- dimensional force F(x) acts on a particle, we can find the force as: du(x) du(x)",
+      "stem": "If we know the potential energy function $U(x)$ for a conservative system in which a one-dimensional force $F(x)$ acts on a particle, we can find the force as:",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "du(x) F(x) =- +u(x) dx"
+          "text": "$F(x) = -\\frac{du(x)}{dx} + u(x)$"
         },
         {
           "key": "B",
-          "text": "F(x) = dx"
+          "text": "$F(x) = \\frac{du(x)}{dx}$"
         },
         {
           "key": "C",
-          "text": "F(x) = -du(x)"
+          "text": "$F(x) = -du(x)$"
         },
         {
           "key": "D",
-          "text": "F(x) = - dx"
+          "text": "$F(x) = -\\frac{du(x)}{dx}$"
         }
       ],
       "correctOption": "D",
@@ -20123,26 +20405,26 @@
       "section": "9.1–9.2",
       "isFinal": true,
       "isRecent": true,
-      "stem": "A golf ball strikes a hard, smooth floor at an angle of $30^\\circ$ and rebounds at the same angle (as in the figure). The mass of the ball is 0.047 kg, and its speed is 45 m/s just before and after striking the floor. The magnitude of the impulse applied to the golf ball by the floor is:",
+      "stem": "A golf ball strikes a hard, smooth floor at an angle of $30^\\circ$ and rebounds at the same angle (as in the figure). The mass of the ball is $0.047\\text{ kg}$, and its speed is $45\\text{ m/s}$ just before and after striking the floor. The magnitude of the impulse applied to the golf ball by the floor is:",
       "stemFigures": [
         "/figures/final_43-2/p4_2.webp"
       ],
       "options": [
         {
           "key": "A",
-          "text": "2.8 N.s"
+          "text": "$2.8\\text{ N}\\cdot\\text{s}$"
         },
         {
           "key": "B",
-          "text": "3.7 N.s"
+          "text": "$3.7\\text{ N}\\cdot\\text{s}$"
         },
         {
           "key": "C",
-          "text": "2.8 N.s"
+          "text": "$2.8\\text{ N}\\cdot\\text{s}$"
         },
         {
           "key": "D",
-          "text": "5.6 N.s"
+          "text": "$5.6\\text{ N}\\cdot\\text{s}$"
         }
       ],
       "correctOption": "B",
@@ -21932,7 +22214,7 @@
       "section": "4.1–4.2",
       "isFinal": false,
       "isRecent": false,
-      "stem": "At t = 0, a particle leaves the origin with a velocity of 9.0 m/s in the positive y direction and moves in the xy plane with a constant acceleration of (' 9̂ −, ;̂) $m/s^{2}$. At the instant the x coordinate of the particle is 15.0 m, the speed of the particle is:",
+      "stem": "At $t = 0$, a particle leaves the origin with a velocity of $9.0\\text{ m/s}$ in the positive $y$ direction and moves in the $xy$ plane with a constant acceleration of $(2\\hat{i} - 4\\hat{j})\\text{ m/s}^2$. At the instant the $x$ coordinate of the particle is $15.0\\text{ m}$, the speed of the particle is:",
       "stemFigures": [],
       "options": [
         {
@@ -22157,7 +22439,7 @@
       "section": "2.5",
       "isFinal": false,
       "isRecent": false,
-      "stem": "A car travels around an oval racetrack (ﺑﯿﻀﺎوي ﺳﺒﺎق ﻀﻤﺎرﻣ) at constant speed. The car is accelerating:",
+      "stem": "A car travels around an oval racetrack (مضمار سباق بيضاوي) at constant speed. The car is accelerating:",
       "stemFigures": [
         "/figures/mid1_43-1/p3_1.webp"
       ],
@@ -22480,7 +22762,7 @@
       "section": "1.1, 1.4",
       "isFinal": false,
       "isRecent": false,
-      "stem": "$^{2}$ =$^{p}$ If the velocity v is related to acceleration a and distance x by the following expression: v 2ax . The power p that makes this equation dimensionally consistent is:",
+      "stem": "If the velocity $v$ is related to acceleration $a$ and distance $x$ by the following expression: $v^2 = 2ax^p$. The power $p$ that makes this equation dimensionally consistent is:",
       "stemFigures": [],
       "options": [
         {
@@ -22505,11 +22787,16 @@
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
       ],
-      "repeatCount": 1,
+      "repeatCount": 2,
       "occurrences": [
         {
           "examId": "mid1_42-2",
           "term": "1442-2",
+          "qNumber": 1
+        },
+        {
+          "examId": "mid1_44-3",
+          "term": "1444-3",
           "qNumber": 1
         }
       ]
@@ -22575,7 +22862,7 @@
       "section": "2.5",
       "isFinal": false,
       "isRecent": false,
-      "stem": "A car is traveling at a constant speed of 20 m/s. The driver of the car had to accelerate his speed by 3 $m/s^{2}$ once he passed a hidden police trap (ﻧﻘﻄﺔ رﺻﺪ ﻟﻠﺴﺮﻋﺎت اﻟﻤﺨﺎﻟﻔﺔ). A police car starts from rest just as the speeder car passes it. What would be the acceleration of the police car to catch this speeder car in one minute?",
+      "stem": "A car is traveling at a constant speed of 20 m/s. The driver of the car had to accelerate his speed by 3 $m/s^{2}$ once he passed a hidden police trap (نقطة رصد للسرعات المخالفة). A police car starts from rest just as the speeder car passes it. What would be the acceleration of the police car to catch this speeder car in one minute?",
       "stemFigures": [],
       "options": [
         {
@@ -22620,7 +22907,7 @@
       "section": "2.6",
       "isFinal": false,
       "isRecent": false,
-      "stem": "A man wants to measure the depth of a well (ﻋﻤﻖ ﺑﺌﺮ) by using a small stone and a stopwatch, so he dropped the stone inside the well. His stopwatch measured 2.8 seconds when the stone clashed with the water surface. What is the depth of this well?",
+      "stem": "A man wants to measure the depth of a well (عمق بئر) by using a small stone and a stopwatch, so he dropped the stone inside the well. His stopwatch measured 2.8 seconds when the stone clashed with the water surface. What is the depth of this well?",
       "stemFigures": [],
       "options": [
         {
@@ -23270,7 +23557,7 @@
       "section": "6.1",
       "isFinal": false,
       "isRecent": false,
-      "stem": "On a frictionless banked curved road, which has a radius of 100 m and a banking angle of 17°. The maximum possible speed without slipping (ﺑﺪون اﻧﺰﻻق) for a car moving on it is:",
+      "stem": "On a frictionless banked curved road, which has a radius of 100 m and a banking angle of 17°. The maximum possible speed without slipping (بدون انزلاق) for a car moving on it is:",
       "stemFigures": [],
       "options": [
         {
@@ -25425,7 +25712,7 @@
       "section": "5.1–5.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "The forces $F_1$ and $F_2$ act on a $5.00\\text{ kg}$ object in fig $F_1 = 20\\text{ N}$ $F_2 = 15\\text{ N}$ find the acceleration and direction:",
+      "stem": "The forces $F_1$ and $F_2$ act on a $5.00\\text{ kg}$ object in fig $F_1 = 20\\text{ N}$, $F_2 = 15\\text{ N}$. Find the acceleration and direction:",
       "stemFigures": [
         "/figures/mid2_41-1/p1_q1_1.webp"
       ],
@@ -25460,49 +25747,6 @@
       ]
     },
     {
-      "id": "mid2_41-1_q2",
-      "examId": "mid2_41-1",
-      "examType": "mid2",
-      "term": "1441-1",
-      "qNumber": 2,
-      "chapterId": "ch5",
-      "skillId": "S5.1",
-      "section": "5.1–5.4",
-      "isFinal": false,
-      "isRecent": true,
-      "stem": "three forces act on an object given by $F_1 = (5.00\\mathbf{i} + 12.00\\mathbf{j})\\text{ N}$, $F_2 = (-3.00 - 8.00\\mathbf{j})\\text{ N}$ and $F_3 = (-21\\mathbf{i})\\text{ N}$ the object experience an acceleration $3\\text{ m/s}^{2}$ what is the direction of acceleration? And what is the mass of the object?",
-      "stemFigures": [],
-      "options": [
-        {
-          "key": "A",
-          "text": "5.2 kg , $-34.7^\\circ$"
-        },
-        {
-          "key": "B",
-          "text": "21 kg , $25.4^\\circ$"
-        },
-        {
-          "key": "C",
-          "text": "7 kg , $25.4^\\circ$"
-        },
-        {
-          "key": "D",
-          "text": "7 kg , $-25.4^\\circ$"
-        }
-      ],
-      "correctOption": "D",
-      "isOfficialKey": true,
-      "constants": [],
-      "repeatCount": 1,
-      "occurrences": [
-        {
-          "examId": "mid2_41-1",
-          "term": "1441-1",
-          "qNumber": 2
-        }
-      ]
-    },
-    {
       "id": "mid2_41-1_q3",
       "examId": "mid2_41-1",
       "examType": "mid2",
@@ -25513,27 +25757,27 @@
       "section": "7.2–7.3",
       "isFinal": false,
       "isRecent": true,
-      "stem": "during a storm a crate is sliding across a frictionless parking through a displacement d = -(3.0)mi while a steady wind pushes against the crate with force F= (2.0N)i +(-6.0N) j How much work does this force do on the crate during the displacement?",
+      "stem": "During a storm a crate is sliding across a frictionless parking lot through a displacement $\\mathbf{d} = -(3.0\\text{ m})\\mathbf{i}$ while a steady wind pushes against the crate with force $\\mathbf{F} = (2.0\\text{ N})\\mathbf{i} + (-6.0\\text{ N})\\mathbf{j}$. How much work does this force do on the crate during the displacement?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "(-6.0i +18.0j)J"
+          "text": "$(-6.0\\mathbf{i} + 18.0\\mathbf{j})\\text{ J}$"
         },
         {
           "key": "B",
-          "text": "-6.0J"
+          "text": "$-6.0\\text{ J}$"
         },
         {
           "key": "C",
-          "text": "(12.0j)J"
+          "text": "$(12.0\\mathbf{j})\\text{ J}$"
         },
         {
           "key": "D",
-          "text": "(-24.0i)J b"
+          "text": "$(-24.0\\mathbf{i})\\text{ J}$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "B",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25556,27 +25800,27 @@
       "section": "5.5–5.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "a man of 50kg stand on scale inside an elevator. What is the weight in newton that the scale reads when the elevator is moving with an upward acceleration of $3m/s^{2}$",
+      "stem": "A man of $50\\text{ kg}$ stands on a scale inside an elevator. What is the weight in newtons that the scale reads when the elevator is moving with an upward acceleration of $3\\text{ m/s}^2$?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "640N"
+          "text": "$640\\text{ N}$"
         },
         {
           "key": "B",
-          "text": "490N"
+          "text": "$490\\text{ N}$"
         },
         {
           "key": "C",
-          "text": "340N"
+          "text": "$340\\text{ N}$"
         },
         {
           "key": "D",
-          "text": "294N a"
+          "text": "$294\\text{ N}$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "A",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25599,27 +25843,27 @@
       "section": "5.8",
       "isFinal": false,
       "isRecent": true,
-      "stem": "a block weighing 80N rests on a plane inclined at 30° to the horizontal. The coefficients of static and kinetic friction are 0.2 and 0.1 respectively. What is the mini =mum magnitude of the force F parallel to the plane that will prevent the block from slipping?",
+      "stem": "A block weighing $80\\text{ N}$ rests on a plane inclined at $30^\\circ$ to the horizontal. The coefficients of static and kinetic friction are $0.2$ and $0.1$ respectively. What is the minimum magnitude of the force $F$ parallel to the plane that will prevent the block from slipping?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "50N"
+          "text": "$50\\text{ N}$"
         },
         {
           "key": "B",
-          "text": "34N"
+          "text": "$34\\text{ N}$"
         },
         {
           "key": "C",
-          "text": "26N"
+          "text": "$26\\text{ N}$"
         },
         {
           "key": "D",
-          "text": "11n c"
+          "text": "$11\\text{ N}$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "C",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25642,27 +25886,27 @@
       "section": "5.8",
       "isFinal": false,
       "isRecent": true,
-      "stem": "a block of mass 10 kg lies on a horizontal table =. The block is at rest. The only forces acting on the block are the force due to gravity and the normal force from the table what is the magnitude of friction force?",
+      "stem": "A block of mass $10\\text{ kg}$ lies on a horizontal table. The block is at rest. The only forces acting on the block are the force due to gravity and the normal force from the table. What is the magnitude of the friction force?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "98"
+          "text": "$98$"
         },
         {
           "key": "B",
-          "text": "0"
+          "text": "$0$"
         },
         {
           "key": "C",
-          "text": "10"
+          "text": "$10$"
         },
         {
           "key": "D",
-          "text": "50 b"
+          "text": "$50$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "B",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25685,27 +25929,27 @@
       "section": "5.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "tow object of mass 2kg and 5kg are connected by a string which passes over a small smooth pulley the tension in the string will be?",
+      "stem": "Two objects of mass $2\\text{ kg}$ and $5\\text{ kg}$ are connected by a string which passes over a small smooth pulley. The tension in the string will be?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "28N"
+          "text": "$28\\text{ N}$"
         },
         {
           "key": "B",
-          "text": "11N"
+          "text": "$11\\text{ N}$"
         },
         {
           "key": "C",
-          "text": "14N"
+          "text": "$14\\text{ N}$"
         },
         {
           "key": "D",
-          "text": "22N a"
+          "text": "$22\\text{ N}$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "A",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25728,27 +25972,27 @@
       "section": "6.1",
       "isFinal": false,
       "isRecent": true,
-      "stem": "a truck 2000kg moving on a flat horizontal road negotiates a curve. If the radius of the curve is 40m and the coefficient if static friction is 0.6. what will be the maximum speed of the truck that it can make a successful turn?",
+      "stem": "A truck of mass $2000\\text{ kg}$ moving on a flat horizontal road negotiates a curve. If the radius of the curve is $40\\text{ m}$ and the coefficient of static friction is $0.6$, what will be the maximum speed of the truck so that it can make a successful turn?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "156.8 m/s"
+          "text": "$156.8\\text{ m/s}$"
         },
         {
           "key": "B",
-          "text": "15.33m/s"
+          "text": "$15.33\\text{ m/s}$"
         },
         {
           "key": "C",
-          "text": "30.2m/s"
+          "text": "$30.2\\text{ m/s}$"
         },
         {
           "key": "D",
-          "text": "60 m/s b"
+          "text": "$60\\text{ m/s}$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "B",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25771,27 +26015,27 @@
       "section": "7.2–7.3",
       "isFinal": false,
       "isRecent": true,
-      "stem": "a coin slides over a frictionless plane and across an xy coordinate system from the origin point with xy coordinates (3.0m,4.0m) while a constant force of magnitude 2.0N acts on it and is directed at a counterclockwise angle of 100° from the positive direction of the x axis. How much work is done by the force on the coin during the displacement>",
+      "stem": "A coin slides over a frictionless plane and across an $xy$ coordinate system from the origin to a point with $xy$ coordinates $(3.0\\text{ m}, 4.0\\text{ m})$ while a constant force of magnitude $2.0\\text{ N}$ acts on it and is directed at a counterclockwise angle of $100^\\circ$ from the positive direction of the $x$ axis. How much work is done by the force on the coin during the displacement?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "11.5J"
+          "text": "$11.5\\text{ J}$"
         },
         {
           "key": "B",
-          "text": "10.2J"
+          "text": "$10.2\\text{ J}$"
         },
         {
           "key": "C",
-          "text": "6.8J"
+          "text": "$6.8\\text{ J}$"
         },
         {
           "key": "D",
-          "text": "2.2J c"
+          "text": "$2.2\\text{ J}$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "C",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25814,27 +26058,27 @@
       "section": "5.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "you push an object, initially at rest, across a frictionless floor with constant force for time interval Δt, resulting in a final speed of v for the object. You repeat the experiment, but with a force that is twice as large. What time interval in now required to reach the same final speed v?",
+      "stem": "You push an object, initially at rest, across a frictionless floor with constant force for time interval $\\Delta t$, resulting in a final speed of $v$ for the object. You repeat the experiment, but with a force that is twice as large. What time interval is now required to reach the same final speed $v$?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "4 Δt"
+          "text": "$4\\Delta t$"
         },
         {
           "key": "B",
-          "text": "2 Δt"
+          "text": "$2\\Delta t$"
         },
         {
           "key": "C",
-          "text": "Δt/2"
+          "text": "$\\Delta t/2$"
         },
         {
           "key": "D",
-          "text": "Δt/4 c"
+          "text": "$\\Delta t/4$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "C",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25857,24 +26101,24 @@
       "section": "7.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "a certain light spring that attached with on object of 4.00kg is hung vertically, then the spring stretches 2.50 cm. if the 4.00kg object is removed, how far will the spring stretch if another block of 1.50kg is hung on it?",
+      "stem": "A certain light spring that is attached to an object of $4.00\\text{ kg}$ is hung vertically, and the spring stretches $2.50\\text{ cm}$. If the $4.00\\text{ kg}$ object is removed, how far will the spring stretch if another block of $1.50\\text{ kg}$ is hung on it?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "0.06cm"
+          "text": "$0.06\\text{ cm}$"
         },
         {
           "key": "B",
-          "text": "0.34cm"
+          "text": "$0.34\\text{ cm}$"
         },
         {
           "key": "C",
-          "text": "0.63cm"
+          "text": "$0.63\\text{ cm}$"
         },
         {
           "key": "D",
-          "text": "0.94cm d"
+          "text": "$0.94\\text{ cm}$"
         }
       ],
       "correctOption": "D",
@@ -25900,7 +26144,7 @@
       "section": "7.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "a $5.0\\text{ kg}$ block moves in a straight line on a horizontal frictionless surface under the influence of a force that varies with position as shown in fig. the scale of the figure’s vertical axis is set by $F_s$ $10.0\\text{ N}$. how much work is done by the force as the block moves from the origin to $x = 8.0\\text{ m}$",
+      "stem": "A $5.0\\text{ kg}$ block moves in a straight line on a horizontal frictionless surface under the influence of a force that varies with position as shown in fig. The scale of the figure's vertical axis is set by $F_s = 10.0\\text{ N}$. How much work is done by the force as the block moves from the origin to $x = 8.0\\text{ m}$?",
       "stemFigures": [
         "/figures/mid2_41-1/p3_q12_1.webp"
       ],
@@ -25945,27 +26189,27 @@
       "section": "7.5–7.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "13- a proton of mass m = 1.67 X $10^{-27}$kg is being accelerated along a straight line at 3.6 X $10^{15}$ $m/s^{2}$ in a machine. If the proton has initial speed of 2.4 X $10^{7}$ m/s and travels 3.5cm, what then is its speed and change in its kinetic energy?",
+      "stem": "A proton of mass $m = 1.67 \\times 10^{-27}\\text{ kg}$ is being accelerated along a straight line at $3.6 \\times 10^{15}\\text{ m/s}^2$ in a machine. If the proton has initial speed of $2.4 \\times 10^7\\text{ m/s}$ and travels $3.5\\text{ cm}$, what then is its speed and change in its kinetic energy?",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "4.2 X $10^{7}$m/s , 8.2 X $10^{-13}$J"
+          "text": "$4.2 \\times 10^7\\text{ m/s}, 8.2 \\times 10^{-13}\\text{ J}$"
         },
         {
           "key": "B",
-          "text": "2.9 X $10^{7}$m/s , 2.1 X $10^{-13}$J"
+          "text": "$2.9 \\times 10^7\\text{ m/s}, 2.1 \\times 10^{-13}\\text{ J}$"
         },
         {
           "key": "C",
-          "text": "9.4 X $10^{6}$m/s , 8.2 X $10^{-12}$J"
+          "text": "$9.4 \\times 10^6\\text{ m/s}, 8.2 \\times 10^{-12}\\text{ J}$"
         },
         {
           "key": "D",
-          "text": "7.5 X $10^{6}$m/s , 8.2 X $10^{-12}$J b"
+          "text": "$7.5 \\times 10^6\\text{ m/s}, 8.2 \\times 10^{-12}\\text{ J}$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "B",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -25988,27 +26232,27 @@
       "section": "7.8",
       "isFinal": false,
       "isRecent": true,
-      "stem": "the electric motor of a model train accelerate the train from rest to 0.620m/s in 21.0 ms. The total mass of the train is 875 g. find the average power delivered to the train during thr acceleration.",
+      "stem": "The electric motor of a model train accelerates the train from rest to $0.620\\text{ m/s}$ in $21.0\\text{ ms}$. The total mass of the train is $875\\text{ g}$. Find the average power delivered to the train during the acceleration.",
       "stemFigures": [],
       "options": [
         {
           "key": "A",
-          "text": "16 W"
+          "text": "$16\\text{ W}$"
         },
         {
           "key": "B",
-          "text": "8.0 W"
+          "text": "$8.0\\text{ W}$"
         },
         {
           "key": "C",
-          "text": "1000 W"
+          "text": "$1000\\text{ W}$"
         },
         {
           "key": "D",
-          "text": "800 W b"
+          "text": "$800\\text{ W}$"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "B",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -26031,7 +26275,7 @@
       "section": "7.5–7.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "the speed of a moving particle will decrease if the net work is negative, because:",
+      "stem": "The speed of a moving particle will decrease if the net work is negative, because:",
       "stemFigures": [],
       "options": [
         {
@@ -26048,10 +26292,10 @@
         },
         {
           "key": "D",
-          "text": "none of the above b"
+          "text": "none of the above"
         }
       ],
-      "correctOption": "D",
+      "correctOption": "B",
       "isOfficialKey": true,
       "constants": [],
       "repeatCount": 1,
@@ -27156,7 +27400,7 @@
       "section": "4.1–4.2",
       "isFinal": true,
       "isRecent": false,
-      "stem": "At t = 0, a particle leaves the origin with a velocity of 7 i m/s and moves in the xy plane with a constant $^{2}$ acceleration of (3i − 2j) m/s . At the instant the x coordinate of the particle is 20 m, what is the speed of the particle?",
+      "stem": "At $t = 0$, a particle leaves the origin with a velocity of $7\\mathbf{i}\\text{ m/s}$ and moves in the $xy$ plane with a constant acceleration of $(3\\mathbf{i} - 2\\mathbf{j})\\text{ m/s}^2$. At the instant the $x$ coordinate of the particle is $20\\text{ m}$, what is the speed of the particle?",
       "stemFigures": [],
       "options": [
         {
@@ -27352,7 +27596,7 @@
       "section": "5.1–5.4",
       "isFinal": true,
       "isRecent": false,
-      "stem": "A 2 kg object has acceleration 𝑎= (𝑖−5𝑗) 𝑚/𝑠$^{2}$. The magnitude of the resultant force acting on it is:",
+      "stem": "A $2\\text{ kg}$ object has acceleration $a = (i - 5j)\\text{ m/s}^2$. The magnitude of the resultant force acting on it is:",
       "stemFigures": [],
       "options": [
         {
@@ -28217,6 +28461,62 @@
       ]
     },
     {
+      "id": "final_40-2_q27",
+      "examId": "final_40-2",
+      "examType": "final",
+      "term": "1440-2",
+      "qNumber": 27,
+      "chapterId": "ch10",
+      "skillId": "S10.3",
+      "section": "10.6",
+      "isFinal": true,
+      "isRecent": false,
+      "stem": "A boy and his cat sit on a seesaw (ارجوحة). The cat has a mass of $2\\text{ kg}$ and sits $2\\text{ m}$ from the center of rotation. If the boy has a mass of $15\\text{ kg}$, where should he sit so that the seesaw will balance?",
+      "stemFigures": [
+        "/figures/final_40-2/p4_1.webp"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.27\\text{ m}$"
+        },
+        {
+          "key": "B",
+          "text": "$0.44\\text{ m}$"
+        },
+        {
+          "key": "C",
+          "text": "$0.17\\text{ m}$"
+        },
+        {
+          "key": "D",
+          "text": "$0.64\\text{ m}$"
+        },
+        {
+          "key": "E",
+          "text": "$0.36\\text{ m}$"
+        }
+      ],
+      "correctOption": "A",
+      "isOfficialKey": true,
+      "constants": [
+        "Take g = 9.8 ms-2 where ever needed"
+      ],
+      "repeatCount": 2,
+      "occurrences": [
+        {
+          "examId": "final_37-1",
+          "term": "1437-1",
+          "qNumber": 19
+        },
+        {
+          "examId": "final_40-2",
+          "term": "1440-2",
+          "qNumber": 27
+        }
+      ]
+    },
+    {
       "id": "mid2_40-2_q1",
       "examId": "mid2_40-2",
       "examType": "mid2",
@@ -28512,7 +28812,7 @@
       "section": "5.1–5.4",
       "isFinal": false,
       "isRecent": true,
-      "stem": "Which of the following statements ismost correct ?",
+      "stem": "Which of the following statements is most correct?",
       "stemFigures": [],
       "options": [
         {
@@ -28525,7 +28825,7 @@
         },
         {
           "key": "C",
-          "text": "Neither(a) nor (b) is correct."
+          "text": "Neither (a) nor (b) is correct."
         },
         {
           "key": "D",
@@ -28604,26 +28904,26 @@
       "section": "7.5–7.7",
       "isFinal": false,
       "isRecent": true,
-      "stem": "9- A 2 kg block slides down a frictionless incline from point A to point B. A force (magnitude P = 3 N) acts on the block between A and B, as shown. If the distance between A and B is 2 m and the kinetic energy of the block at A is 10 J, what is the kinetic energy of the block at B?",
+      "stem": "A $2\\text{ kg}$ block slides down a frictionless incline from point A to point B. A force (magnitude $P = 3\\text{ N}$) acts on the block between A and B, as shown. If the distance between A and B is $2\\text{ m}$ and the kinetic energy of the block at A is $10\\text{ J}$, what is the kinetic energy of the block at B?",
       "stemFigures": [
         "/figures/mid2_40-2/p3_3.webp"
       ],
       "options": [
         {
           "key": "A",
-          "text": "27 J"
+          "text": "$27\\text{ J}$"
         },
         {
           "key": "B",
-          "text": "20 J"
+          "text": "$20\\text{ J}$"
         },
         {
           "key": "C",
-          "text": "24 J"
+          "text": "$24\\text{ J}$"
         },
         {
           "key": "D",
-          "text": "17 J"
+          "text": "$17\\text{ J}$"
         }
       ],
       "correctOption": "C",
@@ -28743,7 +29043,7 @@
       "section": "7.2–7.3",
       "isFinal": false,
       "isRecent": true,
-      "stem": "Ifthe scalar (dot) product of two vectors is negative, it means that",
+      "stem": "If the scalar (dot) product of two vectors is negative, it means that",
       "stemFigures": [],
       "options": [
         {
@@ -28828,31 +29128,31 @@
       "examType": "mid2",
       "term": "1440-2",
       "qNumber": 14,
-      "chapterId": "ch5",
-      "skillId": "S5.5",
-      "section": "5.8",
+      "chapterId": "ch6",
+      "skillId": "S6.1",
+      "section": "6.1",
       "isFinal": false,
       "isRecent": true,
-      "stem": "Thesports car is rounding a ﬂat curve with radius r =230 m. If the coefficient of static friction between tires and road is 0.9. What is the maximum speed, at which the driver can take the curve without sliding?",
+      "stem": "The sports car is rounding a flat curve with radius $r = 230\\text{ m}$. If the coefficient of static friction between tires and road is $0.9$, what is the maximum speed at which the driver can take the curve without sliding?",
       "stemFigures": [
         "/figures/mid2_40-2/p4_1.webp"
       ],
       "options": [
         {
           "key": "A",
-          "text": "45 m/s"
+          "text": "$45\\text{ m/s}$"
         },
         {
           "key": "B",
-          "text": "2 km/s"
+          "text": "$2\\text{ km/s}$"
         },
         {
           "key": "C",
-          "text": "100 m/s"
+          "text": "$100\\text{ m/s}$"
         },
         {
           "key": "D",
-          "text": "10 km/s r"
+          "text": "$10\\text{ km/s}$"
         }
       ],
       "correctOption": "A",
@@ -29852,7 +30152,7 @@
       "section": "4.1–4.2",
       "isFinal": true,
       "isRecent": false,
-      "stem": "At t = 0, a particle leaves the origin with a velocity of 9 j m/s and moves in the xy plane with a constant $^{2}$ acceleration of (2i − 4j) m/s . At the instant the x coordinate of the particle is 15 m, what is the speed of the particle?",
+      "stem": "At $t = 0$, a particle leaves the origin with a velocity of $9\\mathbf{j}\\text{ m/s}$ and moves in the $xy$ plane with a constant acceleration of $(2\\mathbf{i} - 4\\mathbf{j})\\text{ m/s}^2$. At the instant the $x$ coordinate of the particle is $15\\text{ m}$, what is the speed of the particle?",
       "stemFigures": [],
       "options": [
         {
@@ -30031,7 +30331,7 @@
         },
         {
           "key": "E",
-          "text": "29.46 N $^{2}$"
+          "text": "29.46 N"
         }
       ],
       "correctOption": "D",
@@ -30108,7 +30408,7 @@
       "section": "5.7",
       "isFinal": true,
       "isRecent": false,
-      "stem": "An object of mass 𝑚= √3 kg moves along a frictionless inclined plane (θ=30°) under the influence of a force 𝐹= 10 N as shown in figure. The acceleration of the mass is:",
+      "stem": "An object of mass m= √3 kg moves along a frictionless inclined plane (θ=30°) under the influence of a force F= 10 N as shown in figure. The acceleration of the mass is:",
       "stemFigures": [
         "/figures/final_40-1/p2_2.webp"
       ],
@@ -30775,23 +31075,23 @@
       "options": [
         {
           "key": "A",
-          "text": "11.67 $rad/s^{2}$ A)"
+          "text": "$11.67\\text{ rad/s}^2$"
         },
         {
           "key": "B",
-          "text": "16.21 $rad/s^{2}$ B)"
+          "text": "$16.21\\text{ rad/s}^2$"
         },
         {
           "key": "C",
-          "text": "8.11 $rad/s^{2}$ C)"
+          "text": "$8.11\\text{ rad/s}^2$"
         },
         {
           "key": "D",
-          "text": "13.36 $rad/s^{2}$ D)"
+          "text": "$13.36\\text{ rad/s}^2$"
         },
         {
           "key": "E",
-          "text": "9.48 $rad/s^{2}$ E)"
+          "text": "$9.48\\text{ rad/s}^2$"
         }
       ],
       "correctOption": "A",
@@ -31630,7 +31930,7 @@
       "section": "9.1–9.2",
       "isFinal": false,
       "isRecent": false,
-      "stem": "An airbag of a car stops a passenger in t = 0.8 s when the car hits a wall at speed (ν). If the passenger weight is 750 N and the average impulse force on the passenger is 2800 N, then the speed (ν) is:",
+      "stem": "An airbag of a car stops a passenger in t = 0.8 s when the car hits a wall at speed (v). If the passenger weight is 750 N and the average impulse force on the passenger is 2800 N, then the speed (v) is:",
       "stemFigures": [],
       "options": [
         {
@@ -32887,7 +33187,7 @@
       "section": "2.5",
       "isFinal": true,
       "isRecent": false,
-      "stem": "A block of weight 49 N is pulled up on a smooth incline of angle 25º with a 40 N force of 40 N that makes 30º with the incline. What is the acceleration of the block? 30º 25º",
+      "stem": "A block of weight $49\\text{ N}$ is pulled up on a smooth incline of angle $25^\\circ$ with a force of $40\\text{ N}$ that makes $30^\\circ$ with the incline. What is the acceleration of the block?",
       "stemFigures": [],
       "options": [
         {
@@ -33544,7 +33844,7 @@
       "section": "10.7–10.8",
       "isFinal": true,
       "isRecent": false,
-      "stem": "According to Newton's second law, the angular acceleration experienced by an object is directly proportional to )مع: (يتناسب طرديا",
+      "stem": "According to Newton's second law, the angular acceleration experienced by an object is directly proportional to (يتناسب طردياً مع):",
       "stemFigures": [],
       "options": [
         {
@@ -35587,12 +35887,17 @@
       "constants": [
         "Take g = 9.8 m/s^2 wherever needed"
       ],
-      "repeatCount": 1,
+      "repeatCount": 2,
       "occurrences": [
         {
           "examId": "mid1_38-1",
           "term": "1438-1",
           "qNumber": 13
+        },
+        {
+          "examId": "mid1_46-1",
+          "term": "1446-1",
+          "qNumber": 5
         }
       ]
     },
@@ -38653,12 +38958,17 @@
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
       ],
-      "repeatCount": 1,
+      "repeatCount": 2,
       "occurrences": [
         {
           "examId": "final_37-1",
           "term": "1437-1",
           "qNumber": 19
+        },
+        {
+          "examId": "final_40-2",
+          "term": "1440-2",
+          "qNumber": 27
         }
       ]
     },
@@ -41561,8 +41871,8 @@
           "text": "$65\\text{ J}$"
         }
       ],
-      "correctOption": "A",
-      "isOfficialKey": true,
+      "correctOption": "C",
+      "isOfficialKey": false,
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
       ],
@@ -42931,7 +43241,7 @@
       "section": "1.1, 1.4",
       "isFinal": false,
       "isRecent": false,
-      "stem": "The dimension of 1 ρv2 (Where ρ is the density and v is the speed) is $_{2}$",
+      "stem": "The dimension of $\\frac{1}{2}\\rho v^2$ (Where $\\rho$ is the density and $v$ is the speed) is",
       "stemFigures": [],
       "options": [
         {
@@ -43896,8 +44206,8 @@
           "text": "$6.56\\text{ m}$"
         }
       ],
-      "correctOption": "C",
-      "isOfficialKey": true,
+      "correctOption": "A",
+      "isOfficialKey": false,
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
       ],
@@ -44746,55 +45056,6 @@
           "examId": "final_36-1",
           "term": "1435-1436-1",
           "qNumber": 22
-        }
-      ]
-    },
-    {
-      "id": "final_36-1_q23",
-      "examId": "final_36-1",
-      "examType": "final",
-      "term": "1435-1436-1",
-      "qNumber": 23,
-      "chapterId": "ch9",
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "isFinal": true,
-      "isRecent": false,
-      "stem": "A cord of $1\\text{ m}$ length suspends vertically a wooden block of mass $999\\text{ g}$. A $1\\text{ g}$ bullet travelling horizontally hits the block. If the bullet stays inside the block and the cord moves up, making a maximum angle of $60^\\circ$ to the vertical what was the speed of the bullet.",
-      "stemFigures": [],
-      "options": [
-        {
-          "key": "A",
-          "text": "$100\\text{ m/s}$"
-        },
-        {
-          "key": "B",
-          "text": "$254\\text{ m/s}$"
-        },
-        {
-          "key": "C",
-          "text": "$316\\text{ m/s}$"
-        },
-        {
-          "key": "D",
-          "text": "$557/\\text{s}$"
-        },
-        {
-          "key": "E",
-          "text": "$210\\text{ m/s}$"
-        }
-      ],
-      "correctOption": "A",
-      "isOfficialKey": true,
-      "constants": [
-        "$g = 9.8\\text{ m/s}^2$"
-      ],
-      "repeatCount": 1,
-      "occurrences": [
-        {
-          "examId": "final_36-1",
-          "term": "1435-1436-1",
-          "qNumber": 23
         }
       ]
     },
@@ -52020,23 +52281,23 @@
       "options": [
         {
           "key": "A",
-          "text": "MT2"
+          "text": "$MT^2$"
         },
         {
           "key": "B",
-          "text": "ML2T2"
+          "text": "$ML^2T^2$"
         },
         {
           "key": "C",
-          "text": "MT-2"
+          "text": "$MT^{-2}$"
         },
         {
           "key": "D",
-          "text": "ML-2T-2"
+          "text": "$ML^{-2}T^{-2}$"
         },
         {
           "key": "E",
-          "text": "ML-2T2"
+          "text": "$ML^{-2}T^2$"
         }
       ],
       "correctOption": "C",
@@ -52316,23 +52577,23 @@
       "options": [
         {
           "key": "A",
-          "text": "0.049 m/s2"
+          "text": "$0.049\\text{ m/s}^2$"
         },
         {
           "key": "B",
-          "text": "0.020 $m/s^{2}$"
+          "text": "$0.020\\text{ m/s}^2$"
         },
         {
           "key": "C",
-          "text": "0.98 m/s2"
+          "text": "$0.98\\text{ m/s}^2$"
         },
         {
           "key": "D",
-          "text": "0.0098 m/s2"
+          "text": "$0.0098\\text{ m/s}^2$"
         },
         {
           "key": "E",
-          "text": "0.54 m/s2"
+          "text": "$0.54\\text{ m/s}^2$"
         }
       ],
       "correctOption": "C",
@@ -52370,8 +52631,10 @@
       "section": "5.8",
       "isFinal": true,
       "isRecent": false,
-      "stem": "A 12 kg box rests on a horizontal surface and a boy pulls it with a force ɵ makes 30◦ below the horizontal. If the coefficient of static friction is 0.4, F the minimum magnitude of the force needed to start the box moving is:",
-      "stemFigures": [],
+      "stem": "A $12\\text{ kg}$ box rests on a horizontal surface and a boy pulls it with a force that makes $30^\\circ$ below the horizontal. If the coefficient of static friction is $0.4$, the minimum magnitude of the force needed to start the box moving is:",
+      "stemFigures": [
+        "/figures/final_answer-past-final/p1_q8_1.webp"
+      ],
       "options": [
         {
           "key": "A",
@@ -52825,23 +53088,23 @@
       "options": [
         {
           "key": "A",
-          "text": "11.7 rad/s2"
+          "text": "$11.7\\text{ rad/s}^2$"
         },
         {
           "key": "B",
-          "text": "4.8 rad/s2"
+          "text": "$4.8\\text{ rad/s}^2$"
         },
         {
           "key": "C",
-          "text": "16.5 rad/s2"
+          "text": "$16.5\\text{ rad/s}^2$"
         },
         {
           "key": "D",
-          "text": "13.7 rad/s2"
+          "text": "$13.7\\text{ rad/s}^2$"
         },
         {
           "key": "E",
-          "text": "8.4 rad/s2"
+          "text": "$8.4\\text{ rad/s}^2$"
         }
       ],
       "correctOption": "D",
@@ -52930,7 +53193,7 @@
       "section": "10.6",
       "isFinal": true,
       "isRecent": false,
-      "stem": "A boy and his cat sit on a seesaw (ارﺟﻮﺣﺔ ). The cat has a mass of 2 kg and sits 2 m from the center of rotation. If the boy has a mass of 15 kg, where should he sit so that the seesaw will balance?",
+      "stem": "A boy and his cat sit on a seesaw (أرجوحة). The cat has a mass of 2 kg and sits 2 m from the center of rotation. If the boy has a mass of 15 kg, where should he sit so that the seesaw will balance?",
       "stemFigures": [
         "/figures/final_answer-past-final/p2_3.webp"
       ],
@@ -52981,7 +53244,7 @@
       "section": "2.5",
       "isFinal": true,
       "isRecent": false,
-      "stem": "Suppose a truck loaded with sand accelerates along a highway. If the driving force on the truck remains constant, what happens to the truck’s acceleration if its trailer leaks sand ( ﺗﺴﺮب اﻟﻤﻘﻄﻮرة اﻟﺮﻣﻞ) at a constant rate through a hole in its bottom?",
+      "stem": "Suppose a truck loaded with sand accelerates along a highway. If the driving force on the truck remains constant, what happens to the truck’s acceleration if its trailer leaks sand (تسرب المقطورة الرمل) at a constant rate through a hole in its bottom?",
       "stemFigures": [],
       "options": [
         {

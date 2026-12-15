@@ -1,0 +1,1929 @@
+[
+  {
+    "id": "mid2_46-1_q8",
+    "examId": "mid2_46-1",
+    "qNumber": 8,
+    "page": 3,
+    "stem": "A force $\\mathbf{F} = (6\\hat{i} - 2\\hat{j})\\text{ N}$ acts on a particle that undergoes a displacement $\\Delta\\mathbf{r} = (3\\hat{i} + \\hat{j})\\text{ m}$. The work done by the force on the particle is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "4 J"
+      },
+      {
+        "key": "B",
+        "text": "8 J"
+      },
+      {
+        "key": "C",
+        "text": "12 J"
+      },
+      {
+        "key": "D",
+        "text": "16 J"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "W = F . dr = (6)(3) + (-2)(1) = 18 - 2 = 16 J (Option D). Repaired garbled unit vectors from PDF page 3."
+  },
+  {
+    "id": "mid2_46-1_q3",
+    "examId": "mid2_46-1",
+    "qNumber": 3,
+    "page": 2,
+    "stem": "Two blocks connected by a rope of negligible mass are being dragged by a horizontal force $F$ as shown in the figure. Suppose that $F = 60\\text{ N}$, $m_1 = 10\\text{ kg}$, $m_2 = 20\\text{ kg}$, and the coefficient of kinetic friction between each block and the surface is $0.100$. The tension $T$ on the rope is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$20.0\\text{ N}$"
+      },
+      {
+        "key": "B",
+        "text": "$10.2\\text{ N}$"
+      },
+      {
+        "key": "C",
+        "text": "$59.0\\text{ N}$"
+      },
+      {
+        "key": "D",
+        "text": "$40.4\\text{ N}$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "For the two-block system, $a = \\frac{F - \\mu_k(m_1 + m_2)g}{m_1 + m_2} = \\frac{F}{m_1 + m_2} - \\mu_k g$. For block $m_1$, $T - \\mu_k m_1 g = m_1 a \\Rightarrow T = m_1(a + \\mu_k g) = \\frac{m_1 F}{m_1 + m_2} = \\frac{10 \\times 60}{10 + 20} = 20.0\\text{ N}$. Matches red-text official key A."
+  },
+  {
+    "id": "mid2_45-2_q11",
+    "examId": "mid2_45-2",
+    "qNumber": 11,
+    "page": 3,
+    "stem": "As a $6.0\\text{ kg}$ object moves from $(2\\hat{i} + 5\\hat{j})\\text{ m}$ to $(6\\hat{i} - 2\\hat{j})\\text{ m}$, the constant resultant force acting on it is equal to $(\\hat{i} - 2\\hat{j})\\text{ N}$. If the speed of the object at the initial position is $4.0\\text{ m/s}$, what is its kinetic energy at its final position?",
+    "options": [
+      {
+        "key": "A",
+        "text": "47 J"
+      },
+      {
+        "key": "B",
+        "text": "66 J"
+      },
+      {
+        "key": "C",
+        "text": "53 J"
+      },
+      {
+        "key": "D",
+        "text": "70 J"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "dr = (4i - 7j) m; W = F . dr = 1(4) + (-2)(-7) = 18 J; K_i = 0.5(6.0)(4.0)^2 = 48 J; K_f = 48 + 18 = 66 J (Option B). Restored missing position vectors and garbled force vector from PDF page 3."
+  },
+  {
+    "id": "mid2_45-2_q3",
+    "examId": "mid2_45-2",
+    "qNumber": 3,
+    "page": 1,
+    "stem": "The Figure shows a box of mass $m_2 = 1.0\\text{ kg}$ on a frictionless plane inclined at angle $\\theta = 30^\\circ$. It is connected by a cord of negligible mass to a box of mass $m_1 = 3.0\\text{ kg}$ on a horizontal frictionless surface. The pulley is frictionless and massless. If the magnitude of horizontal force is $2.3\\text{ N}$, what is the tension $T$ in the connecting cord?",
+    "options": [
+      {
+        "key": "A",
+        "text": "1.8 N"
+      },
+      {
+        "key": "B",
+        "text": "3.1 N"
+      },
+      {
+        "key": "C",
+        "text": "4.3 N"
+      },
+      {
+        "key": "D",
+        "text": "7.9 N"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "F pushes m_1 rightward toward the pulley: a = (m_2 g sin(30) + F)/(m_1 + m_2) = (4.9 + 2.3)/4 = 1.80 m/s^2; T = m_1 a - F = 3.0(1.80) - 2.3 = 3.1 N (Option B). Repaired garbled 'angle q = 30°' to '\\theta = 30^\\circ' from PDF page 1."
+  },
+  {
+    "id": "mid1_45-2_q12",
+    "examId": "mid1_45-2",
+    "qNumber": 12,
+    "page": 5,
+    "stem": "A particle moves in the $xy$ plane with a constant acceleration given by $\\vec{a} = -4\\hat{j}\\text{ m/s}^2$. At $t = 0$, its position and velocity are $10\\hat{i}\\text{ m}$ and $(-4\\hat{i} + 8\\hat{j})\\text{ m/s}$ respectively. What is the distance from the origin to the particle at $t = 2\\text{ s}$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "8.24 m"
+      },
+      {
+        "key": "B",
+        "text": "6.22 m"
+      },
+      {
+        "key": "C",
+        "text": "5.56 m"
+      },
+      {
+        "key": "D",
+        "text": "10.82 m"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "At t = 2 s: x = 10 - 4(2) = 2 m, y = 8(2) - 0.5(4)(2^2) = 8 m; r = sqrt(2^2 + 8^2) = 8.246 ~ 8.24 m (Option A). Repaired garbled vectors in stem from PDF page 5."
+  },
+  {
+    "id": "mid1_44-3_q12",
+    "examId": "mid1_44-3",
+    "qNumber": 12,
+    "page": 4,
+    "stem": "The magnitude, $r$, and direction, $\\theta$, for the vector $\\vec{A} = -3.5\\hat{i} - 2.5\\hat{j}$ are respectively:",
+    "options": [
+      {
+        "key": "A",
+        "text": "6.2 & 120°"
+      },
+      {
+        "key": "B",
+        "text": "4.3 & 216°"
+      },
+      {
+        "key": "C",
+        "text": "6.2 & 160°"
+      },
+      {
+        "key": "D",
+        "text": "4.3 & 48°"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "r = sqrt((-3.5)^2 + (-2.5)^2) = 4.30; theta = 180 + arctan(2.5/3.5) = 215.5 ~ 216 deg (Option B). Repaired garbled vector text from PDF page 4."
+  },
+  {
+    "id": "mid1_44-3_q14",
+    "examId": "mid1_44-3",
+    "qNumber": 14,
+    "page": 4,
+    "stem": "A stone is thrown horizontally and follows the path XYZ shown. The direction of the acceleration of the stone at point Y is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\rightarrow$"
+      },
+      {
+        "key": "B",
+        "text": "$\\downarrow$"
+      },
+      {
+        "key": "C",
+        "text": "$\\searrow$"
+      },
+      {
+        "key": "D",
+        "text": "$\\nearrow$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "Projectile acceleration is always g directed vertically downward (Option B). Repaired garbled arrow glyphs from PDF page 4."
+  },
+  {
+    "id": "mid1_44-1_q2",
+    "examId": "mid1_44-1",
+    "qNumber": 2,
+    "page": 2,
+    "stem": "If a ball is thrown upward, what are its velocity and acceleration at the highest point it reaches:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$v = 9.8\\hat{j},\\ a = 9.8\\hat{j}$"
+      },
+      {
+        "key": "B",
+        "text": "$v = 0,\\ a = -9.8\\hat{j}$"
+      },
+      {
+        "key": "C",
+        "text": "$v = -9.8\\hat{j},\\ a = 0$"
+      },
+      {
+        "key": "D",
+        "text": "$v = 0,\\ a = 0$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "At the highest point of upward throw, v = 0 and a = -9.8 j-hat m/s^2 (Option B). Repaired garbled unit vector glyph ('*̂' -> '\\hat{j}') from PDF page 2."
+  },
+  {
+    "id": "mid1_43-1_q9",
+    "examId": "mid1_43-1",
+    "qNumber": 9,
+    "page": 2,
+    "stem": "At $t = 0$, a particle leaves the origin with a velocity of $9.0\\text{ m/s}$ in the positive $y$ direction and moves in the $xy$ plane with a constant acceleration of $(2\\hat{i} - 4\\hat{j})\\text{ m/s}^2$. At the instant the $x$ coordinate of the particle is $15.0\\text{ m}$, the speed of the particle is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "10 m/s"
+      },
+      {
+        "key": "B",
+        "text": "12 m/s"
+      },
+      {
+        "key": "C",
+        "text": "14 m/s"
+      },
+      {
+        "key": "D",
+        "text": "16 m/s"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "x = 0.5(2)t^2 = 15.0 => t = sqrt(15) s; v_x = 2*sqrt(15), v_y = 9.0 - 4*sqrt(15); v = sqrt(60 + 42.15) = 10.1 ~ 10 m/s (Option A). Repaired garbled acceleration vector from PDF page 2."
+  },
+  {
+    "id": "mid1_46-2_q1",
+    "examId": "mid1_46-2",
+    "qNumber": 1,
+    "page": 3,
+    "stem": "If the change of position $x$ of a train is given by $x = \\frac{1}{2}at^2 + bt^3$ (where $a$ is the acceleration). The dimension of $a$ is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$LT^{-2}$"
+      },
+      {
+        "key": "B",
+        "text": "$LT^{3}$"
+      },
+      {
+        "key": "C",
+        "text": "$LT^{-1}$"
+      },
+      {
+        "key": "D",
+        "text": "$LT^{-3}$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "From x = (1/2)at^2 + bt^3, [a] = [x]/[t^2] = LT^-2 (Option A). Repaired garbled equation in stem from PDF page 3."
+  },
+  {
+    "id": "mid1_42-2_q1",
+    "examId": "mid1_42-2",
+    "qNumber": 1,
+    "page": 1,
+    "stem": "If the velocity $v$ is related to acceleration $a$ and distance $x$ by the following expression: $v^2 = 2ax^p$. The power $p$ that makes this equation dimensionally consistent is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "0"
+      },
+      {
+        "key": "B",
+        "text": "1"
+      },
+      {
+        "key": "C",
+        "text": "-1"
+      },
+      {
+        "key": "D",
+        "text": "2"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "[v^2] = L^2 T^-2 = [a][x^p] = L^(1+p) T^-2 => p = 1 (Option B). Repaired scrambled superscripts in stem from PDF page 1."
+  },
+  {
+    "id": "mid1_36-2_q1",
+    "examId": "mid1_36-2",
+    "qNumber": 1,
+    "page": 2,
+    "stem": "The dimension of $\\frac{1}{2}\\rho v^2$ (Where $\\rho$ is the density and $v$ is the speed) is",
+    "options": [
+      {
+        "key": "A",
+        "text": "$M^{-1}$$L^{5}$$T^{2}$"
+      },
+      {
+        "key": "B",
+        "text": "M L $T^{2}$"
+      },
+      {
+        "key": "C",
+        "text": "M $L^{-1}$$T^{-2}$"
+      },
+      {
+        "key": "D",
+        "text": "M $L^{2}$ $T^{-2}$"
+      },
+      {
+        "key": "E",
+        "text": "$M^{-1}$ $L^{3}$ $T^{-2}$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "[rho v^2] = (M L^-3)(L^2 T^-2) = M L^-1 T^-2 (Option C). Repaired displaced fraction denominator '_2' in stem from PDF page 2."
+  },
+  {
+    "id": "final_answer-past-final_q8",
+    "examId": "final_answer-past-final",
+    "qNumber": 8,
+    "page": 1,
+    "stem": "A $12\\text{ kg}$ box rests on a horizontal surface and a boy pulls it with a force that makes $30^\\circ$ below the horizontal. If the coefficient of static friction is $0.4$, the minimum magnitude of the force needed to start the box moving is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "98 N"
+      },
+      {
+        "key": "B",
+        "text": "125 N"
+      },
+      {
+        "key": "C",
+        "text": "175 N"
+      },
+      {
+        "key": "D",
+        "text": "56 N"
+      },
+      {
+        "key": "E",
+        "text": "71 N"
+      }
+    ],
+    "correctOption": "E",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "figure_bboxes": [
+      [
+        736,
+        521,
+        910,
+        569
+      ]
+    ],
+    "derivation": "Removed leaked diagram labels (theta, F) from stem (page_0001.jpg). F cos 30 deg = mu_s(mg + F sin 30 deg) => F = 0.4*12*9.8/(cos 30 deg - 0.4 sin 30 deg) = 70.6 N ≈ 71 N (E)."
+  },
+  {
+    "id": "mid2_47-1_q8",
+    "examId": "mid2_47-1",
+    "qNumber": 8,
+    "page": 3,
+    "stem": "A $58\\text{ kg}$ skier is coasting down a $25^\\circ$ slope, as shown in the figure. Near the top of the slope, his speed is $3.6\\text{ m/s}$. He accelerates down the slope because of the gravitational force, even though a kinetic frictional force of magnitude $71\\text{ N}$ opposes his motion. Determine the speed at a point that is displaced $57\\text{ m}$ downhill.",
+    "options": [
+      {
+        "key": "A",
+        "text": "$54\\text{ m/s}$"
+      },
+      {
+        "key": "B",
+        "text": "$54\\text{ m/s}$"
+      },
+      {
+        "key": "C",
+        "text": "$105\\text{ m/s}$"
+      },
+      {
+        "key": "D",
+        "text": "$19\\text{ m/s}$"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": true,
+    "derivation": "Visual inspection confirms the source PDF literally prints 54 m/s identically for both A and B. Net downhill force $F_{\\text{net}} = mg\\sin 25^\\circ - f_k = 58(9.8)(0.4226) - 71 = 169.2\\text{ N}$, giving $a = 169.2/58 = 2.918\\text{ m/s}^2$ and $v_f = \\sqrt{3.6^2 + 2(2.918)(57)} = \\sqrt{345.6} \\approx 18.6\\text{ m/s} \\approx 19\\text{ m/s}$. Matches red-text official key D."
+  },
+  {
+    "id": "final_43-2_q24",
+    "examId": "final_43-2",
+    "qNumber": 24,
+    "page": 4,
+    "stem": "A golf ball strikes a hard, smooth floor at an angle of $30^\\circ$ and rebounds at the same angle (as in the figure). The mass of the ball is $0.047\\text{ kg}$, and its speed is $45\\text{ m/s}$ just before and after striking the floor. The magnitude of the impulse applied to the golf ball by the floor is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$2.8\\text{ N}\\cdot\\text{s}$"
+      },
+      {
+        "key": "B",
+        "text": "$3.7\\text{ N}\\cdot\\text{s}$"
+      },
+      {
+        "key": "C",
+        "text": "$2.8\\text{ N}\\cdot\\text{s}$"
+      },
+      {
+        "key": "D",
+        "text": "$5.6\\text{ N}\\cdot\\text{s}$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": true,
+    "derivation": "Visual inspection confirms the source PDF literally prints 2.8 N.s identically for both A and C. In the figure, $30.0^\\circ$ is measured from the normal to the floor, so $J = |\\Delta p_y| = 2mv\\cos 30^\\circ = 2(0.047)(45)(0.8660) = 3.66\\text{ N}\\cdot\\text{s} \\approx 3.7\\text{ N}\\cdot\\text{s}$. Matches red-text official key B."
+  },
+  {
+    "id": "final_36-2_q16",
+    "examId": "final_36-2",
+    "qNumber": 16,
+    "page": 4,
+    "stem": "A spring ($k = 600\\text{ N/m}$) is placed in a vertical position with its lower end supported by a horizontal surface. The upper end is depressed $20\\text{ cm}$, and a $5\\text{ kg}$ block is placed on the depressed spring. The system is then released from rest. How far above the point of release will the block rise?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$46\\text{ cm}$"
+      },
+      {
+        "key": "B",
+        "text": "$24\\text{ cm}$"
+      },
+      {
+        "key": "C",
+        "text": "$41\\text{ cm}$"
+      },
+      {
+        "key": "D",
+        "text": "$31\\text{ cm}$"
+      },
+      {
+        "key": "E",
+        "text": "$41\\text{ cm}$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": true,
+    "derivation": "Visual inspection confirms the scanned exam paper literally prints 41 cm identically for both c) and e). By energy conservation, $\\frac{1}{2}kx^2 = mgh \\Rightarrow h = \\frac{0.5(600)(0.20)^2}{5(9.8)} = \\frac{12}{49} = 0.2449\\text{ m} \\approx 24\\text{ cm}$. Matches circled answer b) and page-1 official key table B."
+  },
+  {
+    "id": "final_36-1_q2",
+    "examId": "final_36-1",
+    "qNumber": 2,
+    "page": 2,
+    "stem": "If two vectors, $\\mathbf{A} = 2\\mathbf{i} + 3\\mathbf{j}$ and $\\mathbf{B} = x\\mathbf{i} + 4\\mathbf{j}$ are perpendicular to each other, where $\\mathbf{i}$ and $\\mathbf{j}$ are the unit vectors. The value of $x$ is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$-4$"
+      },
+      {
+        "key": "B",
+        "text": "$-2$"
+      },
+      {
+        "key": "C",
+        "text": "$-3$"
+      },
+      {
+        "key": "D",
+        "text": "$-6$"
+      },
+      {
+        "key": "E",
+        "text": "$-3$"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": true,
+    "derivation": "Visual inspection confirms the scanned exam paper literally prints -3 identically for both c) and e). Perpendicular vectors satisfy $\\mathbf{A} \\cdot \\mathbf{B} = 2x + 3(4) = 0 \\Rightarrow x = -6$. Matches circled answer d) and page-1 official key table D."
+  },
+  {
+    "id": "mid1_46-1_q5",
+    "examId": "mid1_46-1",
+    "qNumber": 5,
+    "page": 3,
+    "stem": "Under which of the following conditions is the magnitude of the average velocity of a particle moving in one dimension smaller than the average speed over some time interval:",
+    "options": [
+      {
+        "key": "A",
+        "text": "A particle moves in the $+x$ direction without reversing"
+      },
+      {
+        "key": "B",
+        "text": "There are no conditions for which this is true"
+      },
+      {
+        "key": "C",
+        "text": "A particle moves in the $-x$ direction without reversing"
+      },
+      {
+        "key": "D",
+        "text": "A particle moves in the $+x$ direction and then reverses the direction of its motion"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "Visual inspection shows only the label B) was accidentally colored red (its text is black), whereas the entire option D (label and full text) is printed in red as the official key. Physically, $|\\bar{v}| = |\\Delta x|/\\Delta t < d/\\Delta t = v_{\\text{avg}}$ holds if and only if $|\\Delta x| < d$, which occurs when the particle reverses direction (D)."
+  },
+  {
+    "id": "final_40-2_q27",
+    "examId": "final_40-2",
+    "qNumber": 27,
+    "page": 4,
+    "stem": "A boy and his cat sit on a seesaw (ارجوحة). The cat has a mass of $2\\text{ kg}$ and sits $2\\text{ m}$ from the center of rotation. If the boy has a mass of $15\\text{ kg}$, where should he sit so that the seesaw will balance?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0.27\\text{ m}$"
+      },
+      {
+        "key": "B",
+        "text": "$0.44\\text{ m}$"
+      },
+      {
+        "key": "C",
+        "text": "$0.17\\text{ m}$"
+      },
+      {
+        "key": "D",
+        "text": "$0.64\\text{ m}$"
+      },
+      {
+        "key": "E",
+        "text": "$0.36\\text{ m}$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "allowDuplicateOptionText": false,
+    "derivation": "Cleaned stray 27, red-column A from stem, and page number 5 from option C. Page 4 displays a large red A in the right-hand official answer column. By torque balance, $m_{\\text{cat}} g r_{\\text{cat}} = m_{\\text{boy}} g r_{\\text{boy}} \\Rightarrow r_{\\text{boy}} = \\frac{2 \\times 2}{15} = 0.267\\text{ m} \\approx 0.27\\text{ m}$. Matches official key A."
+  },
+  {
+    "id": "final_36-2_q23",
+    "examId": "final_36-2",
+    "qNumber": 23,
+    "page": 5,
+    "stem": "Four tiny spheres are fastened to the ends of two rods of negligible mass lying in the $xy$ plane. We shall assume that the radii of the spheres are small compared with the dimensions of the rods. If the system rotates about the $z$-axis (as shown) with an angular speed $\\omega$, find the rotational kinetic energy about this axis. (note: $a$ and $b$ are perpendicular to each other).",
+    "options": [
+      {
+        "key": "A",
+        "text": ""
+      },
+      {
+        "key": "B",
+        "text": ""
+      },
+      {
+        "key": "C",
+        "text": ""
+      },
+      {
+        "key": "D",
+        "text": ""
+      },
+      {
+        "key": "E",
+        "text": ""
+      }
+    ],
+    "correctOption": null,
+    "answerSource": "unverified_typo",
+    "status": "unverified",
+    "allowDuplicateOptionText": false,
+    "derivation": "Unrecoverable from source PDF: on page 5, all five option expressions (a–e) failed to print on the scanned paper—only the labels a)–e) appear (with a) circled and page-1 key table listing a). From first-principles physics using the existing diagram (/figures/final_36-2/p5_q23_1.webp), $I_z = 2Ma^2 + 2mb^2$ and $K_R = \\frac{1}{2}I_z\\omega^2 = (Ma^2 + mb^2)\\omega^2$, but the printed distractors are completely absent so status must remain unverified."
+  },
+  {
+    "id": "mid2_41-1_q1",
+    "examId": "mid2_41-1",
+    "qNumber": 1,
+    "stem": "The forces $F_1$ and $F_2$ act on a $5.00\\text{ kg}$ object in fig $F_1 = 20\\text{ N}$, $F_2 = 15\\text{ N}$. Find the acceleration and direction:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$30.4\\text{ m/s}^2, 25.3^\\circ$"
+      },
+      {
+        "key": "B",
+        "text": "$6.1\\text{ m/s}^2, 25.3^\\circ$"
+      },
+      {
+        "key": "C",
+        "text": "$30.4\\text{ m/s}^2, 64.7^\\circ$"
+      },
+      {
+        "key": "D",
+        "text": "$6.1\\text{ m/s}^2, 64.7^\\circ$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'b'. With $F_1 = 20\\text{ N}$ along $+x$ and $F_2 = 15\\text{ N}$ at $60.0^\\circ$: $F_x = 20 + 15\\cos 60^\\circ = 27.5\\text{ N}$, $F_y = 15\\sin 60^\\circ = 12.99\\text{ N}$, $F = \\sqrt{27.5^2 + 12.99^2} = 30.41\\text{ N}$, $a = F/m = 30.41/5.00 = 6.08 \\approx 6.1\\text{ m/s}^2$, $\\theta = \\tan^{-1}(12.99/27.5) = 25.3^\\circ$ -> B."
+  },
+  {
+    "id": "mid2_41-1_q2",
+    "examId": "mid2_41-1",
+    "qNumber": 2,
+    "stem": "Three forces act on an object given by $F_1 = (5.00\\mathbf{i} + 12.00\\mathbf{j})\\text{ N}$, $F_2 = (-3.00 - 8.00\\mathbf{j})\\text{ N}$ and $F_3 = (-21\\mathbf{i})\\text{ N}$. The object experiences an acceleration $3\\text{ m/s}^2$. What is the direction of acceleration? And what is the mass of the object?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$5.2\\text{ kg}, -34.7^\\circ$"
+      },
+      {
+        "key": "B",
+        "text": "$21\\text{ kg}, 25.4^\\circ$"
+      },
+      {
+        "key": "C",
+        "text": "$7\\text{ kg}, 25.4^\\circ$"
+      },
+      {
+        "key": "D",
+        "text": "$7\\text{ kg}, -25.4^\\circ$"
+      }
+    ],
+    "correctOption": null,
+    "answerSource": "unverified_typo",
+    "status": "unverified",
+    "derivation": "Printed exam typo: $F_2$ omits $\\mathbf{i}$ on $-3.00$, and even reading $F_2 = (-3.00\\mathbf{i} - 8.00\\mathbf{j})\\text{ N}$ gives $\\mathbf{F}_{\\text{net}} = (5 - 3 - 21)\\mathbf{i} + (12 - 8)\\mathbf{j} = (-19\\mathbf{i} + 4\\mathbf{j})\\text{ N}$, so $|\\mathbf{F}_{\\text{net}}| = \\sqrt{377} = 19.42\\text{ N}$, $m = F/a = 6.47\\text{ kg}$, and $\\theta = \\operatorname{atan2}(4, -19) = 168.1^\\circ$ (or $-11.9^\\circ$), matching none of the options. Yellow box reads 'd' ($7\\text{ kg}, -25.4^\\circ$), which would require $|F_y| = 9\\text{ N}$ with $F_x = -19\\text{ N}$ ($\\sqrt{19^2 + 9^2}/3 = 7.01\\text{ kg}$, $\\tan^{-1}(-9/19) = -25.35^\\circ$)."
+  },
+  {
+    "id": "mid2_41-1_q3",
+    "examId": "mid2_41-1",
+    "qNumber": 3,
+    "stem": "During a storm a crate is sliding across a frictionless parking lot through a displacement $\\mathbf{d} = -(3.0\\text{ m})\\mathbf{i}$ while a steady wind pushes against the crate with force $\\mathbf{F} = (2.0\\text{ N})\\mathbf{i} + (-6.0\\text{ N})\\mathbf{j}$. How much work does this force do on the crate during the displacement?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$(-6.0\\mathbf{i} + 18.0\\mathbf{j})\\text{ J}$"
+      },
+      {
+        "key": "B",
+        "text": "$-6.0\\text{ J}$"
+      },
+      {
+        "key": "C",
+        "text": "$(12.0\\mathbf{j})\\text{ J}$"
+      },
+      {
+        "key": "D",
+        "text": "$(-24.0\\mathbf{i})\\text{ J}$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'b' (previously misread as D and merged as trailing 'b' into option D). $W = \\mathbf{F} \\cdot \\mathbf{d} = (2.0)(-3.0) + (-6.0)(0) = -6.0\\text{ J}$ -> B."
+  },
+  {
+    "id": "mid2_41-1_q4",
+    "examId": "mid2_41-1",
+    "qNumber": 4,
+    "stem": "A man of $50\\text{ kg}$ stands on a scale inside an elevator. What is the weight in newtons that the scale reads when the elevator is moving with an upward acceleration of $3\\text{ m/s}^2$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$640\\text{ N}$"
+      },
+      {
+        "key": "B",
+        "text": "$490\\text{ N}$"
+      },
+      {
+        "key": "C",
+        "text": "$340\\text{ N}$"
+      },
+      {
+        "key": "D",
+        "text": "$294\\text{ N}$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'a' (previously misread as D and merged as trailing 'a' into option D). $N = m(g + a) = 50(9.8 + 3) = 640\\text{ N}$ -> A."
+  },
+  {
+    "id": "mid2_41-1_q5",
+    "examId": "mid2_41-1",
+    "qNumber": 5,
+    "stem": "A block weighing $80\\text{ N}$ rests on a plane inclined at $30^\\circ$ to the horizontal. The coefficients of static and kinetic friction are $0.2$ and $0.1$ respectively. What is the minimum magnitude of the force $F$ parallel to the plane that will prevent the block from slipping?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$50\\text{ N}$"
+      },
+      {
+        "key": "B",
+        "text": "$34\\text{ N}$"
+      },
+      {
+        "key": "C",
+        "text": "$26\\text{ N}$"
+      },
+      {
+        "key": "D",
+        "text": "$11\\text{ N}$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'c' (previously misread as D and merged as trailing 'c' into option D). Down-incline gravity component $W\\sin 30^\\circ = 80(0.5) = 40\\text{ N}$; max static friction $f_{s,\\max} = \\mu_s W\\cos 30^\\circ = 0.2(80)(0.8660) = 13.86\\text{ N}$. Minimum force up the incline $F_{\\min} = 40 - 13.86 = 26.14 \\approx 26\\text{ N}$ -> C."
+  },
+  {
+    "id": "mid2_41-1_q6",
+    "examId": "mid2_41-1",
+    "qNumber": 6,
+    "stem": "A block of mass $10\\text{ kg}$ lies on a horizontal table. The block is at rest. The only forces acting on the block are the force due to gravity and the normal force from the table. What is the magnitude of the friction force?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$98$"
+      },
+      {
+        "key": "B",
+        "text": "$0$"
+      },
+      {
+        "key": "C",
+        "text": "$10$"
+      },
+      {
+        "key": "D",
+        "text": "$50$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'b' (previously misread as D and merged as trailing 'b' into option D). No horizontal force acts on the stationary block, so by $\\sum F_x = 0$ the friction force is $0$ -> B."
+  },
+  {
+    "id": "mid2_41-1_q7",
+    "examId": "mid2_41-1",
+    "qNumber": 7,
+    "stem": "Two objects of mass $2\\text{ kg}$ and $5\\text{ kg}$ are connected by a string which passes over a small smooth pulley. The tension in the string will be?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$28\\text{ N}$"
+      },
+      {
+        "key": "B",
+        "text": "$11\\text{ N}$"
+      },
+      {
+        "key": "C",
+        "text": "$14\\text{ N}$"
+      },
+      {
+        "key": "D",
+        "text": "$22\\text{ N}$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'a' (previously misread as D and merged as trailing 'a' into option D). Atwood machine tension $T = \\frac{2m_1 m_2 g}{m_1 + m_2} = \\frac{2(2)(5)(9.8)}{2 + 5} = 28\\text{ N}$ -> A."
+  },
+  {
+    "id": "mid2_41-1_q8",
+    "examId": "mid2_41-1",
+    "qNumber": 8,
+    "stem": "A truck of mass $2000\\text{ kg}$ moving on a flat horizontal road negotiates a curve. If the radius of the curve is $40\\text{ m}$ and the coefficient of static friction is $0.6$, what will be the maximum speed of the truck so that it can make a successful turn?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$156.8\\text{ m/s}$"
+      },
+      {
+        "key": "B",
+        "text": "$15.33\\text{ m/s}$"
+      },
+      {
+        "key": "C",
+        "text": "$30.2\\text{ m/s}$"
+      },
+      {
+        "key": "D",
+        "text": "$60\\text{ m/s}$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'b' (previously misread as D and merged as trailing 'b' into option D). $v_{\\max} = \\sqrt{\\mu_s g r} = \\sqrt{0.6 \\times 9.8 \\times 40} = \\sqrt{235.2} = 15.336 \\approx 15.33\\text{ m/s}$ -> B."
+  },
+  {
+    "id": "mid2_41-1_q9",
+    "examId": "mid2_41-1",
+    "qNumber": 9,
+    "stem": "A coin slides over a frictionless plane and across an $xy$ coordinate system from the origin to a point with $xy$ coordinates $(3.0\\text{ m}, 4.0\\text{ m})$ while a constant force of magnitude $2.0\\text{ N}$ acts on it and is directed at a counterclockwise angle of $100^\\circ$ from the positive direction of the $x$ axis. How much work is done by the force on the coin during the displacement?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$11.5\\text{ J}$"
+      },
+      {
+        "key": "B",
+        "text": "$10.2\\text{ J}$"
+      },
+      {
+        "key": "C",
+        "text": "$6.8\\text{ J}$"
+      },
+      {
+        "key": "D",
+        "text": "$2.2\\text{ J}$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'c' (previously misread as D and merged as trailing 'c' into option D). $W = F_x d_x + F_y d_y = (2.0\\cos 100^\\circ)(3.0) + (2.0\\sin 100^\\circ)(4.0) = -1.042 + 7.878 = 6.837 \\approx 6.8\\text{ J}$ -> C."
+  },
+  {
+    "id": "mid2_41-1_q10",
+    "examId": "mid2_41-1",
+    "qNumber": 10,
+    "stem": "You push an object, initially at rest, across a frictionless floor with constant force for time interval $\\Delta t$, resulting in a final speed of $v$ for the object. You repeat the experiment, but with a force that is twice as large. What time interval is now required to reach the same final speed $v$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$4\\Delta t$"
+      },
+      {
+        "key": "B",
+        "text": "$2\\Delta t$"
+      },
+      {
+        "key": "C",
+        "text": "$\\Delta t/2$"
+      },
+      {
+        "key": "D",
+        "text": "$\\Delta t/4$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'c' (previously misread as D and merged as trailing 'c' into option D). Since $v = (F/m)\\Delta t$, doubling $F$ doubles $a$, so the required time for the same final speed $v$ is halved to $\\Delta t/2$ -> C."
+  },
+  {
+    "id": "mid2_41-1_q11",
+    "examId": "mid2_41-1",
+    "qNumber": 11,
+    "stem": "A certain light spring that is attached to an object of $4.00\\text{ kg}$ is hung vertically, and the spring stretches $2.50\\text{ cm}$. If the $4.00\\text{ kg}$ object is removed, how far will the spring stretch if another block of $1.50\\text{ kg}$ is hung on it?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0.06\\text{ cm}$"
+      },
+      {
+        "key": "B",
+        "text": "$0.34\\text{ cm}$"
+      },
+      {
+        "key": "C",
+        "text": "$0.63\\text{ cm}$"
+      },
+      {
+        "key": "D",
+        "text": "$0.94\\text{ cm}$"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'd' (stripped stray trailing 'd' from option D). By Hooke's law $mg = kx$, $x_2 = x_1(m_2/m_1) = 2.50(1.50/4.00) = 0.9375 \\approx 0.94\\text{ cm}$ -> D."
+  },
+  {
+    "id": "mid2_41-1_q12",
+    "examId": "mid2_41-1",
+    "qNumber": 12,
+    "stem": "A $5.0\\text{ kg}$ block moves in a straight line on a horizontal frictionless surface under the influence of a force that varies with position as shown in fig. The scale of the figure's vertical axis is set by $F_s = 10.0\\text{ N}$. How much work is done by the force as the block moves from the origin to $x = 8.0\\text{ m}$?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$120\\text{ J}$"
+      },
+      {
+        "key": "B",
+        "text": "$25\\text{ J}$"
+      },
+      {
+        "key": "C",
+        "text": "$25\\text{ J}$"
+      },
+      {
+        "key": "D",
+        "text": "$11\\text{ J}$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'c'. Checked page_0003.jpg directly: source PDF literally prints both 'b- 25J' and 'c-25J' with a single hyphen each and no minus sign on either (likely an exam typo where B was meant to be -25 J). In the source Halliday & Resnick Ch. 7 problem ($x = 0, 2, 4, 6, 8\\text{ m}$), $W = (10)(2) + \\frac{1}{2}(10)(2) + 0 + \\frac{1}{2}(-5)(2) = 20 + 10 - 5 = +25\\text{ J}$ -> C.",
+    "allowDuplicateOptionText": true
+  },
+  {
+    "id": "mid2_41-1_q13",
+    "examId": "mid2_41-1",
+    "qNumber": 13,
+    "stem": "A proton of mass $m = 1.67 \\times 10^{-27}\\text{ kg}$ is being accelerated along a straight line at $3.6 \\times 10^{15}\\text{ m/s}^2$ in a machine. If the proton has initial speed of $2.4 \\times 10^7\\text{ m/s}$ and travels $3.5\\text{ cm}$, what then is its speed and change in its kinetic energy?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$4.2 \\times 10^7\\text{ m/s}, 8.2 \\times 10^{-13}\\text{ J}$"
+      },
+      {
+        "key": "B",
+        "text": "$2.9 \\times 10^7\\text{ m/s}, 2.1 \\times 10^{-13}\\text{ J}$"
+      },
+      {
+        "key": "C",
+        "text": "$9.4 \\times 10^6\\text{ m/s}, 8.2 \\times 10^{-12}\\text{ J}$"
+      },
+      {
+        "key": "D",
+        "text": "$7.5 \\times 10^6\\text{ m/s}, 8.2 \\times 10^{-12}\\text{ J}$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'b' (previously misread as D and merged as trailing 'b' into option D; stripped leading '13- ' from stem). $v_f = \\sqrt{v_i^2 + 2ad} = \\sqrt{(2.4\\times 10^7)^2 + 2(3.6\\times 10^{15})(0.035)} = 2.88\\times 10^7 \\approx 2.9\\times 10^7\\text{ m/s}$; $\\Delta K = mad = (1.67\\times 10^{-27})(3.6\\times 10^{15})(0.035) = 2.10\\times 10^{-13} \\approx 2.1\\times 10^{-13}\\text{ J}$ -> B."
+  },
+  {
+    "id": "mid2_41-1_q14",
+    "examId": "mid2_41-1",
+    "qNumber": 14,
+    "stem": "The electric motor of a model train accelerates the train from rest to $0.620\\text{ m/s}$ in $21.0\\text{ ms}$. The total mass of the train is $875\\text{ g}$. Find the average power delivered to the train during the acceleration.",
+    "options": [
+      {
+        "key": "A",
+        "text": "$16\\text{ W}$"
+      },
+      {
+        "key": "B",
+        "text": "$8.0\\text{ W}$"
+      },
+      {
+        "key": "C",
+        "text": "$1000\\text{ W}$"
+      },
+      {
+        "key": "D",
+        "text": "$800\\text{ W}$"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'b' (previously misread as D and merged as trailing 'b' into option D). $P_{\\text{avg}} = \\frac{\\frac{1}{2}mv^2}{\\Delta t} = \\frac{0.5(0.875)(0.620)^2}{0.0210} = 8.01 \\approx 8.0\\text{ W}$ -> B."
+  },
+  {
+    "id": "mid2_41-1_q15",
+    "examId": "mid2_41-1",
+    "qNumber": 15,
+    "stem": "The speed of a moving particle will decrease if the net work is negative, because:",
+    "options": [
+      {
+        "key": "A",
+        "text": "the final kinetic energy of the particle will be larger than the initial energy."
+      },
+      {
+        "key": "B",
+        "text": "the final kinetic energy of the particle will be less than the initial energy."
+      },
+      {
+        "key": "C",
+        "text": "the final kinetic energy of the particle will be equal to the initial energy."
+      },
+      {
+        "key": "D",
+        "text": "none of the above"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Yellow box reads 'b' (previously misread as D and merged as trailing 'b' into option D). By the work-kinetic energy theorem $W_{\\text{net}} = K_f - K_i$, negative net work implies $K_f < K_i$ -> B."
+  },
+  {
+    "id": "mid2_40-2_q7",
+    "examId": "mid2_40-2",
+    "qNumber": 7,
+    "stem": "Which of the following statements is most correct?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It is possible for an object to have motion in the absence of forces on the object."
+      },
+      {
+        "key": "B",
+        "text": "It is possible to have forces on an object in the absence of motion of the object."
+      },
+      {
+        "key": "C",
+        "text": "Neither (a) nor (b) is correct."
+      },
+      {
+        "key": "D",
+        "text": "Both (a) and (b) are correct."
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Fixed joined words 'ismost' -> 'is most' and 'Neither(a)' -> 'Neither (a)'. Yellow highlight is on D. By Newton's first law, constant-velocity motion requires no force (a is true), and balanced forces can act on a stationary object (b is true) -> D."
+  },
+  {
+    "id": "mid2_40-2_q9",
+    "examId": "mid2_40-2",
+    "qNumber": 9,
+    "stem": "A $2\\text{ kg}$ block slides down a frictionless incline from point A to point B. A force (magnitude $P = 3\\text{ N}$) acts on the block between A and B, as shown. If the distance between A and B is $2\\text{ m}$ and the kinetic energy of the block at A is $10\\text{ J}$, what is the kinetic energy of the block at B?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$27\\text{ J}$"
+      },
+      {
+        "key": "B",
+        "text": "$20\\text{ J}$"
+      },
+      {
+        "key": "C",
+        "text": "$24\\text{ J}$"
+      },
+      {
+        "key": "D",
+        "text": "$17\\text{ J}$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Stripped leading '9- ' from stem and formatted units in KaTeX. Yellow highlight is on C. With incline angle $30^\\circ$ and $P$ directed up the incline opposite to motion: $K_B = K_A + mgd\\sin 30^\\circ - Pd = 10 + 2(9.8)(2)(0.5) - 3(2) = 23.6 \\approx 24\\text{ J}$ -> C."
+  },
+  {
+    "id": "mid2_40-2_q12",
+    "examId": "mid2_40-2",
+    "qNumber": 12,
+    "stem": "If the scalar (dot) product of two vectors is negative, it means that",
+    "options": [
+      {
+        "key": "A",
+        "text": "the angle between the vectors is less than 90 degrees."
+      },
+      {
+        "key": "B",
+        "text": "the angle between the vectors is 90 degrees."
+      },
+      {
+        "key": "C",
+        "text": "the angle between the vectors is greater than 270 degrees."
+      },
+      {
+        "key": "D",
+        "text": "the angle between the vectors is between 90 and 180 degrees."
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Fixed joined word 'Ifthe' -> 'If the'. Yellow highlight is on D. Since $\\vec{A}\\cdot\\vec{B} = AB\\cos\\theta < 0$ requires $\\cos\\theta < 0$, the angle $\\theta$ between the two vectors lies between $90^\\circ$ and $180^\\circ$ -> D."
+  },
+  {
+    "id": "mid2_40-2_q14",
+    "examId": "mid2_40-2",
+    "qNumber": 14,
+    "stem": "The sports car is rounding a flat curve with radius $r = 230\\text{ m}$. If the coefficient of static friction between tires and road is $0.9$, what is the maximum speed at which the driver can take the curve without sliding?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$45\\text{ m/s}$"
+      },
+      {
+        "key": "B",
+        "text": "$2\\text{ km/s}$"
+      },
+      {
+        "key": "C",
+        "text": "$100\\text{ m/s}$"
+      },
+      {
+        "key": "D",
+        "text": "$10\\text{ km/s}$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Fixed 'Thesports' -> 'The sports', ligature 'fl' in 'flat', and stripped stray figure label 'r' from option D ('10 km/s r' -> '10 km/s'). Yellow highlight is on A. $v_{\\max} = \\sqrt{\\mu_s g r} = \\sqrt{0.9 \\times 9.8 \\times 230} = 45.04 \\approx 45\\text{ m/s}$ -> A."
+  },
+  {
+    "id": "mid1_46-1_q2",
+    "examId": "mid1_46-1",
+    "qNumber": 2,
+    "stem": "A car travelled east 6 km in 3 min, then it reversed its direction and travelled 8 km in 5 min. what is the average velocity in (km/h)",
+    "options": [
+      {
+        "key": "A",
+        "text": "15"
+      },
+      {
+        "key": "B",
+        "text": "-105"
+      },
+      {
+        "key": "C",
+        "text": "105"
+      },
+      {
+        "key": "D",
+        "text": "-15"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Displacement = +6 km - 8 km = -2 km; total time = 3 min + 5 min = 8 min = 8/60 h. Average velocity = (-2)/(8/60) = -15 km/h (Option D). PDF page 3 confirms D) -15 is highlighted red; automated red-text extractor misaligned to C."
+  },
+  {
+    "id": "mid1_45-2_q3",
+    "examId": "mid1_45-2",
+    "qNumber": 3,
+    "stem": "Suppose an elevator is moving downward . It is slowing down as it approaches the ground level . Determine which velocity versus time graphs best describes the motion of the elevator.",
+    "options": [
+      {
+        "key": "A",
+        "text": "(III)"
+      },
+      {
+        "key": "B",
+        "text": "(IV)"
+      },
+      {
+        "key": "C",
+        "text": "(I)"
+      },
+      {
+        "key": "D",
+        "text": "(II)"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "verified_solution",
+    "status": "ok",
+    "derivation": "Taking upward as positive, an elevator moving downward has v_y < 0; slowing down means |v_y| decreases toward 0 (positive slope approaching the t-axis from below), which is graph (II) = Option D. Graph (I) (highlighted red in PDF as C) shows v_y > 0 with positive slope (speeding up), impossible for slowing-down motion under any sign convention. Note: the 4-graph figure on page 3 is also missing from stemFigures.",
+    "sourcePage": 3,
+    "page": 3,
+    "figure_bboxes": [
+      [
+        126,
+        420,
+        898,
+        532
+      ]
+    ]
+  },
+  {
+    "id": "mid1_47-2-mid1_q11",
+    "examId": "mid1_47-2-mid1",
+    "qNumber": 11,
+    "stem": "A car travels at constant speed along the curved path shown from above in Figure. Which vector best represents the car’s acceleration at position A?",
+    "options": [
+      {
+        "key": "A",
+        "text": "4"
+      },
+      {
+        "key": "B",
+        "text": "3"
+      },
+      {
+        "key": "C",
+        "text": "2"
+      },
+      {
+        "key": "D",
+        "text": "1"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Constant speed along a curved path has purely centripetal acceleration directed inward toward the center of curvature (vector 4 = Option A). Removed leaked figure labels '3 4 A 2 1' from stem."
+  },
+  {
+    "id": "mid1_46-2_q3",
+    "examId": "mid1_46-2",
+    "qNumber": 3,
+    "stem": "the next graph represents the change in velocity (v) with time (t) of motorcycle along a straight path. Which of the following accelerations (a) could be correct?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$-5t$"
+      },
+      {
+        "key": "B",
+        "text": "$5t$"
+      },
+      {
+        "key": "C",
+        "text": "$-5$"
+      },
+      {
+        "key": "D",
+        "text": "$5$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "The v(t) graph is a straight line with negative slope, so acceleration a = dv/dt is a negative constant (-5, Option C). Repaired garbled option text from PDF page 3."
+  },
+  {
+    "id": "mid1_46-2_q4",
+    "examId": "mid1_46-2",
+    "qNumber": 4,
+    "stem": "An airplane initial landing speed is 50 m/s. If it stops in 500 m, then the acceleration (assumed to be constant) is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$-7.5\\ \\frac{\\text{m}}{\\text{s}^2}$"
+      },
+      {
+        "key": "B",
+        "text": "$10\\ \\frac{\\text{m}}{\\text{s}^2}$"
+      },
+      {
+        "key": "C",
+        "text": "$-2.5\\ \\frac{\\text{m}}{\\text{s}^2}$"
+      },
+      {
+        "key": "D",
+        "text": "$5.0\\ \\frac{\\text{m}}{\\text{s}^2}$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "0 = 50^2 + 2a(500) => a = -2500/1000 = -2.5 m/s^2 (Option C). Repaired garbled unit symbols ('* * * *' and '+,') from PDF page 3."
+  },
+  {
+    "id": "mid1_46-1_q3",
+    "examId": "mid1_46-1",
+    "qNumber": 3,
+    "stem": "The following graph represents the relation between acceleration (a) and time (t) in 1D motion. Which of the following velocities (v) could be correct? (assume $v_{i}$ = 0)",
+    "options": [
+      {
+        "key": "A",
+        "text": "$3t^2$"
+      },
+      {
+        "key": "B",
+        "text": "$-3t$"
+      },
+      {
+        "key": "C",
+        "text": "$3t$"
+      },
+      {
+        "key": "D",
+        "text": "$-3t^2$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "The a(t) graph is a constant positive horizontal line; with v_i = 0, v(t) = at = 3t (Option C). Repaired garbled option text from PDF page 3."
+  },
+  {
+    "id": "mid1_46-1_q4",
+    "examId": "mid1_46-1",
+    "qNumber": 4,
+    "stem": "An airport runway is 200 m long. What is the maximum initial landing speed for an airplane, if the acceleration is assumed to be constant at $5.8\\text{ m/s}^2$ and the airplane comes to stop at the end of the runway?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$24.5\\ \\frac{\\text{m}}{\\text{s}}$"
+      },
+      {
+        "key": "B",
+        "text": "$34.1\\ \\frac{\\text{m}}{\\text{s}}$"
+      },
+      {
+        "key": "C",
+        "text": "$48.2\\ \\frac{\\text{m}}{\\text{s}}$"
+      },
+      {
+        "key": "D",
+        "text": "$17.3\\ \\frac{\\text{m}}{\\text{s}}$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "v_0 = sqrt(2 * 5.8 * 200) = 48.17 ~ 48.2 m/s (Option C). Repaired garbled unit symbols ('& & & &' and \"'\") from PDF page 3."
+  },
+  {
+    "id": "mid1_44-3_q17",
+    "examId": "mid1_44-3",
+    "qNumber": 17,
+    "stem": "A particle moves in the $xy$ plane, starting from the origin at $t = 0$ with an initial velocity having an $x$ component of $18\\text{ m/s}$ and a $y$ component of $-12\\text{ m/s}$. The particle experiences an acceleration in the $x$ direction, given by $a_x = 3.0\\text{ m/s}^2$. Calculate the speed of the particle at $t = 5.0\\text{ s}$.",
+    "options": [
+      {
+        "key": "A",
+        "text": "35 m/s"
+      },
+      {
+        "key": "B",
+        "text": "29 m/s"
+      },
+      {
+        "key": "C",
+        "text": "23 m/s"
+      },
+      {
+        "key": "D",
+        "text": "15 m/s"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "v_x = 18 + 3.0(5.0) = 33 m/s, v_y = -12 m/s; v = sqrt(33^2 + (-12)^2) = 35.1 ~ 35 m/s (Option A). Repaired displaced subscript '_x' in stem from PDF page 5."
+  },
+  {
+    "id": "mid2_45-2_q2",
+    "examId": "mid2_45-2",
+    "qNumber": 2,
+    "stem": "If the only forces acting on a $2\\text{ kg}$ mass are $\\vec{F}_1 = (3\\hat{i} - 8\\hat{j})\\text{ N}$ and $\\vec{F}_2 = (5\\hat{i} + 3\\hat{j})\\text{ N}$, what is the magnitude of the acceleration of the particle?",
+    "options": [
+      {
+        "key": "A",
+        "text": "4.7 $m/s^{2}$"
+      },
+      {
+        "key": "B",
+        "text": "6.3 $m/s^{2}$"
+      },
+      {
+        "key": "C",
+        "text": "8.2 $m/s^{2}$"
+      },
+      {
+        "key": "D",
+        "text": "7.7 $m/s^{2}$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "F_net = (8i - 5j) N; |F_net| = sqrt(89) = 9.434 N; a = 9.434/2 = 4.72 ~ 4.7 m/s^2 (Option A). Restored missing inline force vectors from PDF page 1."
+  },
+  {
+    "id": "mid2_45-2_q8",
+    "examId": "mid2_45-2",
+    "qNumber": 8,
+    "stem": "An engineer is designing a curved off-ramp for a freeway. Since the off-ramp is curved, he wants to bank it to make it less likely that motorists going too fast will wipe out. If the radius of the curve is $r = 80\\text{ m}$, how great should the banking angle, $\\theta$, be so that for a car going at a speed $v = 20\\text{ m/s}$, no static friction force whatsoever is required to allow the car to make the curve?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$18^{o}$"
+      },
+      {
+        "key": "B",
+        "text": "$20^{o}$"
+      },
+      {
+        "key": "C",
+        "text": "$24^{o}$"
+      },
+      {
+        "key": "D",
+        "text": "$27^{o}$"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "tan(theta) = v^2/(rg) = 400/(80*9.8) = 0.5102 => theta = 27.0 deg (Option D). Removed leaked symbol 'q' from stem."
+  },
+  {
+    "id": "final_36-2_q14",
+    "examId": "final_36-2",
+    "qNumber": 14,
+    "stem": "An archer (رامي السهام) pulls his bowstring (قوس مرن) back $0.4\\text{ m}$ by exerting a force that increases uniformly from zero to $250\\text{ N}$. The work done by the archer in pulling the bow (قوس) is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$46\\text{ J}$"
+      },
+      {
+        "key": "B",
+        "text": "$40\\text{ J}$"
+      },
+      {
+        "key": "C",
+        "text": "$50\\text{ J}$"
+      },
+      {
+        "key": "D",
+        "text": "$36\\text{ J}$"
+      },
+      {
+        "key": "E",
+        "text": "$65\\text{ J}$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "verified_solution",
+    "status": "ok",
+    "derivation": "Force increases uniformly from 0 to 250 N over d = 0.4 m (verified on page_0003.jpg & page_0004.jpg). W = (1/2) F_max d = 0.5 * 250 * 0.4 = 50 J (C). Page 1 key table erroneously retained A (46 J, from Serway 230 N version)."
+  },
+  {
+    "id": "final_36-1_q5",
+    "examId": "final_36-1",
+    "qNumber": 5,
+    "stem": "A particle moves along the $x$ axis. Its position is given by the equation $x = 2 + 3t - 4t^2$ with $x$ in meters and $t$ in seconds. The particle will change its direction at",
+    "options": [
+      {
+        "key": "A",
+        "text": "$2.56\\text{ m}$"
+      },
+      {
+        "key": "B",
+        "text": "$3.56\\text{ m}$"
+      },
+      {
+        "key": "C",
+        "text": "$4.56\\text{ m}$"
+      },
+      {
+        "key": "D",
+        "text": "$5.56\\text{ m}$"
+      },
+      {
+        "key": "E",
+        "text": "$6.56\\text{ m}$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "verified_solution",
+    "status": "ok",
+    "derivation": "x(t) = 2 + 3t - 4t^2 (verified on page_0002.jpg). Direction reverses when v = dx/dt = 3 - 8t = 0 => t = 3/8 = 0.375 s. x(0.375) = 2 + 3(0.375) - 4(0.375)^2 = 2.5625 m ≈ 2.56 m (A). Page 1 key table erroneously listed C (4.56 m)."
+  },
+  {
+    "id": "final_36-1_q23",
+    "examId": "final_36-1",
+    "qNumber": 23,
+    "stem": "A cord of $1\\text{ m}$ length suspends vertically a wooden block of mass $999\\text{ g}$. A $1\\text{ g}$ bullet travelling horizontally hits the block. If the bullet stays inside the block and the cord moves up, making a maximum angle of $60^\\circ$ to the vertical what was the speed of the bullet.",
+    "options": [
+      {
+        "key": "A",
+        "text": "$100\\text{ m/s}$"
+      },
+      {
+        "key": "B",
+        "text": "$254\\text{ m/s}$"
+      },
+      {
+        "key": "C",
+        "text": "$316\\text{ m/s}$"
+      },
+      {
+        "key": "D",
+        "text": "$557/\\text{s}$"
+      },
+      {
+        "key": "E",
+        "text": "$210\\text{ m/s}$"
+      }
+    ],
+    "correctOption": null,
+    "answerSource": "unverified_typo",
+    "status": "unverified",
+    "derivation": "Ballistic pendulum (verified on page_0004.jpg): m_b = 1 g, m_w = 999 g, L = 1 m, theta = 60 deg. h = L(1 - cos 60 deg) = 0.5 m; v_after = sqrt(2gh) = 3.13 m/s (3.16 m/s for g=10). v_bullet = ((m_b+m_w)/m_b) v_after = 1000 * 3.13 = 3130 m/s (3162 m/s for g=10). None of options A-E (100, 254, 316, 557, 210 m/s) matches; genuine exam typo."
+  },
+  {
+    "id": "final_43-2_q8",
+    "examId": "final_43-2",
+    "qNumber": 8,
+    "stem": "The $x$ components of a spacecraft’s initial velocity and acceleration are $v_{0x} = 22\\text{ m/s}$, and $a_x = 24\\text{ m/s}^2$ respectively. The corresponding $y$ components are $v_{0y} = 14\\text{ m/s}$, and $a_y = 12\\text{ m/s}^2$. At time $t = 7\\text{ s}$, the magnitude of the spacecraft’s final velocity is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "123 m/s"
+      },
+      {
+        "key": "B",
+        "text": "214 m/s"
+      },
+      {
+        "key": "C",
+        "text": "76 m/s"
+      },
+      {
+        "key": "D",
+        "text": "274 m/s"
+      }
+    ],
+    "correctOption": "B",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Fixed garbled stem from page_0001.jpg. v_x = 22 + 24(7) = 190 m/s, v_y = 14 + 12(7) = 98 m/s => v = sqrt(190^2 + 98^2) = 213.8 m/s ≈ 214 m/s (B)."
+  },
+  {
+    "id": "final_43-2_q23",
+    "examId": "final_43-2",
+    "qNumber": 23,
+    "stem": "If we know the potential energy function $U(x)$ for a conservative system in which a one-dimensional force $F(x)$ acts on a particle, we can find the force as:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$F(x) = -\\frac{du(x)}{dx} + u(x)$"
+      },
+      {
+        "key": "B",
+        "text": "$F(x) = \\frac{du(x)}{dx}$"
+      },
+      {
+        "key": "C",
+        "text": "$F(x) = -du(x)$"
+      },
+      {
+        "key": "D",
+        "text": "$F(x) = -\\frac{du(x)}{dx}$"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Fixed garbled fraction scraping in stem and options from page_0004.jpg. Conservative 1D force is F(x) = -dU(x)/dx (D)."
+  },
+  {
+    "id": "final_40-2_q6",
+    "examId": "final_40-2",
+    "qNumber": 6,
+    "stem": "At $t = 0$, a particle leaves the origin with a velocity of $7\\mathbf{i}\\text{ m/s}$ and moves in the $xy$ plane with a constant acceleration of $(3\\mathbf{i} - 2\\mathbf{j})\\text{ m/s}^2$. At the instant the $x$ coordinate of the particle is $20\\text{ m}$, what is the speed of the particle?",
+    "options": [
+      {
+        "key": "A",
+        "text": "13.6 m/s"
+      },
+      {
+        "key": "B",
+        "text": "16.2 m/s"
+      },
+      {
+        "key": "C",
+        "text": "12.5 m/s"
+      },
+      {
+        "key": "D",
+        "text": "14.7 m/s"
+      },
+      {
+        "key": "E",
+        "text": "24.3 m/s"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Fixed misplaced superscript in stem from page_0001.jpg. x = 7t + 1.5t^2 = 20 => t = 2 s; v = (13, -4) m/s => |v| = sqrt(185) = 13.6 m/s (A)."
+  },
+  {
+    "id": "final_40-2_q10",
+    "examId": "final_40-2",
+    "qNumber": 10,
+    "stem": "A $2\\text{ kg}$ object has acceleration $a = (i - 5j)\\text{ m/s}^2$. The magnitude of the resultant force acting on it is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "17.7 N"
+      },
+      {
+        "key": "B",
+        "text": "20.4 N"
+      },
+      {
+        "key": "C",
+        "text": "7.4 N"
+      },
+      {
+        "key": "D",
+        "text": "15.3 N"
+      },
+      {
+        "key": "E",
+        "text": "10.2 N"
+      }
+    ],
+    "correctOption": "E",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Cleaned math formatting in stem from page_0001.jpg. F = m|a| = 2*sqrt(1 + 25) = 10.2 N (E)."
+  },
+  {
+    "id": "final_40-1_q6",
+    "examId": "final_40-1",
+    "qNumber": 6,
+    "stem": "At $t = 0$, a particle leaves the origin with a velocity of $9\\mathbf{j}\\text{ m/s}$ and moves in the $xy$ plane with a constant acceleration of $(2\\mathbf{i} - 4\\mathbf{j})\\text{ m/s}^2$. At the instant the $x$ coordinate of the particle is $15\\text{ m}$, what is the speed of the particle?",
+    "options": [
+      {
+        "key": "A",
+        "text": "10 m/s"
+      },
+      {
+        "key": "B",
+        "text": "16 m/s"
+      },
+      {
+        "key": "C",
+        "text": "12 m/s"
+      },
+      {
+        "key": "D",
+        "text": "14 m/s"
+      },
+      {
+        "key": "E",
+        "text": "24 m/s"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Fixed misplaced superscript in stem from page_0001.jpg. x = t^2 = 15 => t = sqrt(15) s; v_x = 2*sqrt(15), v_y = 9 - 4*sqrt(15) => |v| = 10.1 m/s ≈ 10 m/s (A)."
+  },
+  {
+    "id": "final_40-1_q9",
+    "examId": "final_40-1",
+    "qNumber": 9,
+    "stem": "In the Atwood machine shown in the figure $m_{1}$=2 kg and $m_{2}$= 4 kg. If we ignore friction and the mass of the pulley and string, the tension in the string is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "45.13 N"
+      },
+      {
+        "key": "B",
+        "text": "20.54 N"
+      },
+      {
+        "key": "C",
+        "text": "39.22 N"
+      },
+      {
+        "key": "D",
+        "text": "26.13 N"
+      },
+      {
+        "key": "E",
+        "text": "29.46 N"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Removed stray superscript from option E (page_0002.jpg). Atwood T = 2*m1*m2*g/(m1+m2) = 2*2*4*9.8/6 = 26.13 N (D)."
+  },
+  {
+    "id": "final_40-1_q24",
+    "examId": "final_40-1",
+    "qNumber": 24,
+    "stem": "A rotating wheel requires 3 s to rotate through 37 revolutions. Its angular speed at the end of the 3 s interval is 95 rad/s. The angular acceleration of the wheel is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$11.67\\text{ rad/s}^2$"
+      },
+      {
+        "key": "B",
+        "text": "$16.21\\text{ rad/s}^2$"
+      },
+      {
+        "key": "C",
+        "text": "$8.11\\text{ rad/s}^2$"
+      },
+      {
+        "key": "D",
+        "text": "$13.36\\text{ rad/s}^2$"
+      },
+      {
+        "key": "E",
+        "text": "$9.48\\text{ rad/s}^2$"
+      }
+    ],
+    "correctOption": "A",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Removed leaked trailing option letters A)-E) from options (page_0004.jpg). theta = 37*2*pi = 232.48 rad, t = 3 s, w_f = 95 rad/s => alpha = 2(w_f t - theta)/t^2 = 11.67 rad/s^2 (A)."
+  },
+  {
+    "id": "final_39-2_q13",
+    "examId": "final_39-2",
+    "qNumber": 13,
+    "stem": "A block of weight $49\\text{ N}$ is pulled up on a smooth incline of angle $25^\\circ$ with a force of $40\\text{ N}$ that makes $30^\\circ$ with the incline. What is the acceleration of the block?",
+    "options": [
+      {
+        "key": "A",
+        "text": "3.72 $m/s^{2}$"
+      },
+      {
+        "key": "B",
+        "text": "21.74 $m/s^{2}$"
+      },
+      {
+        "key": "C",
+        "text": "11.19 $m/s^{2}$"
+      },
+      {
+        "key": "D",
+        "text": "2.79 $m/s^{2}$"
+      },
+      {
+        "key": "E",
+        "text": "15.68 $m/s^{2}$"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Removed leaked diagram labels (40 N, 30 deg, 25 deg) from stem (page_0002.jpg). m = 49/9.8 = 5 kg; a = (40 cos 30 deg - 49 sin 25 deg)/5 = 2.79 m/s^2 (D)."
+  },
+  {
+    "id": "final_39-2_q26",
+    "examId": "final_39-2",
+    "qNumber": 26,
+    "stem": "According to Newton's second law, the angular acceleration experienced by an object is directly proportional to (يتناسب طردياً مع):",
+    "options": [
+      {
+        "key": "A",
+        "text": "the object's size"
+      },
+      {
+        "key": "B",
+        "text": "its moment of inertia"
+      },
+      {
+        "key": "C",
+        "text": "the net applied torque"
+      },
+      {
+        "key": "D",
+        "text": "the object mass"
+      },
+      {
+        "key": "E",
+        "text": "the object density"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Fixed garbled Arabic parenthetical text from page_0004.jpg. alpha = tau_net / I is directly proportional to net applied torque (C)."
+  },
+  {
+    "id": "final_answer-past-final_q1",
+    "examId": "final_answer-past-final",
+    "qNumber": 1,
+    "stem": "From Hook’s law, F=-kx, where F is the force with dimension of ($MLT^{-2}$), and x is spring extended length. The dimension of the spring constant k is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$MT^2$"
+      },
+      {
+        "key": "B",
+        "text": "$ML^2T^2$"
+      },
+      {
+        "key": "C",
+        "text": "$MT^{-2}$"
+      },
+      {
+        "key": "D",
+        "text": "$ML^{-2}T^{-2}$"
+      },
+      {
+        "key": "E",
+        "text": "$ML^{-2}T^2$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Restored lost superscripts on options from page_0001.jpg. [k] = [F]/[x] = (MLT^-2)/L = MT^-2 (C)."
+  },
+  {
+    "id": "final_answer-past-final_q7",
+    "examId": "final_answer-past-final",
+    "qNumber": 7,
+    "stem": "Two blocks are connected by a string and pulley as shown. Assuming that the string and pulley are massless, the magnitude of the acceleration of each block is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0.049\\text{ m/s}^2$"
+      },
+      {
+        "key": "B",
+        "text": "$0.020\\text{ m/s}^2$"
+      },
+      {
+        "key": "C",
+        "text": "$0.98\\text{ m/s}^2$"
+      },
+      {
+        "key": "D",
+        "text": "$0.0098\\text{ m/s}^2$"
+      },
+      {
+        "key": "E",
+        "text": "$0.54\\text{ m/s}^2$"
+      }
+    ],
+    "correctOption": "C",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Restored lost superscripts on options from page_0001.jpg. Atwood (90 g, 110 g): a = 9.8*(110-90)/(110+90) = 0.98 m/s^2 (C)."
+  },
+  {
+    "id": "final_answer-past-final_q17",
+    "examId": "final_answer-past-final",
+    "qNumber": 17,
+    "stem": "A rotating wheel requires 3 s to rotate through 37 revolutions. Its angular speed at the end of the 3 s interval is 98 rad/s. The angular acceleration of the wheel is:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$11.7\\text{ rad/s}^2$"
+      },
+      {
+        "key": "B",
+        "text": "$4.8\\text{ rad/s}^2$"
+      },
+      {
+        "key": "C",
+        "text": "$16.5\\text{ rad/s}^2$"
+      },
+      {
+        "key": "D",
+        "text": "$13.7\\text{ rad/s}^2$"
+      },
+      {
+        "key": "E",
+        "text": "$8.4\\text{ rad/s}^2$"
+      }
+    ],
+    "correctOption": "D",
+    "answerSource": "official_key_verified",
+    "status": "ok",
+    "derivation": "Restored lost superscripts on options from page_0002.jpg. theta = 37*2*pi = 232.48 rad, t = 3 s, w_f = 98 rad/s => alpha = 2(98*3 - 232.48)/9 = 13.67 rad/s^2 ≈ 13.7 rad/s^2 (D)."
+  }
+]

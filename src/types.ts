@@ -59,6 +59,11 @@ export interface SkillInfo {
   finalRank: number | null;
 }
 
+export interface MissingQuestionInfo {
+  qNumber: number;
+  reasonAr: string;
+}
+
 export interface ExamInfo {
   id: string;
   examType: ScopeId;
@@ -66,6 +71,8 @@ export interface ExamInfo {
   titleAr: string;
   titleEn: string;
   questionCount: number;
+  expectedCount?: number;
+  missingQuestions?: MissingQuestionInfo[];
   questionIds: string[];
   isOfficialKey?: boolean;
   isRecent?: boolean;
@@ -108,6 +115,9 @@ export interface QuestionItem {
 export interface PhysDataset {
   meta: {
     totalQuestions: number;
+    totalExpectedQuestions?: number;
+    totalMissingQuestions?: number;
+    completeExamsCount?: number;
     totalExams: number;
     totalSkills: number;
     totalMid1Questions: number;

@@ -79,6 +79,12 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   const [scopeFilter, setScopeFilter] = useState<ScopeFilter>('all');
   const [chapterFilter, setChapterFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showTransparency, setShowTransparency] = useState(false);
+
+  const partialExams = useMemo(
+    () => dataset.exams.filter((e) => e.missingQuestions && e.missingQuestions.length > 0),
+    [dataset.exams]
+  );
 
   // Compute scoped target questions, exams range, per-skill & per-chapter mastery
   const stats = useMemo(() => {
@@ -442,7 +448,19 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         </div>
 
         <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">التغطية</div>
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">التغطية</span>
+            {partialExams.length > 0 && (
+              <button
+                type="button"
+                data-transparency-toggle="true"
+                onClick={() => setShowTransparency((v) => !v)}
+                className="text-[10px] font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer tabular-nums"
+              >
+                الشفافية ({dataset.meta.totalMissingQuestions ?? 0} ناقص)
+              </button>
+            )}
+          </div>
           <div className="mt-1 flex items-baseline justify-between">
             <span className="text-lg font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
               {stats.examsCount} اختبار
@@ -453,6 +471,56 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Collapsible Archive Completeness Transparency Panel */}
+      {showTransparency && partialExams.length > 0 && (
+        <section
+          id="transparency-panel"
+          className="bg-white dark:bg-[#131920] border border-amber-200 dark:border-amber-900/70 rounded-md overflow-hidden"
+        >
+          <div className="px-4 py-2.5 border-b border-amber-200/70 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-extrabold text-slate-900 dark:text-slate-100">
+              اكتمال الاختبارات ({dataset.meta.completeExamsCount ?? dataset.exams.length - partialExams.length} / {dataset.exams.length} مكتمل)
+            </span>
+            <span className="font-mono text-[11px] text-amber-900 dark:text-amber-300 tabular-nums">
+              {dataset.meta.totalQuestions} / {dataset.meta.totalExpectedQuestions ?? dataset.meta.totalQuestions} سؤال متاح
+            </span>
+          </div>
+          <div className="max-h-60 overflow-auto">
+            <table className="w-full text-xs border-collapse">
+              <thead className="bg-[#FAFAF9] dark:bg-[#0B0F14] border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th className="px-3 py-1.5 text-start">الاختبار</th>
+                  <th className="px-2 py-1.5 text-center">المتاح</th>
+                  <th className="px-2 py-1.5 text-start">الناقص</th>
+                  <th className="px-3 py-1.5 text-start">السبب</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                {partialExams.map((ex) => {
+                  const miss = ex.missingQuestions ?? [];
+                  return (
+                    <tr key={ex.id} data-partial-exam-row={ex.id}>
+                      <td className="px-3 py-1.5 font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                        {ex.titleAr}
+                      </td>
+                      <td dir="ltr" className="px-2 py-1.5 text-center font-mono font-bold text-amber-800 dark:text-amber-300 tabular-nums whitespace-nowrap">
+                        {ex.questionCount}/{ex.expectedCount ?? ex.questionCount + miss.length}
+                      </td>
+                      <td className="px-2 py-1.5 text-slate-700 dark:text-slate-300 tabular-nums">
+                        س {miss.map((m) => m.qNumber).join('، ')}
+                      </td>
+                      <td className="px-3 py-1.5 text-slate-500 dark:text-slate-400">
+                        {Array.from(new Set(miss.map((m) => m.reasonAr))).join(' / ')}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* Skills Analysis & Final Priority Table */}
       <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">

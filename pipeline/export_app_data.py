@@ -8,6 +8,7 @@ from config import (
     MANIFEST_PATH,
     PIPELINE_DIR,
     REPO_ROOT,
+    REVIEW_QUEUE_PATH,
     atomic_write_json,
     load_json,
     term_sort_key,
@@ -47,6 +48,24 @@ def compute_tier(final_count: int) -> int:
     if final_count >= 1:
         return 4
     return 0
+
+
+def missing_reason_ar(q: dict) -> str:
+    reasons = set(q.get("quarantineReasons", []))
+    if q.get("kind") == "written" or "written_question_needs_key" in reasons:
+        return "مقالي"
+    if any(r.startswith("empty_option") for r in reasons):
+        return "ناقص بالمسح"
+    note = str(q.get("solutionNote") or q.get("note") or q.get("derivation") or "").lower()
+    if any(w in note for w in ("cut off", "cut-off", "omitting", "missing option", "cropped", "illegible")):
+        return "ناقص بالمسح"
+    if any(
+        w in r
+        for r in reasons
+        for w in ("discrepancy", "contradiction", "ambiguous", "typo", "unverified_visual", "unverified_unverified")
+    ):
+        return "خطأ بالنسخة"
+    return "غير مؤكد"
 
 
 def main() -> None:
@@ -227,12 +246,27 @@ def main() -> None:
     for s in skills_out:
         s["finalRank"] = rank_map.get(s["id"], None)
 
+    # Group quarantined/excluded questions per exam (excluding final_unknown random compilation)
+    review_queue = load_json(REVIEW_QUEUE_PATH, {}).get("questions", [])
+    missing_by_exam: dict[str, list[dict]] = defaultdict(list)
+    for rq in review_queue:
+        reid = rq.get("examId", "")
+        if not reid or reid == "final_unknown":
+            continue
+        missing_by_exam[reid].append({
+            "qNumber": int(rq["qNumber"]),
+            "reasonAr": missing_reason_ar(rq),
+        })
+    for reid in missing_by_exam:
+        missing_by_exam[reid].sort(key=lambda x: x["qNumber"])
+
     # Exams list (newest first)
     exams_out = []
     for eid, qs in sorted_exam_items:
         qs_sorted = sorted(qs, key=lambda q: (q["qNumber"], q["id"]))
         first = qs_sorted[0]
         title_ar, title_en = exam_display_titles(eid, first["examType"], first["term"])
+        miss_list = missing_by_exam.get(eid, [])
         exams_out.append({
             "id": eid,
             "examType": first["examType"],
@@ -240,15 +274,23 @@ def main() -> None:
             "titleAr": title_ar,
             "titleEn": title_en,
             "questionCount": len(qs_sorted),
+            "expectedCount": len(qs_sorted) + len(miss_list),
+            "missingQuestions": miss_list,
             "questionIds": [q["id"] for q in qs_sorted],
             "isOfficialKey": all(q.get("answerSource") != "verified_solution" for q in qs_sorted),
             "isRecent": eid in recent_any_ids,
             "constants": first.get("constants", []),
         })
 
+    total_missing = sum(len(ex["missingQuestions"]) for ex in exams_out)
+    complete_exams = sum(1 for ex in exams_out if len(ex["missingQuestions"]) == 0)
+
     out_payload = {
         "meta": {
             "totalQuestions": len(clean_questions),
+            "totalExpectedQuestions": len(clean_questions) + total_missing,
+            "totalMissingQuestions": total_missing,
+            "completeExamsCount": complete_exams,
             "totalExams": len(exams_out),
             "totalSkills": len(skills_out),
             "totalMid1Questions": sum(1 for q in clean_questions if q["examType"] == "mid1"),

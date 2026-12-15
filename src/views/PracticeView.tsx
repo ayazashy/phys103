@@ -52,6 +52,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     return dataset.exams.filter((ex) => ex.examType === filters.examType);
   }, [dataset.exams, filters.examType]);
 
+  const selectedExam = useMemo(
+    () => (filters.examId === 'all' ? undefined : dataset.exams.find((e) => e.id === filters.examId)),
+    [dataset.exams, filters.examId]
+  );
+
   const filteredQuestions = useMemo(() => {
     const base = dataset.questions.filter((q) => {
       if (filters.focusIds && filters.focusIds.length > 0 && !filters.focusIds.includes(q.id)) {
@@ -244,7 +249,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <option value="all">كل الاختبارات</option>
           {availableExams.map((ex) => (
             <option key={ex.id} value={ex.id}>
-              {ex.titleAr} ({ex.questionCount})
+              {ex.titleAr} ({ex.missingQuestions && ex.missingQuestions.length > 0 ? `${ex.questionCount}/${ex.expectedCount ?? ex.questionCount + ex.missingQuestions.length}` : ex.questionCount})
             </option>
           ))}
         </select>
@@ -343,6 +348,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           {filteredQuestions.length} سؤال
         </span>
       </div>
+
+      {selectedExam && selectedExam.missingQuestions && selectedExam.missingQuestions.length > 0 && (
+        <div
+          data-exam-transparency="true"
+          className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded-md px-3.5 py-2 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2 tabular-nums"
+        >
+          <span className="font-bold">
+            متاح {selectedExam.questionCount} / {selectedExam.expectedCount ?? selectedExam.questionCount + selectedExam.missingQuestions.length} سؤال
+          </span>
+          <span>
+            مستبعد: س {selectedExam.missingQuestions.map((m) => m.qNumber).join('، ')} (
+            {Array.from(new Set(selectedExam.missingQuestions.map((m) => m.reasonAr))).join(' / ')})
+          </span>
+        </div>
+      )}
 
       {!current ? (
         <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-8 text-center">

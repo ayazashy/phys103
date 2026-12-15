@@ -352,7 +352,21 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">{ex.questionCount} سؤال</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                    {ex.missingQuestions && ex.missingQuestions.length > 0 ? (
+                      <>
+                        <span className="font-semibold text-amber-800 dark:text-amber-300">
+                          {ex.questionCount} / {ex.expectedCount ?? ex.questionCount + ex.missingQuestions.length} سؤال
+                        </span>
+                        <span className="text-slate-500 dark:text-slate-400">
+                          · ناقص: س {ex.missingQuestions.map((m) => m.qNumber).join('، ')} (
+                          {Array.from(new Set(ex.missingQuestions.map((m) => m.reasonAr))).join(' / ')})
+                        </span>
+                      </>
+                    ) : (
+                      <span>{ex.questionCount} سؤال</span>
+                    )}
+                  </div>
                 </div>
                 <button
                   type="button"
