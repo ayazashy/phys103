@@ -6,7 +6,7 @@ dist/
 dist-ssr/
 
 # Local private visitor analytics & backups
-data/
+/data/
 scratch/
 *.bak
 *.bak2
