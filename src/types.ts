@@ -1,0 +1,174 @@
+export type ScopeId = 'mid1' | 'mid2' | 'final';
+export type ScopeFilter = 'all' | ScopeId;
+export type OptionKey = 'A' | 'B' | 'C' | 'D' | 'E';
+export type NavTab = 'roadmap' | 'practice' | 'exams' | 'formulas';
+export type ThemeMode = 'light' | 'dark';
+export type DashboardTargetMode = 'all' | 'mid1' | 'mid2' | 'final' | 'last_x';
+export type PracticeSortOrder = 'recent' | 'priority';
+export type RecencyFilter = 'all' | 'recent';
+
+export interface ScopeConfig {
+  id: ScopeId;
+  titleAr: string;
+  titleEn: string;
+  chapters: string[];
+  mockCount: number;
+  durationMin: number;
+}
+
+export interface FormulaItem {
+  label: string;
+  tex: string;
+}
+
+export interface ChapterInfo {
+  id: string;
+  code: string;
+  scope: ScopeId;
+  sections: string;
+  hours: number;
+  titleAr: string;
+  titleEn: string;
+  skillIds: string[];
+  questionCount: number;
+  repeatQuestionCount: number;
+  mid1Count: number;
+  mid2Count: number;
+  finalCount: number;
+  formulas: FormulaItem[];
+}
+
+export interface SkillInfo {
+  id: string;
+  chapterId: string;
+  section: string;
+  scope: ScopeId;
+  titleAr: string;
+  titleEn: string;
+  formulas: string[];
+  allCount: number;
+  mid1Count: number;
+  mid2Count: number;
+  finalCount: number;
+  distinctFinals: number;
+  recentFinalCount: number;
+  distinctRecentFinals: number;
+  recentMid1Count: number;
+  recentMid2Count: number;
+  finalTier: 0 | 1 | 2 | 3 | 4;
+  finalRank: number | null;
+}
+
+export interface ExamInfo {
+  id: string;
+  examType: ScopeId;
+  term: string;
+  titleAr: string;
+  titleEn: string;
+  questionCount: number;
+  questionIds: string[];
+  isOfficialKey?: boolean;
+  isRecent?: boolean;
+  constants: string[];
+}
+
+export interface QuestionOption {
+  key: OptionKey;
+  text: string;
+  figure?: string;
+}
+
+export interface QuestionOccurrence {
+  examId: string;
+  term: string;
+  qNumber: number;
+}
+
+export interface QuestionItem {
+  id: string;
+  examId: string;
+  examType: ScopeId;
+  term: string;
+  qNumber: number;
+  chapterId: string;
+  skillId: string;
+  section: string;
+  isFinal: boolean;
+  isRecent: boolean;
+  stem: string;
+  stemFigures: string[];
+  options: QuestionOption[];
+  correctOption: OptionKey;
+  isOfficialKey?: boolean;
+  constants: string[];
+  repeatCount: number;
+  occurrences: QuestionOccurrence[];
+}
+
+export interface PhysDataset {
+  meta: {
+    totalQuestions: number;
+    totalExams: number;
+    totalSkills: number;
+    totalMid1Questions: number;
+    totalMid2Questions: number;
+    totalFinalQuestions: number;
+    totalMid1Exams: number;
+    totalMid2Exams: number;
+    totalFinalExams: number;
+    recentFinalCount: number;
+    recentMid1Count: number;
+    recentMid2Count: number;
+    totalRepeats: number;
+    totalFigures: number;
+    chaptersCovered: number;
+    archiveTotalPdfs: number;
+  };
+  scopes: ScopeConfig[];
+  chapters: ChapterInfo[];
+  skills: SkillInfo[];
+  exams: ExamInfo[];
+  questions: QuestionItem[];
+}
+
+export interface AnswerEntry {
+  selected: OptionKey;
+  correct: boolean;
+  attempts: number;
+  updatedAt: string;
+}
+
+export interface ExamAttemptRecord {
+  id: string;
+  title: string;
+  mode: 'past' | 'mock';
+  total: number;
+  correct: number;
+  durationSec: number;
+  completedAt: string;
+}
+
+export interface ProgressState {
+  version: 1;
+  theme: ThemeMode;
+  answers: Record<string, AnswerEntry>;
+  bookmarks: Record<string, boolean>;
+  examHistory: ExamAttemptRecord[];
+  lastQuestionId: string | null;
+  dashboardTargetMode?: DashboardTargetMode;
+  dashboardLastExamType?: ScopeId;
+  dashboardLastCount?: number;
+}
+
+export interface PracticeFilterState {
+  chapterId: string;
+  skillId: string;
+  examType: ScopeFilter;
+  examId: string;
+  recency: RecencyFilter;
+  sortOrder: PracticeSortOrder;
+  status: 'all' | 'unseen' | 'wrong' | 'bookmarked';
+  repeatsOnly: boolean;
+  blindMode: boolean;
+  focusIds?: string[];
+}

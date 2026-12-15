@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "dev:expe": "vite --config vite.expe.config.ts",
+    "build:theo": "vite build",
+    "build:expe": "vite build --config vite.expe.config.ts",
+    "build": "npm run build:theo && npm run build:expe",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

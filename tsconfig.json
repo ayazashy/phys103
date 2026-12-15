@@ -15,5 +15,6 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false
   },
-  "include": ["src", "phys/103.tsx"]
+  "include": ["src", "expe/src", "expe/phys"]
 }
+

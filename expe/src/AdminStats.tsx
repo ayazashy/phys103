@@ -92,7 +92,7 @@ export default function AdminStats() {
           localData.totalVisitors = Object.keys(localData.visitors).length;
         }
         setData(localData);
-      } catch {}
+      } catch { }
     } finally {
       setLoading(false);
       setLastRefreshedAt(new Date());
@@ -193,7 +193,7 @@ export default function AdminStats() {
 
   // Format Date to Local Time
   const formatDate = (isoString: string) => {
-    if (!isoString) return '—';
+    if (!isoString) return '-';
     try {
       const d = new Date(isoString);
       return d.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' (' + d.toLocaleDateString('ar-SA') + ')';
@@ -304,11 +304,10 @@ export default function AdminStats() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setAutoRefresh(!autoRefresh)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                autoRefresh
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${autoRefresh
                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                   : 'bg-slate-800 text-slate-400 border-slate-700'
-              }`}
+                }`}
             >
               <Radio className={`w-3.5 h-3.5 ${autoRefresh ? 'animate-pulse text-emerald-400' : ''}`} />
               <span>{autoRefresh ? 'تحديث حي مفعل' : 'تحديث يدوي'}</span>
@@ -441,11 +440,10 @@ export default function AdminStats() {
               <button
                 key={f.id}
                 onClick={() => setFilterType(f.id as any)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer border ${
-                  filterType === f.id
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer border ${filterType === f.id
                     ? 'bg-indigo-600 text-white border-indigo-600 shadow'
                     : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'
-                }`}
+                  }`}
               >
                 {f.label}
               </button>
@@ -567,7 +565,7 @@ export default function AdminStats() {
                               ))}
                             </div>
                           ) : (
-                            <span className="text-slate-600 text-xs">—</span>
+                            <span className="text-slate-600 text-xs">-</span>
                           )}
                         </td>
 
@@ -575,11 +573,10 @@ export default function AdminStats() {
                         <td className="p-3.5 text-center whitespace-nowrap">
                           {typeof v.lastExamScore === 'number' ? (
                             <span
-                              className={`px-2 py-0.5 rounded font-bold text-xs ${
-                                v.lastExamScore >= 80
+                              className={`px-2 py-0.5 rounded font-bold text-xs ${v.lastExamScore >= 80
                                   ? 'bg-emerald-500/20 text-emerald-300'
                                   : 'bg-amber-500/20 text-amber-300'
-                              }`}
+                                }`}
                             >
                               {v.lastExamScore}%
                             </span>

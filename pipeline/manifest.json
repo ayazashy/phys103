@@ -1,0 +1,2623 @@
+{
+  "total_pdfs": 61,
+  "total_pages": 327,
+  "pilot_ids": [
+    "mid1_40-2",
+    "mid2_47-2-mid2-103",
+    "final_answer-past-final",
+    "mid1_44-1-ans"
+  ],
+  "exams": [
+    {
+      "exam_id": "mid1_30-1",
+      "exam_type": "mid1",
+      "term": "1430-1",
+      "filename": "30-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/30-1.pdf",
+      "sha256": "ef11f804a9afd503f70b5640111cad3aa68759ebf8025c9bc5d0bef010bbafcf",
+      "size_bytes": 25004,
+      "page_count": 1,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 1,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 614.0,
+          "height_pt": 852.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_33-1",
+      "exam_type": "mid1",
+      "term": "1433-1",
+      "filename": "33-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/33-1.pdf",
+      "sha256": "9be197677bd69ae797d78090d0bc17c68bb7961862f6eee5ed23964331e6dcb4",
+      "size_bytes": 450094,
+      "page_count": 6,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 2,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 3,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 4,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 5,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 6,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_33-2",
+      "exam_type": "mid1",
+      "term": "1433-2",
+      "filename": "33-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/33-2.pdf",
+      "sha256": "45c37c2b4c6e8bfe4239362080ef438d8e917161bef26eb284898d91680d3e08",
+      "size_bytes": 429657,
+      "page_count": 6,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 2,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 3,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 4,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 5,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        },
+        {
+          "page": 6,
+          "width_pt": 566.4,
+          "height_pt": 812.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_34-2",
+      "exam_type": "mid1",
+      "term": "1434-2",
+      "filename": "34-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/34-2.pdf",
+      "sha256": "cbff47e21445c535eb281c71bdee930dce7007535daa766ef783a1c99479b140",
+      "size_bytes": 1302312,
+      "page_count": 2,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 2,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_35-2",
+      "exam_type": "mid1",
+      "term": "1435-2",
+      "filename": "35-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/35-2.pdf",
+      "sha256": "5a6bc6d86fed0f34dcf55c6a14d484c0927d754b6926d364010e6d337ffc2d15",
+      "size_bytes": 1686424,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_36-1",
+      "exam_type": "mid1",
+      "term": "1436-1",
+      "filename": "36-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/36-1.pdf",
+      "sha256": "c978bcf466a57914ad4951df936358f6fdf3541b2578af7017f2fbe2a360f4f3",
+      "size_bytes": 601812,
+      "page_count": 6,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 3325,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 841.8
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 841.8
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 841.8
+        },
+        {
+          "page": 4,
+          "width_pt": 600.0,
+          "height_pt": 1282.5
+        },
+        {
+          "page": 5,
+          "width_pt": 600.0,
+          "height_pt": 1255.5
+        },
+        {
+          "page": 6,
+          "width_pt": 600.0,
+          "height_pt": 1526.2
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_36-2",
+      "exam_type": "mid1",
+      "term": "1436-2",
+      "filename": "36-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/36-2.pdf",
+      "sha256": "8942b8b6c8c5f7f76a2d0dc840bbf7fd2be1f839e040154f2342e17fbef12f22",
+      "size_bytes": 169781,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 4658,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_36-s",
+      "exam_type": "mid1",
+      "term": "1436-S",
+      "filename": "36-S.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/36-S.pdf",
+      "sha256": "98709e7015398269db2e26749cd977fa57f5637329d2f3235806ae81f487253f",
+      "size_bytes": 1323875,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_38-1",
+      "exam_type": "mid1",
+      "term": "1438-1",
+      "filename": "38-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/38-1.pdf",
+      "sha256": "c0f84825c2ec14e2bca7e4343844ef73f5d2f93cb9661bb58f0cc854b838abaf",
+      "size_bytes": 1109297,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.2,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.2,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.2,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_40-1",
+      "exam_type": "mid1",
+      "term": "1440-1",
+      "filename": "40-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/40-1.pdf",
+      "sha256": "7f3a2d69d9bc6d7bf6b55ed4af68106552cd0013a150f223e5f4219583be9e16",
+      "size_bytes": 1581015,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_40-2",
+      "exam_type": "mid1",
+      "term": "1440-2",
+      "filename": "40-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/40-2.pdf",
+      "sha256": "4d531464d71f051e539b697126dcd40c0177cb3d2590549ca73554f25ed26147",
+      "size_bytes": 267109,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": true,
+      "embedded_text_chars": 3881,
+      "embedded_image_count": 26,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_41-1",
+      "exam_type": "mid1",
+      "term": "1441-1",
+      "filename": "41-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/41-1.pdf",
+      "sha256": "43ef49ff3fd4b711d1019ed44b86c75603c35e614915abf9c9efd0478fb54938",
+      "size_bytes": 449036,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 4471,
+      "embedded_image_count": 1,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_42-1",
+      "exam_type": "mid1",
+      "term": "1442-1",
+      "filename": "42-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/42-1.pdf",
+      "sha256": "2a8be442c225b2fa0649388c5794e49d7f8ec713eb82e4a04e4decfd8a7e7a51",
+      "size_bytes": 562606,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 4471,
+      "embedded_image_count": 1,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_42-2",
+      "exam_type": "mid1",
+      "term": "1442-2",
+      "filename": "42-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/42-2.pdf",
+      "sha256": "00c9cc92b0e58be36fabab3f93b2cdc481cb8d48f4ea40941bcdee74b27a849e",
+      "size_bytes": 1311470,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 5526,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_43-1",
+      "exam_type": "mid1",
+      "term": "1443-1",
+      "filename": "43-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/43-1.pdf",
+      "sha256": "864f648d1e7e69e8b20055d69a42ee2e4c1722450fe81d72bd13ba756cc5a047",
+      "size_bytes": 271282,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 5508,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_44-1-ans",
+      "exam_type": "mid1",
+      "term": "1444-1",
+      "filename": "44-1-Ans.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/44-1-Ans.pdf",
+      "sha256": "5a38ad7456672f8f43b2e2bc642e4ef99326babdbea26d507d90cfeb13f686d7",
+      "size_bytes": 130543,
+      "page_count": 1,
+      "is_answer_key": true,
+      "is_pilot": true,
+      "embedded_text_chars": 1217,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_44-1",
+      "exam_type": "mid1",
+      "term": "1444-1",
+      "filename": "44-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/44-1.pdf",
+      "sha256": "41b1cc96ece560f435b4cb67401f9c63525c4c2044040cff584ce4a619dd9213",
+      "size_bytes": 247233,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 6487,
+      "embedded_image_count": 8,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 5,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_44-3-ans",
+      "exam_type": "mid1",
+      "term": "1444-3",
+      "filename": "44-3-Ans.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/44-3-Ans.pdf",
+      "sha256": "7d4775bd9e22409fce60e9cd22bfc60ad38f0946a9c50a52d1ff5bb0d043eff2",
+      "size_bytes": 122346,
+      "page_count": 1,
+      "is_answer_key": true,
+      "is_pilot": false,
+      "embedded_text_chars": 1223,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_44-3",
+      "exam_type": "mid1",
+      "term": "1444-3",
+      "filename": "44-3.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/44-3.pdf",
+      "sha256": "e313044659ced6956defcd538b6707729b76627f2c447323870975ff86a84e58",
+      "size_bytes": 6029303,
+      "page_count": 16,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 12646,
+      "embedded_image_count": 105,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 5,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 6,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 7,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 8,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 9,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 10,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 11,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 12,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 13,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 14,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 15,
+          "width_pt": 595.3,
+          "height_pt": 842.8
+        },
+        {
+          "page": 16,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_45-1",
+      "exam_type": "mid1",
+      "term": "1445-1",
+      "filename": "45-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/45-1.pdf",
+      "sha256": "9db1ff082c7cec3fcb7512ead7b4df902e2c06d81ef1d3ce9ba1f5b5b5e0170f",
+      "size_bytes": 188601,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_45-2",
+      "exam_type": "mid1",
+      "term": "1445-2",
+      "filename": "45-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/45-2.pdf",
+      "sha256": "9e6a2649b11016ba63c7698c2e6487673925c448fad9ce2bac91b2367cc5d318",
+      "size_bytes": 5624859,
+      "page_count": 14,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 8433,
+      "embedded_image_count": 98,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 793.6
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 5,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 6,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 7,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 8,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 9,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 10,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 11,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 12,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 13,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 14,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_46-1",
+      "exam_type": "mid1",
+      "term": "1446-1",
+      "filename": "46-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/46-1.pdf",
+      "sha256": "5be1e7f584dd0679d806a112c4bcf9d4b28b8374474d43923e096a3bcbf8ab0b",
+      "size_bytes": 4430318,
+      "page_count": 14,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 9905,
+      "embedded_image_count": 57,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 5,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 6,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 7,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 8,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 9,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 10,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 11,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 12,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 13,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 14,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_46-2",
+      "exam_type": "mid1",
+      "term": "1446-2",
+      "filename": "46-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/46-2.pdf",
+      "sha256": "eaa907d6c8e8c48db91016148627b7163d0fe7bfc75425daff34ddea4976ecae",
+      "size_bytes": 5879111,
+      "page_count": 12,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 7882,
+      "embedded_image_count": 57,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 5,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 6,
+          "width_pt": 612.0,
+          "height_pt": 792.6
+        },
+        {
+          "page": 7,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 8,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 9,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 10,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 11,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        },
+        {
+          "page": 12,
+          "width_pt": 612.0,
+          "height_pt": 865.8
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_47-1",
+      "exam_type": "mid1",
+      "term": "1447-1",
+      "filename": "47-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/47-1.pdf",
+      "sha256": "9194ad954356ae3901c872aa1c35a958c3df47e31cede82dedc763cd59f701eb",
+      "size_bytes": 392305,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid1_47-2-mid1",
+      "exam_type": "mid1",
+      "term": "1447-2",
+      "filename": "47-2-mid1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الأولى/47-2-mid1.pdf",
+      "sha256": "0f049147c94a40dc4723b6aa0505b0743a918c715a2c0657a54bd20dcf188d7b",
+      "size_bytes": 734445,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 3782,
+      "embedded_image_count": 14,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_34-2",
+      "exam_type": "mid2",
+      "term": "1434-2",
+      "filename": "34-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/34-2.pdf",
+      "sha256": "859f7506b5f3ff27ebb492a3f4d26098c5c19da05e5a5036a08b94b8c4285c14",
+      "size_bytes": 1277265,
+      "page_count": 2,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 2,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_35-1",
+      "exam_type": "mid2",
+      "term": "1435-1",
+      "filename": "35-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/35-1.pdf",
+      "sha256": "9de14a41b3c9a8dbc8559b49c500f58be239fe6c7ebb4e94aab289fd681382b9",
+      "size_bytes": 1638805,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_35-2",
+      "exam_type": "mid2",
+      "term": "1435-2",
+      "filename": "35-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/35-2.pdf",
+      "sha256": "de6156247fd5a325e88bb77fafc8485044c6b0778535a17b0884b8c1318be703",
+      "size_bytes": 1531070,
+      "page_count": 2,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 2,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_36-1",
+      "exam_type": "mid2",
+      "term": "1436-1",
+      "filename": "36-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/36-1.pdf",
+      "sha256": "b49f54fda6231caed4701283d47999092b8ac3ca38c5901624392cd3c0a7ba93",
+      "size_bytes": 1582465,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_36-2",
+      "exam_type": "mid2",
+      "term": "1436-2",
+      "filename": "36-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/36-2.pdf",
+      "sha256": "8a5aa35a2dbad4b41e05ef5618890dda2090a9dd9e3c7fdedf481df5071d2032",
+      "size_bytes": 1741131,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_37-2",
+      "exam_type": "mid2",
+      "term": "1437-2",
+      "filename": "37-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/37-2.pdf",
+      "sha256": "05ff3b56596a03d93613fcd600ca43c408676836f7ff5c1bb8add895066b663c",
+      "size_bytes": 160739,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        },
+        {
+          "page": 2,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        },
+        {
+          "page": 3,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        },
+        {
+          "page": 4,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_38-1",
+      "exam_type": "mid2",
+      "term": "1438-1",
+      "filename": "38-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/38-1.pdf",
+      "sha256": "f95934a38a2297c626b334e5ab5515cb896767c5339f39723740d52bd96a721d",
+      "size_bytes": 826444,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_38-s",
+      "exam_type": "mid2",
+      "term": "1438-S",
+      "filename": "38-S.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/38-S.pdf",
+      "sha256": "d652039aa8443f6aa601e1a52c64fe23f13b36f50b3b565d290b5163c6e13776",
+      "size_bytes": 102162,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 5568,
+      "embedded_image_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_40-1",
+      "exam_type": "mid2",
+      "term": "1440-1",
+      "filename": "40-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/40-1.pdf",
+      "sha256": "29f253f0a0e627ff66d9c9489e054ab142bbbd9540c3f9bd55800d333da06825",
+      "size_bytes": 493471,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 5012,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_40-2",
+      "exam_type": "mid2",
+      "term": "1440-2",
+      "filename": "40-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/40-2.pdf",
+      "sha256": "9b9af7183c556420e9bc3b1bf0ffd7a5bc375f3a1e051ba2d567b3dc2ac6961d",
+      "size_bytes": 723979,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 4805,
+      "embedded_image_count": 20,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_41-1",
+      "exam_type": "mid2",
+      "term": "1441-1",
+      "filename": "41-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/41-1.pdf",
+      "sha256": "6b58105485c13d414589701924f826ad675e8c018cf89030b6c774bd8303f893",
+      "size_bytes": 142219,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 4546,
+      "embedded_image_count": 1,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_45-1",
+      "exam_type": "mid2",
+      "term": "1445-1",
+      "filename": "45-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/45-1.pdf",
+      "sha256": "0cb648772a7dfa4e5ff26be237f5a63201d92f9c6262a818c21b385b4f7356a5",
+      "size_bytes": 661940,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 5676,
+      "embedded_image_count": 11,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 5,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_45-2",
+      "exam_type": "mid2",
+      "term": "1445-2",
+      "filename": "45-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/45-2.pdf",
+      "sha256": "a8b265228ae0bf8baef2dab5a85b3462915c7cc66cb4dcde5be1ad8f07c73ed9",
+      "size_bytes": 380105,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 5137,
+      "embedded_image_count": 14,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_46-1",
+      "exam_type": "mid2",
+      "term": "1446-1",
+      "filename": "46-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/46-1.pdf",
+      "sha256": "f7a28431d2b9153cc853f06683ffc34dd3980e06d2b858a9f2186a4e81a9982d",
+      "size_bytes": 483593,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 5688,
+      "embedded_image_count": 8,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 5,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_46-2",
+      "exam_type": "mid2",
+      "term": "1446-2",
+      "filename": "46-2.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/46-2.pdf",
+      "sha256": "c7bab209b18b1c582b9110d70e3491970190f085ec36e1c94862930daaa12ab3",
+      "size_bytes": 391120,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_47-1",
+      "exam_type": "mid2",
+      "term": "1447-1",
+      "filename": "47-1.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/47-1.pdf",
+      "sha256": "7b5cf96274baeb711b5cd30cefda36561486d62c1397fcf15a11e0acfedc5273",
+      "size_bytes": 519611,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 6519,
+      "embedded_image_count": 11,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 5,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "mid2_47-2-mid2-103",
+      "exam_type": "mid2",
+      "term": "1447-2",
+      "filename": "47-2-mid2-103.pdf",
+      "rel_path": "theo/الاختبارات/النصفية الثانية/47-2-mid2-103.pdf",
+      "sha256": "7ce5277d875041a2a1f17b7bad22a25ce6eeaaf79b2975cfe488dfbf98230c20",
+      "size_bytes": 399555,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": true,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 2,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 3,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_35-1",
+      "exam_type": "final",
+      "term": "1435-1",
+      "filename": "35-1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/35-1.pdf",
+      "sha256": "97795cecf6b3797ed0b915128fbc6d8fcd09587a4711770e7998eacc0faee4b7",
+      "size_bytes": 5592625,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 5,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 4,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 5,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_36-1",
+      "exam_type": "final",
+      "term": "1436-1",
+      "filename": "36-1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/36-1.pdf",
+      "sha256": "6aaefd488d653376b64f238dd4dfe5675a670d2ca944a53df6793965bd43ebea",
+      "size_bytes": 16005337,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 4,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_36-2",
+      "exam_type": "final",
+      "term": "1436-2",
+      "filename": "36-2.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/36-2.pdf",
+      "sha256": "6f51600a2b8a4878a76ae0abd89c46eb25ed209f939ad8101eb68301c9f9ddf2",
+      "size_bytes": 6286938,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 5,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 4,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 5,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_36-s",
+      "exam_type": "final",
+      "term": "1436-S",
+      "filename": "36-S.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/36-S.pdf",
+      "sha256": "85f05eb76a4be2fa7d22ed3686507678cabf51615aca4a617d46563ad9cab91e",
+      "size_bytes": 4519095,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 4,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_37-1",
+      "exam_type": "final",
+      "term": "1437-1",
+      "filename": "37-1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/37-1.pdf",
+      "sha256": "1c62070a2008bb03aaf4df39eb3232cb8d607ee065defec3dab563e45067b37a",
+      "size_bytes": 732129,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 7740,
+      "embedded_image_count": 5,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.2,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.2,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.2,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.2,
+          "height_pt": 841.9
+        },
+        {
+          "page": 5,
+          "width_pt": 595.2,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "final_37-2",
+      "exam_type": "final",
+      "term": "1437-2",
+      "filename": "37-2.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/37-2.pdf",
+      "sha256": "46f07d536395e2018cf1794521f9fa644c24713e7919f7ac48084a56f1508031",
+      "size_bytes": 534331,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 5,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        },
+        {
+          "page": 2,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        },
+        {
+          "page": 3,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        },
+        {
+          "page": 4,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        },
+        {
+          "page": 5,
+          "width_pt": 595.4,
+          "height_pt": 841.7
+        }
+      ]
+    },
+    {
+      "exam_id": "final_39-2",
+      "exam_type": "final",
+      "term": "1439-2",
+      "filename": "39-2.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/39-2.pdf",
+      "sha256": "f0074d5f796025d5427be7ba076db60eb7ed4407007e6ccb1c2b019263077584",
+      "size_bytes": 650061,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 7836,
+      "embedded_image_count": 12,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_40-1",
+      "exam_type": "final",
+      "term": "1440-1",
+      "filename": "40-1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/40-1.pdf",
+      "sha256": "0f57b001fe21fa9dbb45d620e4b6ddd4d59ae1a687edbf5883572af2400e3ee2",
+      "size_bytes": 556041,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 8412,
+      "embedded_image_count": 11,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "final_40-2",
+      "exam_type": "final",
+      "term": "1440-2",
+      "filename": "40-2.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/40-2.pdf",
+      "sha256": "b47e9fbdce01530ee70fe8b49e2b9e84601c39d0f11c4f539289f3210280644f",
+      "size_bytes": 822638,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 7765,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "final_42-1",
+      "exam_type": "final",
+      "term": "1442-1",
+      "filename": "42-1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/42-1.pdf",
+      "sha256": "2c85a145c057f05de580fe10851f12228452e487afe796af5149a5596d44e7ce",
+      "size_bytes": 5506803,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "final_43-1",
+      "exam_type": "final",
+      "term": "1443-1",
+      "filename": "43-1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/43-1.pdf",
+      "sha256": "c04c2dfbd7805009fd50bc4d6e20d50564bdad6bad3368402974081ff2989adb",
+      "size_bytes": 1901054,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 8,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "final_43-2",
+      "exam_type": "final",
+      "term": "1443-2",
+      "filename": "43-2.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/43-2.pdf",
+      "sha256": "ff55abf7c50380c800d1053abe2bb9ab21e41f30cb5a4f06956d4abc1c63facb",
+      "size_bytes": 711020,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 8134,
+      "embedded_image_count": 8,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "final_44-1",
+      "exam_type": "final",
+      "term": "1444-1",
+      "filename": "44-1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/44-1.pdf",
+      "sha256": "d83222662e01c136d1259966684dd378e416ec64b2e0e3a3d33e762d1cced74d",
+      "size_bytes": 3043950,
+      "page_count": 16,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 16,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 5,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 6,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 7,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 8,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 9,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 10,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 11,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 12,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 13,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 14,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 15,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 16,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "final_45-1",
+      "exam_type": "final",
+      "term": "1445-1",
+      "filename": "45-1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/45-1.pdf",
+      "sha256": "73a99992be5f421d3ef49e7af8210d376bdcb420f96357ced1d8b861f4f30f88",
+      "size_bytes": 938390,
+      "page_count": 7,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 9270,
+      "embedded_image_count": 12,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 5,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 6,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        },
+        {
+          "page": 7,
+          "width_pt": 612.0,
+          "height_pt": 792.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_46-1",
+      "exam_type": "final",
+      "term": "1446-1",
+      "filename": "46-1_.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/46-1_.pdf",
+      "sha256": "3782fcdf296fd5c0e31ecb1688a4d4e3b56bc7ca98c676e5f75a6a9b55568e45",
+      "size_bytes": 931213,
+      "page_count": 6,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 7740,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 2,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 3,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 4,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 5,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 6,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_47-1",
+      "exam_type": "final",
+      "term": "1447-1",
+      "filename": "47 - 1.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/47 - 1.pdf",
+      "sha256": "35c64dc2088704ab8383dd8a9b8de24db7874aae6583f95ad5725960d3c5898a",
+      "size_bytes": 709157,
+      "page_count": 4,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        },
+        {
+          "page": 4,
+          "width_pt": 595.0,
+          "height_pt": 842.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_47-2-final-103",
+      "exam_type": "final",
+      "term": "1447-2",
+      "filename": "47-2-final-103.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/47-2-final-103.pdf",
+      "sha256": "02d29635935bb81886cbc0fcaf191262f122972049e8a5135a2b64a76f489b69",
+      "size_bytes": 544902,
+      "page_count": 5,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 5,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 2,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 3,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 4,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        },
+        {
+          "page": 5,
+          "width_pt": 288.0,
+          "height_pt": 432.0
+        }
+      ]
+    },
+    {
+      "exam_id": "final_answer-past-final",
+      "exam_type": "final",
+      "term": "archive",
+      "filename": "Answer_PastFinalExam.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/Answer_PastFinalExam.pdf",
+      "sha256": "898bf416fdf055604cfadb8491a73b90c7e6852e881a694e877347b04e7c0192",
+      "size_bytes": 360064,
+      "page_count": 3,
+      "is_answer_key": false,
+      "is_pilot": true,
+      "embedded_text_chars": 7477,
+      "embedded_image_count": 6,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3,
+          "height_pt": 841.9
+        }
+      ]
+    },
+    {
+      "exam_id": "final_unknown",
+      "exam_type": "final",
+      "term": "unknown",
+      "filename": "مجهولة السنة.pdf",
+      "rel_path": "theo/الاختبارات/النهائية_/مجهولة السنة.pdf",
+      "sha256": "8ea5bc195b1d16c847a0da6f0fcc4244cf356cdb0aab0d12bcbbb7edb120fc2b",
+      "size_bytes": 15500729,
+      "page_count": 50,
+      "is_answer_key": false,
+      "is_pilot": false,
+      "embedded_text_chars": 0,
+      "embedded_image_count": 50,
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 2,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 4,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 5,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 6,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 7,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 8,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 9,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 10,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 11,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 12,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 13,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 14,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 15,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 16,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 17,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 18,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 19,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 20,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 21,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 22,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 23,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 24,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 25,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 26,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 27,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 28,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 29,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 30,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 31,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 32,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 33,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 34,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 35,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 36,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 37,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 38,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 39,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 40,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 41,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 42,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 43,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 44,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 45,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 46,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 47,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 48,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 49,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        },
+        {
+          "page": 50,
+          "width_pt": 595.0,
+          "height_pt": 841.0
+        }
+      ]
+    }
+  ]
+}

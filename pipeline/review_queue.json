@@ -1,0 +1,974 @@
+{
+  "count": 23,
+  "questions": [
+    {
+      "id": "final_47-2-final-103_q9",
+      "examId": "final_47-2-final-103",
+      "examType": "final",
+      "term": "1447-2",
+      "qNumber": 9,
+      "kind": "mcq",
+      "stem": "What is the maximum speed of a car travel around a frictionless banked road of an inclination angle of $10^\\circ$ and radius ($r = 150\\text{ m}$)?",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$264.5\\text{ m/s}^2$"
+        },
+        {
+          "key": "B",
+          "text": "$92.2\\text{ m/s}^2$"
+        },
+        {
+          "key": "C",
+          "text": "$38.7\\text{ m/s}^2$"
+        },
+        {
+          "key": "D",
+          "text": "$16.2\\text{ m/s}^2$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_visual",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch6",
+      "chapterConfidence": "medium",
+      "constants": [
+        "Take $g = 9.8\\text{ m/s}^2$, and $1\\text{ mi} = 1609\\text{ m}$ wherever needed"
+      ],
+      "sourcePage": 2,
+      "noDiagramInPdf": true,
+      "solutionNote": "For a frictionless banked curve, $v = \\sqrt{r g \\tan\\theta} = \\sqrt{150(9.8)\\tan(10^\\circ)} = 16.10\\text{ m/s}$ (or $16.26\\text{ m/s}$ with $g=10$). Printed option D has $16.2$ and all four options print wrong acceleration units ($\\text{m/s}^2$) instead of $\\text{m/s}$.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_visual"
+      ]
+    },
+    {
+      "id": "final_47-2-final-103_q18",
+      "examId": "final_47-2-final-103",
+      "examType": "final",
+      "term": "1447-2",
+      "qNumber": 18,
+      "kind": "mcq",
+      "stem": "A $100\\text{ g}$ ball falls from a height of $5\\text{ m}$ onto a solid floor and returns back up to a maximum height of $3\\text{ m}$. What is the impulse exerted on the floor by the ball and its direction?",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.22\\text{ N}\\cdot\\text{s}$ (down)"
+        },
+        {
+          "key": "B",
+          "text": "$0.22\\text{ N}\\cdot\\text{s}$ (up)"
+        },
+        {
+          "key": "C",
+          "text": "$1.78\\text{ N}\\cdot\\text{s}$ (up)"
+        },
+        {
+          "key": "D",
+          "text": "$1.78\\text{ N}\\cdot\\text{s}$ (down)"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_visual",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch2",
+      "chapterConfidence": "medium",
+      "constants": [
+        "Take $g = 9.8\\text{ m/s}^2$, and $1\\text{ mi} = 1609\\text{ m}$ wherever needed"
+      ],
+      "sourcePage": 3,
+      "noDiagramInPdf": true,
+      "solutionNote": "With $g = 9.8\\text{ m/s}^2$, $I = m(\\sqrt{2gh_1} + \\sqrt{2gh_2}) = 0.1(\\sqrt{98} + \\sqrt{58.8}) = 1.757\\text{ N}\\cdot\\text{s} \\approx 1.76\\text{ N}\\cdot\\text{s}$ (only $g = 10\\text{ m/s}^2$ gives $1.775 \\approx 1.78\\text{ N}\\cdot\\text{s}$). By Newton's 3rd law, the impulse on the floor by the ball is downward (matching D in direction), but the exact value with $g=9.8$ is $1.76\\text{ N}\\cdot\\text{s}$ rather than $1.78\\text{ N}\\cdot\\text{s}$.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_visual"
+      ]
+    },
+    {
+      "id": "final_47-2-final-103_q20",
+      "examId": "final_47-2-final-103",
+      "examType": "final",
+      "term": "1447-2",
+      "qNumber": 20,
+      "kind": "mcq",
+      "stem": "Consider a collision in which the $12\\text{-kg}$ object in a car traveling at $60\\text{ mi/h}$ relative to the ground. The car strikes a wall and is brought to rest in $0.10\\text{ s}$. Find the magnitude of the force on the object during the collision.",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.2 \\times 10^3\\text{ N}$"
+        },
+        {
+          "key": "B",
+          "text": "$-1.2 \\times 10^3\\text{ N}$"
+        },
+        {
+          "key": "C",
+          "text": "$-3.2 \\times 10^3\\text{ N}$"
+        },
+        {
+          "key": "D",
+          "text": "$2.3 \\times 10^3\\text{ N}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_visual",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch9",
+      "chapterConfidence": "medium",
+      "constants": [
+        "Take $g = 9.8\\text{ m/s}^2$, and $1\\text{ mi} = 1609\\text{ m}$ wherever needed"
+      ],
+      "sourcePage": 4,
+      "noDiagramInPdf": true,
+      "solutionNote": "$v_i = 60 \\times \\frac{1609}{3600} = 26.817\\text{ m/s}$; $F_{\\text{avg}} = \\frac{12(0 - 26.817)}{0.10} = -3.22 \\times 10^3\\text{ N}$, so the magnitude $|F_{\\text{avg}}| = +3.2 \\times 10^3\\text{ N}$. Positive $+3.2 \\times 10^3\\text{ N}$ is missing from the options (option C prints $-3.2 \\times 10^3\\text{ N}$).",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_visual"
+      ]
+    },
+    {
+      "id": "final_47-1_q3",
+      "examId": "final_47-1",
+      "examType": "final",
+      "term": "1447-1",
+      "qNumber": 3,
+      "kind": "mcq",
+      "stem": "A car is driven east for a distance of $50\\text{ km}$, then north for $30\\text{ km}$, and then in a direction $30^\\circ$ east of north for $75\\text{ km}$. The angle of the car's total displacement from its starting point is:",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$30^\\circ$"
+        },
+        {
+          "key": "B",
+          "text": "$90^\\circ$"
+        },
+        {
+          "key": "C",
+          "text": "$40^\\circ$"
+        },
+        {
+          "key": "D",
+          "text": "$45^\\circ$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_visual",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch3",
+      "chapterConfidence": "medium",
+      "constants": [
+        "$g = 9.8\\text{ m/s}^2$"
+      ],
+      "sourcePage": 1,
+      "visualNote": "Marked unverified because printed '75 km' yields 47.3 deg N of E (42.7 deg E of N), which does not unambiguously match any option.",
+      "solutionNote": "With the printed third leg of 75 km at 30 deg east of north: R_x = 50 + 75 sin(30) = 87.5 km, R_y = 30 + 75 cos(30) = 94.95 km, giving theta = arctan(94.95/87.5) = 47.3 deg north of east (or 42.7 deg east of north). Neither matches any printed option (30, 90, 40, 45 deg). Likely exam print typo for 25 km (which gives 39.6 deg ~ 40 deg).",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_visual"
+      ]
+    },
+    {
+      "id": "final_47-1_q27",
+      "examId": "final_47-1",
+      "examType": "final",
+      "term": "1447-1",
+      "qNumber": 27,
+      "kind": "mcq",
+      "stem": "A block of mass $m_1 = 2\\text{ kg}$ and a block of mass $m_2 = 6\\text{ kg}$ are connected by a massless string over a pulley in the shape of a solid disk having radius $R = 0.25\\text{ m}$ and mass $M = 10\\text{ kg}$ (take $I = \\frac{1}{2}MR^2$). These blocks are allowed to move on a fixed block-wedge of angle $\\theta = 30^\\circ$ (as in the Figure). The coefficient of kinetic friction is $0.36$ for both blocks. The acceleration of the two blocks is:",
+      "stemFigures": [
+        "/figures/final_47-1/p4_q27_1.webp"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "$0.11\\text{ m/s}^2$"
+        },
+        {
+          "key": "B",
+          "text": "$0.45\\text{ m/s}^2$"
+        },
+        {
+          "key": "C",
+          "text": "$0.31\\text{ m/s}^2$"
+        },
+        {
+          "key": "D",
+          "text": "[cut off in scan]"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_visual",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch5",
+      "chapterConfidence": "high",
+      "constants": [
+        "$g = 9.8\\text{ m/s}^2$"
+      ],
+      "sourcePage": 4,
+      "visualNote": "Marked unverified per zero-hallucination rule because Option D text is cut off at the bottom of page 4.",
+      "solutionNote": "a = (m2*g*sin(30) - mu*m1*g - mu*m2*g*cos(30)) / (m1 + m2 + M/2) = (29.4 - 7.056 - 18.332) / (2 + 6 + 5) = 4.012 / 13 = 0.3086 m/s^2 ~ 0.31 m/s^2 (matches Option C), but Option D's text is physically cut off at the bottom edge of page 4.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_visual"
+      ]
+    },
+    {
+      "id": "mid1_46-1_q5",
+      "examId": "mid1_46-1",
+      "examType": "mid1",
+      "term": "1446-1",
+      "qNumber": 5,
+      "kind": "mcq",
+      "stem": "Under which of the following conditions is the magnitude of the average velocity of a particle moving in one dimension smaller than the average speed over some time interval:",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "A particle moves in the +x direction without reversing"
+        },
+        {
+          "key": "B",
+          "text": "There are no conditions for which this is true"
+        },
+        {
+          "key": "C",
+          "text": "A particle moves in the -x direction without reversing"
+        },
+        {
+          "key": "D",
+          "text": "A particle moves in the +x direction and then reverses the direction of its motion"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_ambiguous_red_text",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch1",
+      "chapterConfidence": "medium",
+      "constants": [],
+      "sourcePage": 3,
+      "visualNote": "Both options B and D are printed in red text on the page (physically D is correct).",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_ambiguous_red_text"
+      ]
+    },
+    {
+      "id": "final_42-1_q26",
+      "examId": "final_42-1",
+      "examType": "final",
+      "term": "1442-1",
+      "qNumber": 26,
+      "kind": "mcq",
+      "stem": "Two cars of equal mass approach an intersection (تقاطع طريق). Car (A) is traveling with velocity $13.0\\text{ m/s}$ toward the east, and Car (B) is traveling north with speed $v_{2i}$. The cars collide in the intersection and stick together, leaving parallel skid marks at an angle of $35.0^\\circ$ east of north. The initial speed $v_{2i}$ of Car (B) was:",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$75\\text{ km/h}$"
+        },
+        {
+          "key": "B",
+          "text": "$33\\text{ km/h}$"
+        },
+        {
+          "key": "C",
+          "text": "$103\\text{ km/h}$"
+        },
+        {
+          "key": "D",
+          "text": "$52\\text{ km/h}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch3",
+      "chapterConfidence": "medium",
+      "constants": [
+        "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
+      ],
+      "sourcePage": 4,
+      "solutionNote": "As printed ($35.0^\\circ$ east of north), $\\tan 35.0^\\circ = p_x / p_y = 13.0 / v_{2i} \\implies v_{2i} = 13.0 / \\tan 35.0^\\circ = 18.57\\text{ m/s} = 66.8\\text{ km/h}$, which matches none of the printed options ($75, 33, 103, 52\\text{ km/h}$). Likely typo for 'north of east', which yields $13.0\\tan 35.0^\\circ = 9.10\\text{ m/s} = 32.8\\text{ km/h} \\approx 33\\text{ km/h}$ (B), so marked unverified.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "stem_has_options_bleed",
+        "unverified_answer_key:unverified_unverified"
+      ]
+    },
+    {
+      "id": "final_40-2_q27",
+      "examId": "final_40-2",
+      "examType": "final",
+      "term": "1440-2",
+      "qNumber": 27,
+      "kind": "mcq",
+      "stem": "27 A boy and his cat sit on a seesaw (ارجوحة). The cat has a mass of 2 kg and sits 2 m from the center of rotation. If the boy has a mass of 15 kg, where should he sit so that the seesaw will balance? A",
+      "stemFigures": [
+        "/figures/final_40-2/p4_1.webp"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "0.27 m"
+        },
+        {
+          "key": "B",
+          "text": "0.44 m"
+        },
+        {
+          "key": "C",
+          "text": "0.17 m 5"
+        },
+        {
+          "key": "D",
+          "text": "0.64 m"
+        },
+        {
+          "key": "E",
+          "text": "0.36 m"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "missing",
+      "hasHandwriting": false,
+      "hasGarbledMath": false,
+      "chapterId": "ch11",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g = 9.8 ms-2 where ever needed"
+      ],
+      "sourcePage": 4,
+      "quarantineReasons": [
+        "unverified_answer_key:missing"
+      ]
+    },
+    {
+      "id": "mid1_40-1_q4",
+      "examId": "mid1_40-1",
+      "examType": "mid1",
+      "term": "1440-1",
+      "qNumber": 4,
+      "kind": "mcq",
+      "stem": "Suppose a particle is moving in a straight line so that its position is given by the relationship $x = (2.10\\text{ m/s}^2)t^3 + 2.8\\text{ m}$. Find its instantaneous acceleration at $5\\text{ second}$.",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$157.5\\text{ m/s}^2$"
+        },
+        {
+          "key": "B",
+          "text": "$12.6\\text{ m/s}^2$"
+        },
+        {
+          "key": "C",
+          "text": "$262.5\\text{ m/s}^2$"
+        },
+        {
+          "key": "D",
+          "text": "$62.5\\text{ m/s}^2$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified_discrepancy",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch2",
+      "chapterConfidence": "medium",
+      "constants": [],
+      "sourcePage": 2,
+      "visualNote": "Exact calculus gives v(t) = dx/dt = 6.30 t^2 and a(t) = dv/dt = 12.60 t, so a(5) = 63.0 m/s^2. Printed option D reads 62.5 m/s^2 (likely an exam typo for 63 m/s^2); marked unverified per zero-hallucination policy. Also note printed unit typo (2.10 m/s^2) in the stem.",
+      "solutionNote": "x(t) = 2.10 t^3 + 2.8 => v(t) = dx/dt = 6.30 t^2 => a(t) = dv/dt = 12.60 t. At t = 5 s, a(5) = 12.60 * 5 = 63.0 m/s^2, which does not match any printed option cleanly (option D is 62.5 m/s^2).",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified_discrepancy"
+      ]
+    },
+    {
+      "id": "mid1_40-1_q10",
+      "examId": "mid1_40-1",
+      "examType": "mid1",
+      "term": "1440-1",
+      "qNumber": 10,
+      "kind": "mcq",
+      "stem": "Two points in the $xy$ plane have Cartesian coordinates $(2.00, -4.00)\\text{ m}$ and $(-3.00, 3.00)\\text{ m}$. Determine the distance between them and their polar coordinates.",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$25\\text{ m}$, $(2\\text{ m}, -37.9^\\circ)$ & $(9, -45^\\circ)$"
+        },
+        {
+          "key": "B",
+          "text": "$8.6\\text{ m}$, $(4.47\\text{ m}, -63.4^\\circ)$ & $(4.24, -45^\\circ)$"
+        },
+        {
+          "key": "C",
+          "text": "$4.3\\text{ m}$, $(3.32\\text{ m}, -26.6^\\circ)$ & $(18.9, -26.6^\\circ)$"
+        },
+        {
+          "key": "D",
+          "text": "$49\\text{ m}$, $(9\\text{ m}, -36.9^\\circ)$ & $(9, -37.9^\\circ)$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified_discrepancy",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch2",
+      "chapterConfidence": "low",
+      "constants": [],
+      "sourcePage": 3,
+      "visualNote": "Distance d = sqrt((-5)^2 + 7^2) = 8.60 m and point 1 is (4.47 m, -63.4 deg), but point 2 (-3.00, 3.00) lies in Quadrant II so its polar angle is +135 deg (not -45 deg as printed in option B). Marked unverified per zero-hallucination policy.",
+      "solutionNote": "d = sqrt((-3 - 2)^2 + (3 - (-4))^2) = sqrt(74) = 8.60 m. Point 1 (2, -4): r = sqrt(20) = 4.47 m, theta = arctan(-4/2) = -63.4 deg. Point 2 (-3, 3): r = sqrt(18) = 4.24 m, theta = 180 deg + arctan(3/-3) = 135 deg (Quadrant II), which conflicts with -45 deg printed in option B.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified_discrepancy"
+      ]
+    },
+    {
+      "id": "mid2_38-1_q1",
+      "examId": "mid2_38-1",
+      "examType": "mid2",
+      "term": "1438-1",
+      "qNumber": 1,
+      "kind": "mcq",
+      "stem": "In the figure, the coefficient of kinetic friction between the surface and the larger block is $0.2$, and the coefficient of kinetic friction between the surface and the smaller block is $0.3$. If $F = 12\\text{ N}$ and $M = 1\\text{ kg}$, the tension in the connecting string is:",
+      "stemFigures": [
+        "/figures/mid2_38-1/p2_q1_1.webp"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "$5.1\\text{ N}$"
+        },
+        {
+          "key": "B",
+          "text": "$6.0\\text{ N}$"
+        },
+        {
+          "key": "C",
+          "text": "$7.4\\text{ N}$"
+        },
+        {
+          "key": "D",
+          "text": "$8.7\\text{ N}$"
+        },
+        {
+          "key": "E",
+          "text": "$3.2\\text{ N}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified_discrepancy",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch5",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g = 9.8 m/s^2 wherever needed"
+      ],
+      "sourcePage": 2,
+      "visualNote": "Force arrow F is drawn above the connecting string pointing toward M, and assuming F pulls M rightward gives f_2M = 0.2(2)(9.8) = 3.92 N, f_M = 0.3(1)(9.8) = 2.94 N, a = (12 - 6.86)/3 = 1.713 m/s^2, and T = 3.92 + 2(1.713) = 7.347 N (which rounds to 7.3 N, vs printed option C = 7.4 N). Marked unverified per zero-hallucination policy.",
+      "solutionNote": "Assuming F = 12 N pulls M rightward: f_2M = 0.2*2*9.8 = 3.92 N, f_M = 0.3*1*9.8 = 2.94 N, a = (12 - 3.92 - 2.94)/3 = 1.7133 m/s^2, so T = 3.92 + 2*1.7133 = 7.347 N ≈ 7.3 N (printed option C is 7.4 N).",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified_discrepancy"
+      ]
+    },
+    {
+      "id": "mid2_38-1_q11",
+      "examId": "mid2_38-1",
+      "examType": "mid2",
+      "term": "1438-1",
+      "qNumber": 11,
+      "kind": "mcq",
+      "stem": "What is the spring constant $k$ of a spring that delivers a power of $50\\text{ W}$ when released from a compression of $7.5\\text{ cm}$ in $1\\text{ second}$?",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$8.9 \\times 10^3\\text{ N/m}$"
+        },
+        {
+          "key": "B",
+          "text": "$1.9 \\times 10^4\\text{ N/m}$"
+        },
+        {
+          "key": "C",
+          "text": "$2.7 \\times 10^4\\text{ N/m}$"
+        },
+        {
+          "key": "D",
+          "text": "$8.6 \\times 10^4\\text{ N/m}$"
+        },
+        {
+          "key": "E",
+          "text": "$1.2 \\times 10^3\\text{ N/m}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified_discrepancy",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch7",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g = 9.8 m/s^2 wherever needed"
+      ],
+      "sourcePage": 3,
+      "visualNote": "Average power P = (1/2) k x^2 / t => k = 2 P t / x^2 = 2(50)(1) / (0.075)^2 = 17778 N/m = 1.78 x 10^4 N/m ≈ 1.8 x 10^4 N/m, which does not match printed option B (1.9 x 10^4 N/m). Marked unverified per zero-hallucination policy.",
+      "solutionNote": "P = W / t = (0.5 k x^2) / t => k = 2 P t / x^2 = 100 / 0.005625 = 1.778 x 10^4 N/m ≈ 1.8 x 10^4 N/m, whereas the closest printed option B is 1.9 x 10^4 N/m.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified_discrepancy"
+      ]
+    },
+    {
+      "id": "mid1_38-1_q2",
+      "examId": "mid1_38-1",
+      "examType": "mid1",
+      "term": "1438-1",
+      "qNumber": 2,
+      "kind": "mcq",
+      "stem": "The distance between two cities is $150\\text{ mi}$. The number of kilometers between the two cities is:",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "equal to 100"
+        },
+        {
+          "key": "B",
+          "text": "larger than 100"
+        },
+        {
+          "key": "C",
+          "text": "smaller than 100"
+        },
+        {
+          "key": "D",
+          "text": "larger than 200"
+        },
+        {
+          "key": "E",
+          "text": "larger than 300"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified_ambiguous",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch2",
+      "chapterConfidence": "low",
+      "constants": [
+        "Take g = 9.8 m/s^2 wherever needed"
+      ],
+      "sourcePage": 2,
+      "visualNote": "150 mi = 150 * 1.60934 km = 241.4 km, which makes BOTH option B (\"larger than 100\") and option D (\"larger than 200\") logically true (even the student wrote \"D or B\"). Marked unverified per zero-hallucination policy.",
+      "solutionNote": "150 mi * 1.609 km/mi = 241.4 km, which satisfies both > 100 (option B) and > 200 (option D), making the MCQ ambiguous.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified_ambiguous"
+      ]
+    },
+    {
+      "id": "mid1_38-1_q6",
+      "examId": "mid1_38-1",
+      "examType": "mid1",
+      "term": "1438-1",
+      "qNumber": 6,
+      "kind": "mcq",
+      "stem": "A ball is thrown vertically upward and is caught $3\\text{ s}$ later by someone at $4\\text{ m}$ above the ground while it is going in the upward direction. The initial velocity of the object is :",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$16\\text{ m/s}$"
+        },
+        {
+          "key": "B",
+          "text": "$12\\text{ m/s}$"
+        },
+        {
+          "key": "C",
+          "text": "$8\\text{ m/s}$"
+        },
+        {
+          "key": "D",
+          "text": "$6\\text{ m/s}$"
+        },
+        {
+          "key": "E",
+          "text": "$21\\text{ m/s}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified_contradiction",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch2",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g = 9.8 m/s^2 wherever needed"
+      ],
+      "sourcePage": 2,
+      "visualNote": "Solving y(3) = 4 m from y_0 = 0 gives v_i = (4 + 0.5*9.8*9)/3 = 16.03 m/s (option A), but at t = 3 s the velocity would be v(3) = 16.03 - 9.8*3 = -13.37 m/s (downward), contradicting \"while it is going in the upward direction\". Marked unverified per zero-hallucination policy.",
+      "solutionNote": "y(3) = 3 v_i - 0.5(9.8)(3^2) = 4 => v_i = 16.03 m/s (option A), which gives v(3) = -13.37 m/s < 0, contradicting the upward-motion condition in the stem.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified_contradiction"
+      ]
+    },
+    {
+      "id": "final_37-2_q13",
+      "examId": "final_37-2",
+      "examType": "final",
+      "term": "1437-2",
+      "qNumber": 13,
+      "kind": "mcq",
+      "stem": "A $20\\text{ kg}$ cannon ball is fired from a cannon with muzzle (فوهة المدفع) speed of $1000\\text{ m/s}$ at an angle of $45^\\circ$ with the horizontal. A second ball is fired at an angle of $90^\\circ$. Using the conservation of energy principle, the maximum height reached by the first ball is:",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$5.92 \\times 10^4\\text{ m}$"
+        },
+        {
+          "key": "B",
+          "text": "$1.85 \\times 10^4\\text{ m}$"
+        },
+        {
+          "key": "C",
+          "text": "$3.22 \\times 10^4\\text{ m}$"
+        },
+        {
+          "key": "D",
+          "text": "$4.11 \\times 10^4\\text{ m}$"
+        },
+        {
+          "key": "E",
+          "text": "$2.52 \\times 10^4\\text{ m}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch2",
+      "chapterConfidence": "medium",
+      "constants": [
+        "Take g = 9.8 ms-2 where ever needed"
+      ],
+      "sourcePage": 3,
+      "noDiagramInPdf": true,
+      "solutionNote": "By conservation of energy: 0.5 m v0^2 = mgh + 0.5 m (v0 cos 45°)^2 => h = (v0^2 sin^2 45°)/(2g) = (1000^2 * 0.5)/(2 * 9.8) = 25510 m = 2.55 x 10^4 m (or 2.50 x 10^4 m if g = 10 m/s^2). Printed option E is 2.52 x 10^4 m (likely a slight exam typo for 2.55 x 10^4 m), so marked unverified under strict exact-match rule.",
+      "studentMark": "E",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified"
+      ]
+    },
+    {
+      "id": "final_37-2_q20",
+      "examId": "final_37-2",
+      "examType": "final",
+      "term": "1437-2",
+      "qNumber": 20,
+      "kind": "mcq",
+      "stem": "The rigid body shown is rotated about an axis perpendicular to the paper and through the point P. If $M = 0.40\\text{ kg}$, $a = 30\\text{ cm}$, and $b = 50\\text{ cm}$, the work required to take the body from rest to an angular speed of $5\\text{ rad/s}$ is: (Neglect the mass of the connecting rods and treat the masses as particles)",
+      "stemFigures": [
+        "/figures/final_37-2/p4_q20_1.webp"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "$2.9\\text{ J}$"
+        },
+        {
+          "key": "B",
+          "text": "$2.6\\text{ J}$"
+        },
+        {
+          "key": "C",
+          "text": "$3.1\\text{ J}$"
+        },
+        {
+          "key": "D",
+          "text": "$3.4\\text{ J}$"
+        },
+        {
+          "key": "E",
+          "text": "$1.6\\text{ J}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch10",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g = 9.8 ms-2 where ever needed"
+      ],
+      "sourcePage": 4,
+      "solutionNote": "The printed diagram only shows two masses M and 3M connected by a rod labeled L, omitting point P as well as lengths a and b. Note that if M is at distance b = 0.50 m and 3M is at distance a = 0.30 m from P, W = 0.5 * (0.4*0.5^2 + 1.2*0.3^2) * 5^2 = 2.6 J (B), whereas if M is at a and 3M is at b, W = 4.2 J. Because the printed figure does not define P, a, or b, marked unverified.",
+      "studentMark": "B",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified"
+      ]
+    },
+    {
+      "id": "final_37-1_q16",
+      "examId": "final_37-1",
+      "examType": "final",
+      "term": "1437-1",
+      "qNumber": 16,
+      "kind": "mcq",
+      "stem": "A billiard ball moving at $9\\text{ m/s}$ strikes a stationary ball of the same mass. After the collision, the first ball moves at $4.33\\text{ m/s}$, at an angle of $30.0^\\circ$ with respect to the original line of motion. Assuming an elastic collision, the struck ball's velocity after the collision is:",
+      "stemFigures": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "$2.3\\text{ m/s}$"
+        },
+        {
+          "key": "B",
+          "text": "$1.4\\text{ m/s}$"
+        },
+        {
+          "key": "C",
+          "text": "$3.1\\text{ m/s}$"
+        },
+        {
+          "key": "D",
+          "text": "$4.8\\text{ m/s}$"
+        },
+        {
+          "key": "E",
+          "text": "$5.7\\text{ m/s}$"
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_unverified",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch9",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g = 9.8 ms-2 where ever needed"
+      ],
+      "sourcePage": 3,
+      "noDiagramInPdf": true,
+      "solutionNote": "Overdetermined/inconsistent problem data: conservation of linear momentum alone yields v2 = sqrt((9 - 4.33 cos 30°)^2 + (4.33 sin 30°)^2) = 5.68 m/s ≈ 5.7 m/s (option E), whereas conservation of kinetic energy ('Assuming an elastic collision') requires v2 = sqrt(9^2 - 4.33^2) = 7.89 m/s (not in options). Marked unverified due to contradictory elastic-collision numbers.",
+      "studentMark": "E",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_unverified"
+      ]
+    },
+    {
+      "id": "final_36-2_q23",
+      "examId": "final_36-2",
+      "examType": "final",
+      "term": "1435-1436-2",
+      "qNumber": 23,
+      "kind": "mcq",
+      "stem": "Four tiny spheres are fastened to the ends of two rods of negligible mass lying in the $xy$ plane. We shall assume that the radii of the spheres are small compared with the dimensions of the rods. If the system rotates about the $z$-axis (as shown) with an angular speed $\\omega$, find the rotational kinetic energy about this axis. (note: $a$ and $b$ are perpendicular to each other).",
+      "stemFigures": [
+        "/figures/final_36-2/p5_q23_1.webp"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": ""
+        },
+        {
+          "key": "B",
+          "text": ""
+        },
+        {
+          "key": "C",
+          "text": ""
+        },
+        {
+          "key": "D",
+          "text": ""
+        },
+        {
+          "key": "E",
+          "text": ""
+        }
+      ],
+      "correctOption": null,
+      "answerSource": "unverified_page1_key_table",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch1",
+      "chapterConfidence": "medium",
+      "constants": [
+        "$g = 9.8\\text{ m/s}^2$"
+      ],
+      "sourcePage": 5,
+      "visualNote": "Stem starts at bottom of page 4 and continues at top of page 5 alongside the diagram. All five option expressions (a–e) failed to print on the scanned paper (only labels a)–e) appear); left empty to avoid hallucination.",
+      "quarantineReasons": [
+        "empty_option:A",
+        "empty_option:B",
+        "empty_option:C",
+        "empty_option:D",
+        "empty_option:E",
+        "garbled_math_needs_uocr",
+        "unverified_answer_key:unverified_page1_key_table"
+      ]
+    },
+    {
+      "id": "mid2_34-2_q9",
+      "examId": "mid2_34-2",
+      "examType": "mid2",
+      "term": "1433-1434-2",
+      "qNumber": 9,
+      "kind": "written",
+      "stem": "The block shown is released from rest when the spring is stretched a distance $x$. If $k = 50\\text{ N/m}$, $m = 0.5\\text{ kg}$, $x = 10\\text{ cm}$, and the coefficient of kinetic friction between the block and the horizontal surface is equal to $0.25$, when the block moves from $x = 10\\text{ cm}$ to $x = 0$, determine:\na) The work done by the frictional force.\nb) The change in the potential energy of the system.\nc) The speed of the block at the equilibrium position of the spring ($x = 0$).",
+      "stemFigures": [
+        "/figures/mid2_34-2/p1_q9_1.webp"
+      ],
+      "options": [],
+      "correctOption": null,
+      "answerSource": "official_key_pdf",
+      "hasHandwriting": false,
+      "hasGarbledMath": false,
+      "chapterId": "ch5",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g (earth gravitational constant) = 10 m/s^2"
+      ],
+      "sourcePage": 1,
+      "visualNote": "Written question (3 Marks total). Page 2 official rubric: a) W_f = -fx = -μmgx = -(0.25)(0.5)(10)(0.1) = -0.125 J (1 Mark); b) Δu = 1/2 kx_f^2 - 1/2 kx_i^2 = 0 - 0.25 = -0.25 J (1 Mark); c) Δk + Δu = -fx -> 1/2 mv_f^2 - 1/2 mv_i^2 + Δu = -μmgx -> 1/2 (0.5) v_f^2 - 0 + (-0.25) = -0.125 -> v_f^2 = 0.5 -> |v_f| = 0.707 m/s (1 Mark).",
+      "quarantineReasons": [
+        "written_question_needs_key"
+      ]
+    },
+    {
+      "id": "mid1_34-2_q9",
+      "examId": "mid1_34-2",
+      "examType": "mid1",
+      "term": "1434-2",
+      "qNumber": 9,
+      "kind": "written",
+      "stem": "Two blocks connected by a rope of negligible mass are being dragged by a horizontal force $\\mathbf{F}$ (see the figure). Suppose that $F = 68\\text{ N}$, $m_1 = 12\\text{ kg}$, $m_2 = 18\\text{ kg}$, and the coefficient of kinetic friction between each block and the surface is $0.1$\na) Draw a free-body diagram for each block.\nb) Determine the magnitude of the acceleration of the system.\nc) Determine the tension $T$.",
+      "stemFigures": [
+        "/figures/mid1_34-2/p1_q9_1.webp"
+      ],
+      "options": [],
+      "correctOption": null,
+      "answerSource": "unverified_visual",
+      "hasHandwriting": false,
+      "hasGarbledMath": true,
+      "chapterId": "ch5",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g (earth gravitational constant) = 10 m/s^2"
+      ],
+      "sourcePage": 1,
+      "visualNote": "Written multi-part question without MCQ options; handwritten solution appears on page 2.",
+      "solutionNote": "Written multi-part problem (no MCQ options). (a) FBD for $m_1$: upward normal $N_1 = m_1 g$, downward weight $m_1 g$, rightward tension $T$, leftward kinetic friction $f_{k1} = \\mu_k m_1 g$. FBD for $m_2$: upward normal $N_2 = m_2 g$, downward weight $m_2 g$, rightward force $F$, leftward tension $T$ and leftward kinetic friction $f_{k2} = \\mu_k m_2 g$. (b) Using $g = 10\\text{ m/s}^2$ from the exam header: $a = \\frac{F - \\mu_k(m_1 + m_2)g}{m_1 + m_2} = \\frac{68 - 0.1(30)(10)}{30} = \\frac{38}{30} \\approx 1.27\\text{ m/s}^2$ (note: the handwritten solution on page 2 uses $g = 9.8\\text{ m/s}^2$, giving $a \\approx 1.29\\text{ m/s}^2$). (c) $T = m_1(a + \\mu_k g) = \\frac{m_1}{m_1 + m_2}F = \\frac{12}{30}(68) = 27.2\\text{ N}$.",
+      "quarantineReasons": [
+        "garbled_math_needs_uocr",
+        "written_question_needs_key"
+      ]
+    },
+    {
+      "id": "mid1_33-2_q9",
+      "examId": "mid1_33-2",
+      "examType": "mid1",
+      "term": "1433-2",
+      "qNumber": 9,
+      "kind": "written",
+      "stem": "A fish swimming in a horizontal plane has velocity $\\mathbf{V}_i = (4\\mathbf{i} + 1\\mathbf{j})\\text{ m/s}$ at a point in the ocean where the position relative to a certain rock is $\\mathbf{r}_i = (10\\mathbf{i} - 4\\mathbf{j})\\text{ m}$. After the fish swims with constant acceleration for $20\\text{ s}$, its velocity is $\\mathbf{V} = (20\\mathbf{i} - 5\\mathbf{j})\\text{ m/s}$. (a) What are the components of the acceleration? (b) If the fish maintains constant acceleration, where is it at $t = 25\\text{ s}$?",
+      "stemFigures": [],
+      "options": [],
+      "correctOption": null,
+      "answerSource": "written",
+      "hasHandwriting": false,
+      "hasGarbledMath": false,
+      "chapterId": "ch2",
+      "chapterConfidence": "low",
+      "constants": [
+        "Take g (earth gravitational constant) = 10 m/s^2"
+      ],
+      "sourcePage": 1,
+      "solutionNote": "(a) $a_x = (20 - 4)/20 = 0.8\\text{ m/s}^2$, $a_y = (-5 - 1)/20 = -0.3\\text{ m/s}^2$. (b) At $t = 25\\text{ s}$: $x = x_i + v_{ix}t + \\frac{1}{2}a_x t^2 = 10 + 4(25) + \\frac{1}{2}(0.8)(25)^2 = 10 + 100 + 250 = 360\\text{ m}$; $y = y_i + v_{iy}t + \\frac{1}{2}a_y t^2 = -4 + 1(25) + \\frac{1}{2}(-0.3)(25)^2 = -4 + 25 - 93.75 = -72.75\\text{ m}$. Position is $(360\\mathbf{i} - 72.75\\mathbf{j})\\text{ m}$. (Note: tutoring sheet page 6 contains an arithmetic error on $y$: it computed $25 - 0.15(625) = -68.4$ instead of $-68.75$, giving $y = -72.4\\text{ m}$ instead of the exact $-72.75\\text{ m}$.)",
+      "quarantineReasons": [
+        "written_question_needs_key"
+      ]
+    },
+    {
+      "id": "mid1_33-1_q9",
+      "examId": "mid1_33-1",
+      "examType": "mid1",
+      "term": "1433-1",
+      "qNumber": 9,
+      "kind": "written",
+      "stem": "A football player kicks a ball at an angle of $40^\\circ$ above the horizontal axis (as in the figure). If the initial speed of the ball is $22\\text{ m/s}$, find the following: a) The range of the projectile. b) The total time of flight.",
+      "stemFigures": [
+        "/figures/mid1_33-1/p1_q9_1.webp"
+      ],
+      "options": [],
+      "correctOption": null,
+      "answerSource": "written",
+      "hasHandwriting": false,
+      "hasGarbledMath": false,
+      "chapterId": "ch4",
+      "chapterConfidence": "high",
+      "constants": [
+        "Take g (earth gravitational constant) = 10 m/s^2"
+      ],
+      "sourcePage": 1,
+      "solutionNote": "$v_{0x} = 22\\cos 40^\\circ \\approx 16.853\\text{ m/s}$, $v_{0y} = 22\\sin 40^\\circ \\approx 14.141\\text{ m/s}$. Using the exam header constant $g = 10\\text{ m/s}^2$: (b) $T = 2v_0\\sin 40^\\circ / g = 44\\sin 40^\\circ / 10 \\approx 2.83\\text{ s}$; (a) $R = v_0^2\\sin 80^\\circ / g = 484\\sin 80^\\circ / 10 \\approx 47.7\\text{ m}$. (Note: the tutoring sheet on page 6 mistakenly used $g = 9.8\\text{ m/s}^2$ instead of the exam header's $10\\text{ m/s}^2$, obtaining $T \\approx 2.89\\text{ s} \\approx 2.9\\text{ s}$ and $R \\approx 49\\text{ m}$ after early rounding.)",
+      "quarantineReasons": [
+        "written_question_needs_key"
+      ]
+    },
+    {
+      "id": "mid1_30-1_q9",
+      "examId": "mid1_30-1",
+      "examType": "mid1",
+      "term": "1430-1",
+      "qNumber": 9,
+      "kind": "written",
+      "stem": "A block of mass $4.0\\text{ kg}$ is pushed up on a frictionless inclined surface of angle $30^\\circ$ by an applied force of $14\\text{ N}$ making an angle $30^\\circ$ with the inclined surface, determine the following: a) - The acceleration magnitude of the block b) - The normal force ($n$) that the inclined surface exerts on the block",
+      "stemFigures": [
+        "/figures/mid1_30-1/p1_q9_1.webp"
+      ],
+      "options": [],
+      "correctOption": null,
+      "answerSource": "written",
+      "hasHandwriting": false,
+      "hasGarbledMath": false,
+      "chapterId": "ch5",
+      "chapterConfidence": "high",
+      "constants": [
+        "g = 9.8 m/s^2"
+      ],
+      "sourcePage": 1,
+      "solutionNote": "As shown in the diagram, the $14\\text{ N}$ applied force is horizontal (making $30^\\circ$ below the upward-incline direction, i.e. pushing into the incline). Along the incline: $F_\\parallel = F\\cos 30^\\circ = 14\\cos 30^\\circ \\approx 12.124\\text{ N}$ up the incline, while $mg\\sin 30^\\circ = (4.0)(9.8)(0.5) = 19.6\\text{ N}$ down the incline. Net force along incline $= 12.124 - 19.6 = -7.476\\text{ N}$ (down the incline), so acceleration magnitude $a = 7.476 / 4.0 \\approx 1.87\\text{ m/s}^2$. Perpendicular to the incline: $n = mg\\cos 30^\\circ + F\\sin 30^\\circ = (4.0)(9.8)\\cos 30^\\circ + 14(0.5) \\approx 33.95 + 7.0 = 40.95\\text{ N} \\approx 41\\text{ N}$.",
+      "quarantineReasons": [
+        "written_question_needs_key"
+      ]
+    }
+  ]
+}

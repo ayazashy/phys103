@@ -4,7 +4,9 @@ export default {
   content: [
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
-    './phys/**/*.{js,ts,jsx,tsx}'
+    './expe/index.html',
+    './expe/src/**/*.{js,ts,jsx,tsx}',
+    './expe/phys/**/*.{js,ts,jsx,tsx}'
   ],
   theme: {
     extend: {
@@ -16,3 +18,4 @@ export default {
   },
   plugins: []
 };
+

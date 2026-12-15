@@ -4,25 +4,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مراجعة التجارب العملية - مقرر 103 فيز | جامعة الملك سعود</title>
+  <title>103 فيز | الفيزياء العامة (1)</title>
 
-  <!-- Google Font: Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Restore Dark Mode Preference Before First Paint -->
   <script>
     try {
-      if (JSON.parse(localStorage.getItem('phys103_dark_mode_v1') || 'false') === true) {
+      if (localStorage.getItem('phys103_theo_theme_v1') === 'dark') {
         document.documentElement.classList.add('dark');
       }
     } catch (e) {}
   </script>
 </head>
 
-<body class="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-100 font-sans">
+<body class="bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-900 dark:text-slate-100 min-h-screen font-sans antialiased">
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

@@ -1,0 +1,173 @@
+{
+  "count": 28,
+  "items": [
+    {
+      "examId": "mid1_30-1",
+      "keyStatus": "blank",
+      "evidence": "Single page (_p1.jpg); printed exam with no circles, marks, highlights, or answer table.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid1_33-1",
+      "keyStatus": "handwritten",
+      "evidence": "_p1.jpg has handwritten ink circles on MCQ options 1-8; _p2.jpg and _p6.jpg are handwritten tutoring-center solutions (مركز الضياء), not an official printed key.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid1_33-2",
+      "keyStatus": "handwritten",
+      "evidence": "_p1.jpg has hand-drawn boxes/circles on MCQ options 1-8; _p2.jpg and _p6.jpg are handwritten tutoring-center solutions (مركز الضياء), not an official printed key.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid1_34-2",
+      "keyStatus": "handwritten",
+      "evidence": "_p1.jpg has handwritten pencil circles/ticks on Q1-Q8 and Arabic note pointing to handwritten Q9 solution on _p2.jpg; no printed answer key.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid1_35-2",
+      "keyStatus": "official_key",
+      "evidence": "_p3.jpg is a printed official 'Answer sheet for the 1st midterm exam (103 phys.)-2nd term 1434-1345 H / Version 2' listing printed answers 1-15 (_p1/_p2 also have handwritten circles).",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid1_36-s",
+      "keyStatus": "official_key",
+      "evidence": "_p1.jpg contains a printed answer table filled with typeset bold capital letters for Q1-Q15 (B, E, C, D, A, C, B, E, A, C, D, A, B, D, C).",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid1_38-1",
+      "keyStatus": "handwritten",
+      "evidence": "_p1.jpg answer table is filled in by hand in red ink (plus pencil 'or B' on Q2); _p2.jpg and _p3.jpg are unmarked; no printed answer key.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid1_40-1",
+      "keyStatus": "handwritten",
+      "evidence": "_p1.jpg, _p2.jpg, and _p4.jpg contain handwritten pen checkmarks/circles on options and handwritten worked solutions; no printed answer key.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid2_34-2",
+      "keyStatus": "official_key",
+      "evidence": "_p2.jpg is a printed official 'Answer sheet for 2nd midterm exam- 2nd term 1433-1434H' with printed answers 1-8 and printed worked solution/rubric for Q9 (_p1 also has handwritten circles).",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid2_35-1",
+      "keyStatus": "official_key",
+      "evidence": "_p3.jpg is a printed official 'Answer sheet for the 2nd midterm exam (103 phys.)-1st term 1434-1345H' listing printed answers 1-15 (_p1/_p2 also have handwritten circles).",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid2_35-2",
+      "keyStatus": "handwritten",
+      "evidence": "2-page exam (_p1.jpg, _p2.jpg) with handwritten ink circles on Q1-Q15 and handwritten Arabic note at top; no printed answer sheet.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid2_36-1",
+      "keyStatus": "official_key",
+      "evidence": "_p1.jpg contains a printed answer table filled with typeset lowercase letters for Q1-Q15 (b, a, a, c, e, d, d, a, c, c, b, c, a, a, e); _p2/_p3 also have handwritten circles.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid2_36-2",
+      "keyStatus": "handwritten",
+      "evidence": "_p1.jpg answer table has handwritten lowercase letters in pen/pencil (with Q13 scribbled over) and _p2/_p3 have handwritten circles on options; no printed key.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid2_37-2",
+      "keyStatus": "official_key",
+      "evidence": "_p1.jpg contains a printed answer table filled with typeset bold red capital letters for Q1-Q15 (E, D, A, E, E, C, A, B, D, D, C, D, C, D, B); _p2/_p4 are clean.",
+      "_agent_tag": "audit_1"
+    },
+    {
+      "examId": "mid2_38-1",
+      "keyStatus": "handwritten",
+      "evidence": "p1 answer table is filled with handwritten blue-pen letters; p2 has pencil underlines/scratch work; p4 is clean.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "mid2_46-2",
+      "keyStatus": "handwritten",
+      "evidence": "p1, p2, and p3 contain handwritten student scratch work and hand-drawn boxes/circles around options (including conflicting marks on Q1 and Q6).",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "mid2_47-2-mid2-103",
+      "keyStatus": "handwritten",
+      "evidence": "p1, p2, and p3 contain handwritten pen calculations and hand-circled options (with crossed-out mark on Q13).",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_35-1",
+      "keyStatus": "official_key",
+      "evidence": "p5 is a printed 'Answer sheet for final 103 exam- 1st term 1434-1435H' listing typed answers for Q1-Q25 (matching pen circles on p1-p2).",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_36-1",
+      "keyStatus": "official_key",
+      "evidence": "p1 cover table has printed capital letters typed in all Q1-Q27 cells (labeled 'نموذج إجابة' at top), matching circled options on p2 and p4.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_36-2",
+      "keyStatus": "official_key",
+      "evidence": "p1 cover table has printed lowercase letters typed in all Q1-Q27 cells, matching circled options on p2 and p5.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_36-s",
+      "keyStatus": "official_key",
+      "evidence": "p1 cover table has printed bold capital letters typed in all Q1-Q20 cells, and correct choices are printed in bold on p2 and p4.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_37-2",
+      "keyStatus": "handwritten",
+      "evidence": "p1 answer table is filled with handwritten red-ink letters; p2 questions and p5 rough-work page are completely unmarked.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_42-1",
+      "keyStatus": "handwritten",
+      "evidence": "p1, p2, and p4 have faint hand-drawn circles/parentheses around option letters (no printed key or bolding).",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_43-1",
+      "keyStatus": "handwritten",
+      "evidence": "Student exam scanned with CamScanner (name on p2) with handwritten scratch work and pen-circled/crossed-out options on p1, p2, and p4.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_44-1",
+      "keyStatus": "handwritten",
+      "evidence": "p1 table has handwritten black-ink letters, p2 has blue-pen circled choices, and p16 has handwritten lined-paper solutions for Q26-Q27.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_47-1",
+      "keyStatus": "handwritten",
+      "evidence": "Mostly blank, with sparse handwritten underlines on p1 (Q1, Q5) and p2 (Q10); p4 is clean and there is no printed key.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_47-2-final-103",
+      "keyStatus": "blank",
+      "evidence": "p1, p2, and p5 are clean printed exam pages with no markings, highlights, bolded answers, or answer key.",
+      "_agent_tag": "audit_2"
+    },
+    {
+      "examId": "final_unknown",
+      "keyStatus": "handwritten",
+      "evidence": "50-page study/review packet: p1 is handwritten review notes (Dr.Moh.Hanafy), p2 is an old exam page (1435-1436) with hand-circled options, and p50 is Serway Quick Quizzes with hand-circled choices.",
+      "_agent_tag": "audit_2"
+    }
+  ]
+}

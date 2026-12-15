@@ -1,0 +1,686 @@
+import React, { useMemo, useState } from 'react';
+import { Minus, Plus } from 'lucide-react';
+import type {
+  DashboardTargetMode,
+  PhysDataset,
+  ProgressState,
+  RecencyFilter,
+  ScopeFilter,
+  ScopeId,
+} from '../types';
+
+export interface OpenPracticeOptions {
+  examType?: ScopeFilter;
+  recency?: RecencyFilter;
+  focusIds?: string[];
+}
+
+interface RoadmapViewProps {
+  dataset: PhysDataset;
+  progress: ProgressState;
+  onSetDashboardTarget: (mode: DashboardTargetMode, lastExamType?: ScopeId, lastCount?: number) => void;
+  onOpenSkill: (skillId: string, opts?: OpenPracticeOptions) => void;
+  onOpenChapter: (chapterId: string, opts?: OpenPracticeOptions) => void;
+  onResumeLast: () => void;
+  onOpenWrongQueue: () => void;
+  onOpenBookmarkedQueue: () => void;
+}
+
+const TARGET_MODES: Array<{ id: DashboardTargetMode; label: string }> = [
+  { id: 'all', label: 'الكل' },
+  { id: 'mid1', label: 'النصفي 1' },
+  { id: 'mid2', label: 'النصفي 2' },
+  { id: 'final', label: 'النهائي' },
+  { id: 'last_x', label: 'آخر X' },
+];
+
+const SCOPE_LABEL: Record<ScopeId, string> = {
+  mid1: 'النصفي 1',
+  mid2: 'النصفي 2',
+  final: 'النهائي',
+};
+
+type TierFilter = 'all' | 1 | 2 | 3 | 4 | 0;
+
+function tierBadgeClass(tier: number): string {
+  if (tier === 1) return 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900';
+  if (tier === 2) return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900';
+  if (tier === 3) return 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900';
+  if (tier === 4) return 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+  return 'bg-slate-50 text-slate-500 border-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-800';
+}
+
+function tierLabel(tier: number): string {
+  if (tier >= 1 && tier <= 4) return `T${tier}`;
+  return 'نصفي';
+}
+
+export const RoadmapView: React.FC<RoadmapViewProps> = ({
+  dataset,
+  progress,
+  onSetDashboardTarget,
+  onOpenSkill,
+  onOpenChapter,
+  onResumeLast,
+  onOpenWrongQueue,
+  onOpenBookmarkedQueue,
+}) => {
+  const targetMode: DashboardTargetMode = progress.dashboardTargetMode ?? 'all';
+  const lastExamType: ScopeId = progress.dashboardLastExamType ?? 'final';
+
+  const examsOfLastType = useMemo(
+    () => dataset.exams.filter((e) => e.examType === lastExamType),
+    [dataset.exams, lastExamType]
+  );
+  const maxLastExams = Math.max(1, examsOfLastType.length);
+  const lastX = Math.max(1, Math.min(maxLastExams, progress.dashboardLastCount ?? 8));
+
+  const [tierFilter, setTierFilter] = useState<TierFilter>('all');
+  const [scopeFilter, setScopeFilter] = useState<ScopeFilter>('all');
+  const [chapterFilter, setChapterFilter] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Compute scoped target questions, exams range, per-skill & per-chapter mastery
+  const stats = useMemo(() => {
+    const selectedLastExams = targetMode === 'last_x' ? examsOfLastType.slice(0, lastX) : [];
+    const selectedLastIds = new Set(selectedLastExams.map((e) => e.id));
+
+    const targetQSet = new Set<string>();
+    const targetExamsSet = new Set<string>();
+
+    for (const q of dataset.questions) {
+      let include = false;
+      if (targetMode === 'all') {
+        include = true;
+      } else if (targetMode === 'mid1' || targetMode === 'mid2' || targetMode === 'final') {
+        include = q.examType === targetMode;
+      } else {
+        include = selectedLastIds.has(q.examId);
+      }
+      if (include) {
+        targetQSet.add(q.id);
+        targetExamsSet.add(q.examId);
+      }
+    }
+
+    const rangeLabel =
+      selectedLastExams.length > 1
+        ? `${selectedLastExams[selectedLastExams.length - 1].term} — ${selectedLastExams[0].term}`
+        : selectedLastExams[0]?.term ?? '';
+
+    let solved = 0;
+    let correct = 0;
+    let globalWrong = 0;
+    let globalBookmarked = 0;
+
+    const byTypeInTarget: Record<ScopeId, number> = { mid1: 0, mid2: 0, final: 0 };
+    const byChapterSolved: Record<string, number> = {};
+    const byChapterCorrect: Record<string, number> = {};
+    const byChapterTotal: Record<string, number> = {};
+    const bySkillSolved: Record<string, number> = {};
+    const bySkillCorrect: Record<string, number> = {};
+    const bySkillTotal: Record<string, number> = {};
+
+    for (const q of dataset.questions) {
+      const ans = progress.answers[q.id];
+      if (ans && !ans.correct) globalWrong++;
+      if (progress.bookmarks[q.id]) globalBookmarked++;
+
+      if (!targetQSet.has(q.id)) continue;
+
+      byTypeInTarget[q.examType]++;
+      byChapterTotal[q.chapterId] = (byChapterTotal[q.chapterId] ?? 0) + 1;
+      bySkillTotal[q.skillId] = (bySkillTotal[q.skillId] ?? 0) + 1;
+
+      if (ans) {
+        solved++;
+        byChapterSolved[q.chapterId] = (byChapterSolved[q.chapterId] ?? 0) + 1;
+        bySkillSolved[q.skillId] = (bySkillSolved[q.skillId] ?? 0) + 1;
+        if (ans.correct) {
+          correct++;
+          byChapterCorrect[q.chapterId] = (byChapterCorrect[q.chapterId] ?? 0) + 1;
+          bySkillCorrect[q.skillId] = (bySkillCorrect[q.skillId] ?? 0) + 1;
+        }
+      }
+    }
+
+    const total = targetQSet.size;
+    const accuracy = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+    const masteryPct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    // Top unmastered skill sorted by Final rank
+    const rankedSkills = [...dataset.skills].sort(
+      (a, b) => (a.finalRank ?? 999) - (b.finalRank ?? 999) || b.allCount - a.allCount
+    );
+    const recommendedSkill =
+      rankedSkills.find((s) => (bySkillCorrect[s.id] ?? 0) < (bySkillTotal[s.id] ?? 0)) ??
+      rankedSkills[0];
+
+    const targetFocusIds = targetMode === 'last_x' ? Array.from(targetQSet) : undefined;
+    const practiceExamType: ScopeFilter =
+      targetMode === 'mid1' || targetMode === 'mid2' || targetMode === 'final'
+        ? targetMode
+        : targetMode === 'last_x'
+          ? lastExamType
+          : 'all';
+
+    return {
+      total,
+      solved,
+      correct,
+      accuracy,
+      masteryPct,
+      globalWrong,
+      globalBookmarked,
+      examsCount: targetExamsSet.size,
+      skillsCovered: Object.keys(bySkillTotal).length,
+      byTypeInTarget,
+      byChapterSolved,
+      byChapterCorrect,
+      byChapterTotal,
+      bySkillSolved,
+      bySkillCorrect,
+      bySkillTotal,
+      recommendedSkill,
+      rangeLabel,
+      targetFocusIds,
+      practiceExamType,
+    };
+  }, [dataset.questions, dataset.skills, examsOfLastType, lastExamType, lastX, progress.answers, progress.bookmarks, targetMode]);
+
+  const tierSummary = useMemo(() => {
+    const counts: Record<number, { skills: number; finalQs: number }> = {
+      1: { skills: 0, finalQs: 0 },
+      2: { skills: 0, finalQs: 0 },
+      3: { skills: 0, finalQs: 0 },
+      4: { skills: 0, finalQs: 0 },
+      0: { skills: 0, finalQs: 0 },
+    };
+    for (const sk of dataset.skills) {
+      counts[sk.finalTier].skills++;
+      counts[sk.finalTier].finalQs += sk.finalCount;
+    }
+    return counts;
+  }, [dataset.skills]);
+
+  const filteredSkills = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return [...dataset.skills]
+      .filter((sk) => {
+        if (tierFilter !== 'all' && sk.finalTier !== tierFilter) return false;
+        if (scopeFilter !== 'all' && sk.scope !== scopeFilter) return false;
+        if (chapterFilter !== 'all' && sk.chapterId !== chapterFilter) return false;
+        if (q) {
+          return (
+            sk.id.toLowerCase().includes(q) ||
+            sk.section.toLowerCase().includes(q) ||
+            sk.titleAr.toLowerCase().includes(q) ||
+            sk.titleEn.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      })
+      .sort(
+        (a, b) =>
+          (a.finalRank ?? 999) - (b.finalRank ?? 999) ||
+          b.allCount - a.allCount ||
+          a.id.localeCompare(b.id)
+      );
+  }, [chapterFilter, dataset.skills, scopeFilter, searchQuery, tierFilter]);
+
+  const visibleChapters = useMemo(() => {
+    if (targetMode === 'mid1') return dataset.chapters.filter((ch) => (stats.byChapterTotal[ch.id] ?? 0) > 0 || ch.scope === 'mid1');
+    if (targetMode === 'mid2') return dataset.chapters.filter((ch) => (stats.byChapterTotal[ch.id] ?? 0) > 0 || ch.scope === 'mid2');
+    return dataset.chapters;
+  }, [dataset.chapters, stats.byChapterTotal, targetMode]);
+
+  const openOpts: OpenPracticeOptions = {
+    examType: stats.practiceExamType,
+    focusIds: stats.targetFocusIds,
+  };
+
+  return (
+    <div className="space-y-5">
+      {/* Target Scope Bar */}
+      <section
+        id="dashboard-target-bar"
+        className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-3 space-y-2.5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex flex-wrap rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5">
+              {TARGET_MODES.map((m) => {
+                const active = targetMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    data-dashboard-target={m.id}
+                    onClick={() => onSetDashboardTarget(m.id)}
+                    className={`px-2.5 py-1.5 rounded text-xs font-bold transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-blue-700 text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="px-2 py-1 rounded text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 tabular-nums">
+              {stats.total} سؤال
+            </span>
+
+            {targetMode === 'last_x' && stats.rangeLabel && (
+              <span
+                dir="ltr"
+                className="px-2 py-1 rounded text-[11px] font-mono font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-900"
+              >
+                {stats.rangeLabel}
+              </span>
+            )}
+          </div>
+
+          {/* Quick Actions (terse 1-3 word labels) */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onResumeLast}
+              className="px-3 py-1.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              {progress.lastQuestionId ? 'متابعة' : 'ابدأ الآن'}
+            </button>
+            {stats.recommendedSkill && (
+              <button
+                type="button"
+                onClick={() => onOpenSkill(stats.recommendedSkill.id, openOpts)}
+                className="px-3 py-1.5 rounded border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300 hover:border-rose-500 text-xs font-bold transition-colors cursor-pointer"
+              >
+                أولوية {stats.recommendedSkill.id}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onOpenWrongQueue}
+              disabled={stats.globalWrong === 0}
+              className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] text-xs font-bold text-slate-700 dark:text-slate-300 disabled:opacity-45 hover:border-blue-700 cursor-pointer tabular-nums"
+            >
+              الأخطاء ({stats.globalWrong})
+            </button>
+            <button
+              type="button"
+              onClick={onOpenBookmarkedQueue}
+              disabled={stats.globalBookmarked === 0}
+              className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] text-xs font-bold text-slate-700 dark:text-slate-300 disabled:opacity-45 hover:border-blue-700 cursor-pointer tabular-nums"
+            >
+              المحفوظ ({stats.globalBookmarked})
+            </button>
+          </div>
+        </div>
+
+        {/* Last X Exams Controls */}
+        {targetMode === 'last_x' && (
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="inline-flex rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5">
+              {(['final', 'mid2', 'mid1'] as ScopeId[]).map((et) => (
+                <button
+                  key={et}
+                  type="button"
+                  data-last-exam-type={et}
+                  onClick={() => onSetDashboardTarget('last_x', et, lastX)}
+                  className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer ${
+                    lastExamType === et
+                      ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900'
+                      : 'text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  {SCOPE_LABEL[et]}
+                </button>
+              ))}
+            </div>
+
+            <div className="inline-flex items-center gap-1 rounded border border-slate-200 dark:border-slate-700 p-0.5">
+              {[3, 5, 8, 10, 15]
+                .filter((n) => n <= maxLastExams)
+                .map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    data-last-exams-preset={n}
+                    onClick={() => onSetDashboardTarget('last_x', lastExamType, n)}
+                    className={`px-2 py-0.5 rounded font-mono text-xs font-bold cursor-pointer ${
+                      lastX === n
+                        ? 'bg-blue-700 text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+            </div>
+
+            <div className="inline-flex items-center rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14]">
+              <button
+                type="button"
+                aria-label="إنقاص العدد"
+                onClick={() => onSetDashboardTarget('last_x', lastExamType, Math.max(1, lastX - 1))}
+                className="p-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 cursor-pointer"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <input
+                type="number"
+                min={1}
+                max={maxLastExams}
+                data-last-exams-input="true"
+                value={lastX}
+                onChange={(e) => {
+                  const val = parseInt(e.target.value, 10);
+                  if (!Number.isNaN(val)) {
+                    onSetDashboardTarget('last_x', lastExamType, Math.max(1, Math.min(maxLastExams, val)));
+                  }
+                }}
+                className="w-10 bg-transparent text-center font-mono text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-none"
+              />
+              <button
+                type="button"
+                aria-label="زيادة العدد"
+                onClick={() => onSetDashboardTarget('last_x', lastExamType, Math.min(maxLastExams, lastX + 1))}
+                className="p-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Compact 4-Card Telemetry Strip */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">الإتقان</div>
+          <div className="flex items-baseline justify-between mt-1">
+            <span className="text-lg font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
+              {stats.masteryPct}%
+            </span>
+            <span dir="ltr" className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+              {stats.correct}/{stats.total}
+            </span>
+          </div>
+          <div className="mt-2 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div className="h-full bg-blue-700 dark:bg-blue-500" style={{ width: `${stats.masteryPct}%` }} />
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">الدقة</div>
+          <div className="flex items-baseline justify-between mt-1">
+            <span className="text-lg font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
+              {stats.accuracy}%
+            </span>
+            <span dir="ltr" className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+              {stats.solved} محلول
+            </span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">توزيع الأسئلة</div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-bold tabular-nums">
+            <span className="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300">
+              نهائي {stats.byTypeInTarget.final}
+            </span>
+            <span className="px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300">
+              ن2 {stats.byTypeInTarget.mid2}
+            </span>
+            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              ن1 {stats.byTypeInTarget.mid1}
+            </span>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">التغطية</div>
+          <div className="mt-1 flex items-baseline justify-between">
+            <span className="text-lg font-extrabold text-slate-900 dark:text-slate-100 tabular-nums">
+              {stats.examsCount} اختبار
+            </span>
+            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+              {stats.skillsCovered} مهارة
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Analysis & Final Priority Table */}
+      <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+              تحليل المهارات ({filteredSkills.length})
+            </h2>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="تصفية الفصل"
+                value={chapterFilter}
+                onChange={(e) => setChapterFilter(e.target.value)}
+                className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs font-semibold text-slate-800 dark:text-slate-200"
+              >
+                <option value="all">كل الفصول</option>
+                {dataset.chapters.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.code} · {c.titleAr}
+                  </option>
+                ))}
+              </select>
+
+              <input
+                type="search"
+                aria-label="بحث المهارات"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="بحث مهارة أو قسم..."
+                className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs text-slate-900 dark:text-slate-100 w-40 sm:w-48 focus:outline-none focus:border-blue-700"
+              />
+            </div>
+          </div>
+
+          {/* Tier & Scope filter pills */}
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            {(
+              [
+                ['all', 'الكل'],
+                [1, `T1 (${tierSummary[1].skills})`],
+                [2, `T2 (${tierSummary[2].skills})`],
+                [3, `T3 (${tierSummary[3].skills})`],
+                [4, `T4 (${tierSummary[4].skills})`],
+                [0, `نصفي (${tierSummary[0].skills})`],
+              ] as const
+            ).map(([val, lbl]) => (
+              <button
+                key={String(val)}
+                type="button"
+                data-tier-filter={String(val)}
+                onClick={() => setTierFilter(val)}
+                className={`px-2 py-1 rounded text-[11px] font-bold border transition-colors cursor-pointer ${
+                  tierFilter === val
+                    ? 'bg-rose-700 text-white border-rose-700'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400'
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+
+            <span className="mx-1 text-slate-300 dark:text-slate-700">|</span>
+
+            {(['all', 'mid1', 'mid2', 'final'] as ScopeFilter[]).map((sc) => (
+              <button
+                key={sc}
+                type="button"
+                onClick={() => setScopeFilter(sc)}
+                className={`px-2 py-1 rounded text-[11px] font-bold border transition-colors cursor-pointer ${
+                  scopeFilter === sc
+                    ? 'bg-blue-700 text-white border-blue-700'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400'
+                }`}
+              >
+                {sc === 'all' ? 'الكل' : SCOPE_LABEL[sc]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="max-h-[460px] overflow-auto">
+          <table className="w-full text-xs border-collapse">
+            <thead className="sticky top-0 z-10 bg-[#FAFAF9] dark:bg-[#0B0F14] border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <tr>
+                <th className="px-3 py-2 text-center">#</th>
+                <th className="px-2 py-2 text-center">الأولوية</th>
+                <th className="px-3 py-2 text-start">المهارة</th>
+                <th className="px-2 py-2 text-center hidden sm:table-cell">النصفي 1</th>
+                <th className="px-2 py-2 text-center hidden sm:table-cell">النصفي 2</th>
+                <th className="px-2 py-2 text-center">النهائي</th>
+                <th className="px-2 py-2 text-center hidden md:table-cell">حديث ({dataset.meta.recentFinalCount})</th>
+                <th className="px-2 py-2 text-center">الإتقان</th>
+                <th className="px-3 py-2 text-center"></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              {filteredSkills.map((sk) => {
+                const targetTot = stats.bySkillTotal[sk.id] ?? 0;
+                const solvedOk = stats.bySkillCorrect[sk.id] ?? 0;
+                return (
+                  <tr
+                    key={sk.id}
+                    data-skill-row={sk.id}
+                    className="hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                  >
+                    <td dir="ltr" className="px-3 py-2 text-center font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+                      {sk.finalRank ?? '—'}
+                    </td>
+                    <td className="px-2 py-2 text-center">
+                      <span className={`inline-block px-1.5 py-0.5 rounded border text-[10px] font-bold ${tierBadgeClass(sk.finalTier)}`}>
+                        {tierLabel(sk.finalTier)}
+                      </span>
+                    </td>
+                    <td className="px-3 py-2 min-w-[180px]">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">
+                          {sk.id}
+                        </span>
+                        <span dir="ltr" className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                          {sk.section}
+                        </span>
+                        <span className="font-bold text-slate-900 dark:text-slate-100">
+                          {sk.titleAr}
+                        </span>
+                      </div>
+                    </td>
+                    <td dir="ltr" className="px-2 py-2 text-center font-mono text-slate-700 dark:text-slate-300 hidden sm:table-cell tabular-nums">
+                      {sk.mid1Count || '—'}
+                    </td>
+                    <td dir="ltr" className="px-2 py-2 text-center font-mono text-slate-700 dark:text-slate-300 hidden sm:table-cell tabular-nums">
+                      {sk.mid2Count || '—'}
+                    </td>
+                    <td dir="ltr" className="px-2 py-2 text-center whitespace-nowrap font-mono tabular-nums">
+                      <strong className="text-rose-700 dark:text-rose-400">{sk.finalCount}</strong>
+                      <span className="text-slate-400 text-[10px]"> ({sk.distinctFinals}/{dataset.meta.totalFinalExams})</span>
+                    </td>
+                    <td dir="ltr" className="px-2 py-2 text-center whitespace-nowrap font-mono hidden md:table-cell tabular-nums">
+                      <strong>{sk.recentFinalCount}</strong>
+                      <span className="text-slate-400 text-[10px]"> ({sk.distinctRecentFinals}/{dataset.meta.recentFinalCount})</span>
+                    </td>
+                    <td dir="ltr" className="px-2 py-2 text-center font-mono text-slate-700 dark:text-slate-300 tabular-nums">
+                      {targetTot > 0 ? `${solvedOk}/${targetTot}` : '—'}
+                    </td>
+                    <td className="px-3 py-2 text-center">
+                      <button
+                        type="button"
+                        disabled={targetTot === 0 && sk.allCount === 0}
+                        onClick={() => onOpenSkill(sk.id, targetTot > 0 ? openOpts : { examType: 'all' })}
+                        className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 disabled:opacity-40 text-white text-[11px] font-bold cursor-pointer whitespace-nowrap"
+                      >
+                        تدرب
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Official 1448 Syllabus Chapters Table (Ch. 1 - Ch. 10) */}
+      <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+        <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+            الفصول الرسمية ({visibleChapters.length})
+          </h2>
+          <span dir="ltr" className="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">
+            1448 · Ch. 1–10
+          </span>
+        </div>
+
+        <div className="divide-y divide-slate-200 dark:divide-slate-800">
+          {visibleChapters.map((ch) => {
+            const targetTot = stats.byChapterTotal[ch.id] ?? 0;
+            const correctCnt = stats.byChapterCorrect[ch.id] ?? 0;
+            const pct = targetTot > 0 ? Math.round((correctCnt / targetTot) * 100) : 0;
+            const disabled = targetTot === 0;
+            return (
+              <button
+                key={ch.id}
+                type="button"
+                disabled={disabled}
+                onClick={() => onOpenChapter(ch.id, openOpts)}
+                className="w-full grid grid-cols-12 gap-2 items-center px-4 py-3 text-right hover:bg-slate-50 dark:hover:bg-slate-800/40 disabled:opacity-45 transition-colors cursor-pointer"
+              >
+                <div className="col-span-6 sm:col-span-5 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span dir="ltr" className="text-xs font-bold text-blue-700 dark:text-blue-400 shrink-0">
+                      {ch.code}
+                    </span>
+                    <span className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                      {ch.titleAr}
+                    </span>
+                    <span dir="ltr" className="hidden md:inline-block px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
+                      {ch.sections}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="col-span-3 sm:col-span-2">
+                  <span className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    {SCOPE_LABEL[ch.scope]}
+                  </span>
+                </div>
+
+                <div className="hidden sm:block sm:col-span-2 text-center text-xs font-bold text-slate-700 dark:text-slate-300 tabular-nums">
+                  {targetTot} سؤال
+                </div>
+
+                <div className="hidden sm:block sm:col-span-1 text-center text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                  {ch.repeatQuestionCount > 0 ? `${ch.repeatQuestionCount}×` : '—'}
+                </div>
+
+                <div className="col-span-3 sm:col-span-2 flex items-center gap-2 justify-end">
+                  <div className="w-12 sm:w-20 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div className="h-full bg-blue-700 dark:bg-blue-500" style={{ width: `${pct}%` }} />
+                  </div>
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 w-8 text-left tabular-nums">
+                    {pct}%
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+};
