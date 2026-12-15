@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { GoalSetupModal } from './components/GoalSetupModal';
 import { TopNav } from './components/TopNav';
 import { useProgress } from './store/useProgress';
 import type { NavTab, PhysDataset, PracticeFilterState } from './types';
@@ -23,6 +24,7 @@ const DEFAULT_FILTERS: PracticeFilterState = {
   status: 'all',
   repeatsOnly: false,
   blindMode: false,
+  openFoundation: false,
 };
 
 export default function App() {
@@ -30,19 +32,27 @@ export default function App() {
   const [loadErr, setLoadErr] = useState<string>('');
   const [activeTab, setActiveTab] = useState<NavTab>(tabFromHash);
   const [practiceFilters, setPracticeFilters] = useState<PracticeFilterState>(DEFAULT_FILTERS);
+  const [goalModalOpen, setGoalModalOpen] = useState(false);
 
   const {
     state: progress,
     toggleTheme,
+    saveProfile,
+    dismissOnboarding,
     recordAnswer,
     setLastQuestionId,
     setDashboardTarget,
+    markFoundationRead,
+    setSkillStatus,
+    setSkillNote,
     toggleBookmark,
     recordExamAttempt,
     exportProgressJson,
     importProgressJson,
     resetProgress,
   } = useProgress();
+
+  const isFirstRun = !progress.profile?.onboarded;
 
   useEffect(() => {
     const base = import.meta.env.BASE_URL || '/';
@@ -74,6 +84,7 @@ export default function App() {
       examType: opts?.examType ?? partial.examType ?? 'all',
       recency: opts?.recency ?? partial.recency ?? 'all',
       focusIds: opts?.focusIds ?? partial.focusIds,
+      openFoundation: opts?.openFoundation ?? partial.openFoundation ?? false,
     });
     navigateTab('practice');
   };
@@ -83,6 +94,8 @@ export default function App() {
       <TopNav
         activeTab={activeTab}
         onTabChange={navigateTab}
+        learnerName={progress.profile?.name}
+        onOpenGoalModal={() => setGoalModalOpen(true)}
         theme={progress.theme}
         onToggleTheme={toggleTheme}
         onExportJson={exportProgressJson}
@@ -103,6 +116,7 @@ export default function App() {
           <RoadmapView
             dataset={dataset}
             progress={progress}
+            onOpenGoalModal={() => setGoalModalOpen(true)}
             onSetDashboardTarget={setDashboardTarget}
             onOpenSkill={(skillId, opts) => {
               const sk = dataset.skills.find((s) => s.id === skillId);
@@ -131,6 +145,9 @@ export default function App() {
             onRecordAnswer={recordAnswer}
             onSetLastVisited={setLastQuestionId}
             onToggleBookmark={toggleBookmark}
+            onMarkFoundationRead={markFoundationRead}
+            onSetSkillStatus={setSkillStatus}
+            onSetSkillNote={setSkillNote}
           />
         ) : activeTab === 'exams' ? (
           <ExamsView
@@ -142,6 +159,22 @@ export default function App() {
           <FormulasView dataset={dataset} />
         )}
       </main>
+
+      <GoalSetupModal
+        open={Boolean(dataset) && (goalModalOpen || isFirstRun)}
+        initialProfile={progress.profile}
+        isFirstRun={isFirstRun && !goalModalOpen}
+        onSave={(nextProfile) => {
+          saveProfile(nextProfile);
+          setGoalModalOpen(false);
+        }}
+        onClose={() => {
+          if (isFirstRun) {
+            dismissOnboarding();
+          }
+          setGoalModalOpen(false);
+        }}
+      />
     </div>
   );
 }

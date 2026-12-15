@@ -13,6 +13,7 @@ from config import (
     load_json,
     term_sort_key,
 )
+from foundations_content import CHAPTER_FOUNDATIONS, SKILL_FOUNDATIONS
 from skills_taxonomy import CHAPTER_MAP, OFFICIAL_CHAPTERS, SKILL_MAP, SKILLS_CATALOG
 
 val_mod = importlib.import_module("05_validate")
@@ -82,14 +83,42 @@ def main() -> None:
     public_dir = REPO_ROOT / "public"
     katex_items = []
 
-    # Validate every official chapter formula and every skill formula in KaTeX
+    # Validate every official chapter formula, skill formula, and foundation text in KaTeX
+    def collect_inline_math(prefix: str, text: str) -> None:
+        if text.count("$") % 2 != 0:
+            raise SystemExit(f"Unbalanced $ delimiter in {prefix}: {text[:80]}")
+        parts = text.split("$")
+        for i in range(1, len(parts), 2):
+            expr = parts[i].strip()
+            if expr:
+                katex_items.append({"id": f"{prefix}:{i}", "expr": expr, "displayMode": False})
+
     for ch in OFFICIAL_CHAPTERS:
+        cid = ch["id"]
+        assert cid in CHAPTER_FOUNDATIONS, f"Missing chapter foundation for {cid}"
+        cf = CHAPTER_FOUNDATIONS[cid]
+        collect_inline_math(f"ch_found:{cid}:summary", cf["summaryAr"])
+        collect_inline_math(f"ch_found:{cid}:focus", cf["examFocusAr"])
+        for idx, kp in enumerate(cf["keyPointsAr"]):
+            collect_inline_math(f"ch_found:{cid}:kp{idx}", kp)
         for idx, f in enumerate(ch["formulas"]):
-            katex_items.append({"id": f"formula:{ch['id']}:{idx}", "expr": f["tex"], "displayMode": True})
+            katex_items.append({"id": f"formula:{cid}:{idx}", "expr": f["tex"], "displayMode": True})
 
     for sk in SKILLS_CATALOG:
+        sid = sk["id"]
+        assert sid in SKILL_FOUNDATIONS, f"Missing skill foundation for {sid}"
+        sf = SKILL_FOUNDATIONS[sid]
+        collect_inline_math(f"sk_found:{sid}:concept", sf["conceptAr"])
+        collect_inline_math(f"sk_found:{sid}:pitfall", sf["pitfallAr"])
+        for idx, st in enumerate(sf["stepsAr"]):
+            collect_inline_math(f"sk_found:{sid}:step{idx}", st)
+        ex = sf["example"]
+        collect_inline_math(f"sk_found:{sid}:ex_prob", ex["problemAr"])
+        collect_inline_math(f"sk_found:{sid}:ex_ans", ex["answerAr"])
+        for idx, st in enumerate(ex["stepsAr"]):
+            collect_inline_math(f"sk_found:{sid}:ex_step{idx}", st)
         for idx, tex in enumerate(sk.get("formulas", [])):
-            katex_items.append({"id": f"skill:{sk['id']}:{idx}", "expr": tex, "displayMode": True})
+            katex_items.append({"id": f"skill:{sid}:{idx}", "expr": tex, "displayMode": True})
 
     # Determine newest 8 exams per examType via chronological term_sort_key
     exam_groups: dict[str, list[dict]] = defaultdict(list)
@@ -208,6 +237,7 @@ def main() -> None:
         cid = ch["id"]
         chapters_out.append({
             **ch,
+            "foundation": CHAPTER_FOUNDATIONS[cid],
             "skillIds": skills_by_ch[cid],
             "questionCount": ch_counts[cid],
             "repeatQuestionCount": ch_repeats[cid],
@@ -225,6 +255,7 @@ def main() -> None:
         f_cnt = len(f_list)
         skills_out.append({
             **sk,
+            "foundation": SKILL_FOUNDATIONS[sid],
             "allCount": len(sk_all[sid]),
             "mid1Count": sk_mid1[sid],
             "mid2Count": sk_mid2[sid],

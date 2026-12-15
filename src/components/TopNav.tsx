@@ -1,10 +1,12 @@
 import React, { useRef, useState } from 'react';
-import { Download, Moon, Sun, Upload, RotateCcw } from 'lucide-react';
+import { Download, Moon, Sun, Upload, RotateCcw, User } from 'lucide-react';
 import type { NavTab, ThemeMode } from '../types';
 
 interface TopNavProps {
   activeTab: NavTab;
   onTabChange: (tab: NavTab) => void;
+  learnerName?: string;
+  onOpenGoalModal: () => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
   onExportJson: () => string;
@@ -22,6 +24,8 @@ const TABS: Array<{ id: NavTab; label: string }> = [
 export const TopNav: React.FC<TopNavProps> = ({
   activeTab,
   onTabChange,
+  learnerName,
+  onOpenGoalModal,
   theme,
   onToggleTheme,
   onExportJson,
@@ -93,6 +97,16 @@ export const TopNav: React.FC<TopNavProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 relative shrink-0">
+          <button
+            type="button"
+            data-open-goal="nav"
+            onClick={onOpenGoalModal}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-700 dark:hover:border-blue-400 cursor-pointer whitespace-nowrap max-w-[110px] truncate"
+          >
+            <User className="w-3.5 h-3.5 shrink-0 text-blue-700 dark:text-blue-400" />
+            <span className="truncate">{learnerName || 'الهدف'}</span>
+          </button>
+
           <a
             href={expeHref}
             className="px-2.5 py-1.5 rounded text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 dark:hover:border-blue-400 whitespace-nowrap"

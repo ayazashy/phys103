@@ -3,14 +3,33 @@ import type {
   AnswerEntry,
   DashboardTargetMode,
   ExamAttemptRecord,
+  LearnerGoalTarget,
+  LearnerProfile,
   OptionKey,
   ProgressState,
   ScopeId,
+  SkillStudyStatus,
   ThemeMode,
 } from '../types';
 
 const STORAGE_KEY = 'phys103_theo_progress_v1';
 const THEME_KEY = 'phys103_theo_theme_v1';
+
+export function todayLocalIso(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+const DEFAULT_PROFILE: LearnerProfile = {
+  name: '',
+  goalTarget: 'final',
+  examDate: '',
+  dailyGoal: 15,
+  onboarded: false,
+};
 
 const DEFAULT_STATE: ProgressState = {
   version: 1,
@@ -22,6 +41,11 @@ const DEFAULT_STATE: ProgressState = {
   dashboardTargetMode: 'all',
   dashboardLastExamType: 'final',
   dashboardLastCount: 8,
+  profile: DEFAULT_PROFILE,
+  foundationRead: {},
+  skillStatus: {},
+  skillNotes: {},
+  dailyActivity: {},
 };
 
 function sanitizeTargetMode(val: unknown): DashboardTargetMode {
@@ -29,9 +53,29 @@ function sanitizeTargetMode(val: unknown): DashboardTargetMode {
   return 'all';
 }
 
+function sanitizeGoalTarget(val: unknown): LearnerGoalTarget {
+  if (val === 'mid1' || val === 'mid2' || val === 'final' || val === 'all') return val;
+  return 'final';
+}
+
 function sanitizeLastExamType(val: unknown): ScopeId {
   if (val === 'mid1' || val === 'mid2' || val === 'final') return val;
   return 'final';
+}
+
+function sanitizeProfile(raw: unknown): LearnerProfile {
+  if (!raw || typeof raw !== 'object') return DEFAULT_PROFILE;
+  const p = raw as Partial<LearnerProfile>;
+  return {
+    name: typeof p.name === 'string' ? p.name.slice(0, 40) : '',
+    goalTarget: sanitizeGoalTarget(p.goalTarget),
+    examDate: typeof p.examDate === 'string' ? p.examDate.slice(0, 10) : '',
+    dailyGoal:
+      typeof p.dailyGoal === 'number' && p.dailyGoal >= 1
+        ? Math.min(100, Math.round(p.dailyGoal))
+        : 15,
+    onboarded: Boolean(p.onboarded),
+  };
 }
 
 function readInitialState(): ProgressState {
@@ -58,6 +102,15 @@ function readInitialState(): ProgressState {
         typeof parsed.dashboardLastCount === 'number' && parsed.dashboardLastCount >= 1
           ? Math.round(parsed.dashboardLastCount)
           : 8,
+      profile: sanitizeProfile(parsed.profile),
+      foundationRead:
+        parsed.foundationRead && typeof parsed.foundationRead === 'object' ? parsed.foundationRead : {},
+      skillStatus:
+        parsed.skillStatus && typeof parsed.skillStatus === 'object' ? parsed.skillStatus : {},
+      skillNotes:
+        parsed.skillNotes && typeof parsed.skillNotes === 'object' ? parsed.skillNotes : {},
+      dailyActivity:
+        parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
     };
   } catch {
     return DEFAULT_STATE;
@@ -84,24 +137,60 @@ export function useProgress() {
     }));
   }, []);
 
-  const recordAnswer = useCallback((questionId: string, selected: OptionKey, correctOption: OptionKey) => {
-    const isCorrect = selected === correctOption;
-    const now = new Date().toISOString();
-    setState((prev) => {
-      const old = prev.answers[questionId];
-      const entry: AnswerEntry = {
-        selected,
-        correct: isCorrect,
-        attempts: (old?.attempts ?? 0) + 1,
-        updatedAt: now,
-      };
-      return {
-        ...prev,
-        lastQuestionId: questionId,
-        answers: { ...prev.answers, [questionId]: entry },
-      };
-    });
+  const saveProfile = useCallback((nextProfile: LearnerProfile) => {
+    const clean = sanitizeProfile({ ...nextProfile, onboarded: true });
+    setState((prev) => ({
+      ...prev,
+      profile: clean,
+      dashboardTargetMode: clean.goalTarget,
+    }));
   }, []);
+
+  const dismissOnboarding = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      profile: {
+        ...(prev.profile ?? DEFAULT_PROFILE),
+        onboarded: true,
+      },
+    }));
+  }, []);
+
+  const recordAnswer = useCallback(
+    (questionId: string, selected: OptionKey, correctOption: OptionKey, skillId?: string) => {
+      const isCorrect = selected === correctOption;
+      const now = new Date().toISOString();
+      const today = todayLocalIso();
+      setState((prev) => {
+        const old = prev.answers[questionId];
+        const entry: AnswerEntry = {
+          selected,
+          correct: isCorrect,
+          attempts: (old?.attempts ?? 0) + 1,
+          updatedAt: now,
+        };
+        const prevDaily = prev.dailyActivity ?? {};
+        const nextDaily = old
+          ? prevDaily
+          : { ...prevDaily, [today]: (prevDaily[today] ?? 0) + 1 };
+
+        const prevSkillStatus = prev.skillStatus ?? {};
+        const nextSkillStatus =
+          skillId && (!prevSkillStatus[skillId] || prevSkillStatus[skillId] === 'not_started')
+            ? { ...prevSkillStatus, [skillId]: 'in_progress' as SkillStudyStatus }
+            : prevSkillStatus;
+
+        return {
+          ...prev,
+          lastQuestionId: questionId,
+          answers: { ...prev.answers, [questionId]: entry },
+          dailyActivity: nextDaily,
+          skillStatus: nextSkillStatus,
+        };
+      });
+    },
+    []
+  );
 
   const setLastQuestionId = useCallback((questionId: string) => {
     setState((prev) => (prev.lastQuestionId === questionId ? prev : { ...prev, lastQuestionId: questionId }));
@@ -121,6 +210,46 @@ export function useProgress() {
     },
     []
   );
+
+  const markFoundationRead = useCallback((key: string, read = true) => {
+    setState((prev) => {
+      const nextRead = { ...(prev.foundationRead ?? {}) };
+      if (read) {
+        nextRead[key] = true;
+      } else {
+        delete nextRead[key];
+      }
+      const prevSt = prev.skillStatus ?? {};
+      const nextSt =
+        read && key.startsWith('S') && (!prevSt[key] || prevSt[key] === 'not_started')
+          ? { ...prevSt, [key]: 'in_progress' as SkillStudyStatus }
+          : prevSt;
+      return {
+        ...prev,
+        foundationRead: nextRead,
+        skillStatus: nextSt,
+      };
+    });
+  }, []);
+
+  const setSkillStatus = useCallback((skillId: string, status: SkillStudyStatus) => {
+    setState((prev) => ({
+      ...prev,
+      skillStatus: { ...(prev.skillStatus ?? {}), [skillId]: status },
+    }));
+  }, []);
+
+  const setSkillNote = useCallback((skillId: string, note: string) => {
+    setState((prev) => {
+      const next = { ...(prev.skillNotes ?? {}) };
+      if (note.trim()) {
+        next[skillId] = note;
+      } else {
+        delete next[skillId];
+      }
+      return { ...prev, skillNotes: next };
+    });
+  }, []);
 
   const toggleBookmark = useCallback((questionId: string) => {
     setState((prev) => {
@@ -164,12 +293,26 @@ export function useProgress() {
               typeof parsed.dashboardLastCount === 'number' && parsed.dashboardLastCount >= 1
                 ? Math.round(parsed.dashboardLastCount)
                 : 8,
+            profile: sanitizeProfile(parsed.profile),
+            foundationRead:
+              parsed.foundationRead && typeof parsed.foundationRead === 'object' ? parsed.foundationRead : {},
+            skillStatus:
+              parsed.skillStatus && typeof parsed.skillStatus === 'object' ? parsed.skillStatus : {},
+            skillNotes:
+              parsed.skillNotes && typeof parsed.skillNotes === 'object' ? parsed.skillNotes : {},
+            dailyActivity:
+              parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
           };
         }
         return {
           ...prev,
+          profile: parsed.profile ? sanitizeProfile(parsed.profile) : prev.profile,
           answers: { ...prev.answers, ...(parsed.answers || {}) },
           bookmarks: { ...prev.bookmarks, ...(parsed.bookmarks || {}) },
+          foundationRead: { ...(prev.foundationRead || {}), ...(parsed.foundationRead || {}) },
+          skillStatus: { ...(prev.skillStatus || {}), ...(parsed.skillStatus || {}) },
+          skillNotes: { ...(prev.skillNotes || {}), ...(parsed.skillNotes || {}) },
+          dailyActivity: { ...(prev.dailyActivity || {}), ...(parsed.dailyActivity || {}) },
           examHistory: [...(parsed.examHistory || []), ...prev.examHistory].slice(0, 30),
         };
       });
@@ -180,15 +323,24 @@ export function useProgress() {
   }, []);
 
   const resetProgress = useCallback(() => {
-    setState((prev) => ({ ...DEFAULT_STATE, theme: prev.theme }));
+    setState((prev) => ({
+      ...DEFAULT_STATE,
+      theme: prev.theme,
+      profile: prev.profile,
+    }));
   }, []);
 
   return {
     state,
     toggleTheme,
+    saveProfile,
+    dismissOnboarding,
     recordAnswer,
     setLastQuestionId,
     setDashboardTarget,
+    markFoundationRead,
+    setSkillStatus,
+    setSkillNote,
     toggleBookmark,
     recordExamAttempt,
     exportProgressJson,

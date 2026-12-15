@@ -1,17 +1,29 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Bookmark, ChevronLeft, ChevronRight, EyeOff } from 'lucide-react';
+import { BookOpen, Bookmark, ChevronLeft, ChevronRight, EyeOff } from 'lucide-react';
 import { FigureLightbox } from '../components/FigureLightbox';
+import { FoundationPanel } from '../components/FoundationPanel';
 import { MathText } from '../components/MathText';
-import type { OptionKey, PhysDataset, PracticeFilterState, ProgressState, ScopeFilter, ScopeId } from '../types';
+import type {
+  OptionKey,
+  PhysDataset,
+  PracticeFilterState,
+  ProgressState,
+  ScopeFilter,
+  ScopeId,
+  SkillStudyStatus,
+} from '../types';
 
 interface PracticeViewProps {
   dataset: PhysDataset;
   progress: ProgressState;
   filters: PracticeFilterState;
   onFiltersChange: (next: PracticeFilterState) => void;
-  onRecordAnswer: (qId: string, selected: OptionKey, correct: OptionKey) => void;
+  onRecordAnswer: (qId: string, selected: OptionKey, correct: OptionKey, skillId?: string) => void;
   onSetLastVisited: (qId: string) => void;
   onToggleBookmark: (qId: string) => void;
+  onMarkFoundationRead: (key: string, read?: boolean) => void;
+  onSetSkillStatus: (skillId: string, status: SkillStudyStatus) => void;
+  onSetSkillNote: (skillId: string, note: string) => void;
 }
 
 const EXAM_TYPE_AR: Record<ScopeId, string> = {
@@ -28,9 +40,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   onRecordAnswer,
   onSetLastVisited,
   onToggleBookmark,
+  onMarkFoundationRead,
+  onSetSkillStatus,
+  onSetSkillNote,
 }) => {
   const [index, setIndex] = useState(0);
   const [showConstants, setShowConstants] = useState(false);
+  const [showFoundation, setShowFoundation] = useState<boolean>(Boolean(filters.openFoundation));
 
   const chapterMap = useMemo(
     () => Object.fromEntries(dataset.chapters.map((c) => [c.id, c])),
@@ -122,6 +138,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const safeIndex = Math.min(index, Math.max(0, filteredQuestions.length - 1));
   const current = filteredQuestions[safeIndex];
 
+  // Auto-open Foundation before solving when requested or entering an unread skill
+  useEffect(() => {
+    if (filters.openFoundation) {
+      setShowFoundation(true);
+      return;
+    }
+    if (filters.skillId !== 'all') {
+      const alreadyRead = Boolean(progress.foundationRead?.[filters.skillId]);
+      setShowFoundation(!alreadyRead);
+      return;
+    }
+    setShowFoundation(false);
+  }, [filters.skillId, filters.chapterId, filters.openFoundation]);
+
   useEffect(() => {
     if (current) {
       onSetLastVisited(current.id);
@@ -138,14 +168,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       const numIdx = ['1', '2', '3', '4', '5'].indexOf(e.key);
       if (numIdx >= 0 && numIdx < current.options.length) {
         e.preventDefault();
-        onRecordAnswer(current.id, current.options[numIdx].key, current.correctOption);
+        onRecordAnswer(current.id, current.options[numIdx].key, current.correctOption, current.skillId);
         return;
       }
       if (['A', 'B', 'C', 'D', 'E'].includes(keyUpper)) {
         const opt = current.options.find((o) => o.key === keyUpper);
         if (opt && !e.ctrlKey && !e.metaKey && keyUpper !== 'B') {
           e.preventDefault();
-          onRecordAnswer(current.id, opt.key, current.correctOption);
+          onRecordAnswer(current.id, opt.key, current.correctOption, current.skillId);
           return;
         }
       }
@@ -168,6 +198,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const isBookmarked = current ? Boolean(progress.bookmarks[current.id]) : false;
   const chInfo = current ? chapterMap[current.chapterId] : undefined;
   const skInfo = current ? skillMap[current.skillId] : undefined;
+
+  // Determine which foundation (skill or chapter) should render in FoundationPanel
+  const activeFoundationSkill =
+    filters.skillId !== 'all'
+      ? skillMap[filters.skillId]
+      : filters.chapterId === 'all' && current
+        ? skillMap[current.skillId]
+        : undefined;
+  const activeFoundationChapter =
+    !activeFoundationSkill && filters.chapterId !== 'all' ? chapterMap[filters.chapterId] : undefined;
+  const foundationKey = activeFoundationSkill?.id ?? activeFoundationChapter?.id ?? '';
+  const foundationIsRead = Boolean(foundationKey && progress.foundationRead?.[foundationKey]);
 
   const examBadgeCls = current
     ? current.isFinal && current.isRecent
@@ -334,6 +376,22 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <span>مخفي</span>
         </button>
 
+        {(activeFoundationSkill || activeFoundationChapter) && (
+          <button
+            type="button"
+            data-foundation-toggle="true"
+            onClick={() => setShowFoundation((v) => !v)}
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-bold border transition-colors cursor-pointer ${
+              showFoundation
+                ? 'bg-blue-700 text-white border-blue-700'
+                : 'border-blue-300 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/30 text-blue-800 dark:text-blue-300 hover:border-blue-700'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>التأسيس</span>
+          </button>
+        )}
+
         {filters.focusIds && filters.focusIds.length > 0 && (
           <button
             type="button"
@@ -362,6 +420,49 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             {Array.from(new Set(selectedExam.missingQuestions.map((m) => m.reasonAr))).join(' / ')})
           </span>
         </div>
+      )}
+
+      {showFoundation && (activeFoundationSkill || activeFoundationChapter) && (
+        <FoundationPanel
+          key={foundationKey}
+          skill={activeFoundationSkill}
+          chapter={activeFoundationChapter}
+          chapterSkills={
+            activeFoundationChapter
+              ? dataset.skills.filter((s) => s.chapterId === activeFoundationChapter.id)
+              : []
+          }
+          isRead={foundationIsRead}
+          skillStatus={activeFoundationSkill ? progress.skillStatus?.[activeFoundationSkill.id] : undefined}
+          skillNote={activeFoundationSkill ? progress.skillNotes?.[activeFoundationSkill.id] ?? '' : ''}
+          foundationReadMap={progress.foundationRead}
+          onMarkReadAndStart={(key) => {
+            onMarkFoundationRead(key, true);
+            setShowFoundation(false);
+            if (filters.openFoundation) {
+              onFiltersChange({ ...filters, openFoundation: false });
+            }
+          }}
+          onSetSkillStatus={onSetSkillStatus}
+          onSetSkillNote={onSetSkillNote}
+          onSelectSkill={(sid) => {
+            const sk = skillMap[sid];
+            onFiltersChange({
+              ...filters,
+              chapterId: sk?.chapterId ?? filters.chapterId,
+              skillId: sid,
+              openFoundation: true,
+              focusIds: undefined,
+            });
+            setShowFoundation(true);
+          }}
+          onClose={() => {
+            setShowFoundation(false);
+            if (filters.openFoundation) {
+              onFiltersChange({ ...filters, openFoundation: false });
+            }
+          }}
+        />
       )}
 
       {!current ? (
@@ -473,7 +574,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <button
                   key={opt.key}
                   type="button"
-                  onClick={() => onRecordAnswer(current.id, opt.key, current.correctOption)}
+                  onClick={() => onRecordAnswer(current.id, opt.key, current.correctOption, current.skillId)}
                   className={`w-full text-left flex items-start gap-3 px-3.5 py-2.5 rounded border text-sm cursor-pointer ${cls}`}
                 >
                   <span className="font-bold shrink-0 w-5">{opt.key})</span>

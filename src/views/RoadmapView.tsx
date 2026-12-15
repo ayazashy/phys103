@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { ChevronDown, Minus, Plus } from 'lucide-react';
+import { todayLocalIso } from '../store/useProgress';
 import type {
   DashboardTargetMode,
+  LearnerGoalTarget,
   PhysDataset,
   ProgressState,
   RecencyFilter,
@@ -13,11 +15,13 @@ export interface OpenPracticeOptions {
   examType?: ScopeFilter;
   recency?: RecencyFilter;
   focusIds?: string[];
+  openFoundation?: boolean;
 }
 
 interface RoadmapViewProps {
   dataset: PhysDataset;
   progress: ProgressState;
+  onOpenGoalModal: () => void;
   onSetDashboardTarget: (mode: DashboardTargetMode, lastExamType?: ScopeId, lastCount?: number) => void;
   onOpenSkill: (skillId: string, opts?: OpenPracticeOptions) => void;
   onOpenChapter: (chapterId: string, opts?: OpenPracticeOptions) => void;
@@ -55,9 +59,25 @@ function tierLabel(tier: number): string {
   return 'نصفي';
 }
 
+const GOAL_LABEL: Record<LearnerGoalTarget, string> = {
+  all: 'المقرر كامل',
+  mid1: 'النصفي 1',
+  mid2: 'النصفي 2',
+  final: 'النهائي',
+};
+
+function computeDaysLeft(examDate?: string): number | null {
+  if (!examDate) return null;
+  const target = new Date(`${examDate}T00:00:00`);
+  if (Number.isNaN(target.getTime())) return null;
+  const now = new Date(`${todayLocalIso()}T00:00:00`);
+  return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+}
+
 export const RoadmapView: React.FC<RoadmapViewProps> = ({
   dataset,
   progress,
+  onOpenGoalModal,
   onSetDashboardTarget,
   onOpenSkill,
   onOpenChapter,
@@ -80,6 +100,27 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   const [chapterFilter, setChapterFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showTransparency, setShowTransparency] = useState(false);
+  const [expandedChapterId, setExpandedChapterId] = useState<string | null>(null);
+
+  const profile = progress.profile;
+  const todaySolved = progress.dailyActivity?.[todayLocalIso()] ?? 0;
+  const dailyGoal = profile?.dailyGoal ?? 15;
+  const dailyPct = Math.min(100, Math.round((todaySolved / Math.max(1, dailyGoal)) * 100));
+  const daysLeft = computeDaysLeft(profile?.examDate);
+  const foundationReadMap = progress.foundationRead ?? {};
+  const skillStatusMap = progress.skillStatus ?? {};
+  const readSkillsCount = useMemo(
+    () => dataset.skills.filter((s) => foundationReadMap[s.id]).length,
+    [dataset.skills, foundationReadMap]
+  );
+  const skillsByChapter = useMemo(() => {
+    const map: Record<string, typeof dataset.skills> = {};
+    for (const sk of dataset.skills) {
+      if (!map[sk.chapterId]) map[sk.chapterId] = [];
+      map[sk.chapterId].push(sk);
+    }
+    return map;
+  }, [dataset.skills]);
 
   const partialExams = useMemo(
     () => dataset.exams.filter((e) => e.missingQuestions && e.missingQuestions.length > 0),
@@ -247,6 +288,54 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
 
   return (
     <div className="space-y-5">
+      {/* Personal Learner Goal & Daily Progress Strip */}
+      <section
+        id="learner-goal-strip"
+        data-learner-strip="true"
+        className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+      >
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+            {profile?.name ? `أهلاً، ${profile.name}` : 'رحلتك في 103 فيز'}
+          </span>
+          <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900 font-bold">
+            الهدف: {GOAL_LABEL[profile?.goalTarget ?? 'final']}
+          </span>
+          {daysLeft !== null && (
+            <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold tabular-nums">
+              {daysLeft > 0 ? `باقي ${daysLeft} يوم` : daysLeft === 0 ? 'اليوم الاختبار' : 'مضى الموعد'}
+            </span>
+          )}
+          <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold tabular-nums">
+            التأسيس {readSkillsCount}/{dataset.skills.length}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2 text-xs">
+            <span className="font-bold text-slate-600 dark:text-slate-400">اليوم</span>
+            <div className="w-20 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div
+                className={`h-full ${dailyPct >= 100 ? 'bg-emerald-600' : 'bg-blue-700 dark:bg-blue-500'}`}
+                style={{ width: `${dailyPct}%` }}
+              />
+            </div>
+            <span dir="ltr" className="font-mono font-bold text-slate-800 dark:text-slate-200 tabular-nums">
+              {todaySolved}/{dailyGoal}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            data-open-goal="dashboard"
+            onClick={onOpenGoalModal}
+            className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
+          >
+            {profile?.name ? 'تعديل الهدف' : 'حدد هدفك'}
+          </button>
+        </div>
+      </section>
+
       {/* Target Scope Bar */}
       <section
         id="dashboard-target-bar"
@@ -621,6 +710,14 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               {filteredSkills.map((sk) => {
                 const targetTot = stats.bySkillTotal[sk.id] ?? 0;
                 const solvedOk = stats.bySkillCorrect[sk.id] ?? 0;
+                const st = skillStatusMap[sk.id];
+                const isRead = Boolean(foundationReadMap[sk.id]);
+                const dotCls =
+                  st === 'mastered' || (targetTot > 0 && solvedOk >= targetTot)
+                    ? 'bg-emerald-600'
+                    : st === 'in_progress' || isRead || solvedOk > 0
+                      ? 'bg-blue-600'
+                      : 'bg-slate-300 dark:bg-slate-600';
                 return (
                   <tr
                     key={sk.id}
@@ -637,6 +734,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     </td>
                     <td className="px-3 py-2 min-w-[180px]">
                       <div className="flex flex-wrap items-center gap-1.5">
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${dotCls}`} />
                         <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">
                           {sk.id}
                         </span>
@@ -666,14 +764,33 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                       {targetTot > 0 ? `${solvedOk}/${targetTot}` : '—'}
                     </td>
                     <td className="px-3 py-2 text-center">
-                      <button
-                        type="button"
-                        disabled={targetTot === 0 && sk.allCount === 0}
-                        onClick={() => onOpenSkill(sk.id, targetTot > 0 ? openOpts : { examType: 'all' })}
-                        className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 disabled:opacity-40 text-white text-[11px] font-bold cursor-pointer whitespace-nowrap"
-                      >
-                        تدرب
-                      </button>
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          data-skill-foundation={sk.id}
+                          onClick={() =>
+                            onOpenSkill(sk.id, {
+                              ...(targetTot > 0 ? openOpts : { examType: 'all' }),
+                              openFoundation: true,
+                            })
+                          }
+                          className={`px-2 py-1 rounded border text-[11px] font-bold cursor-pointer whitespace-nowrap ${
+                            isRead
+                              ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
+                              : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700'
+                          }`}
+                        >
+                          تأسيس
+                        </button>
+                        <button
+                          type="button"
+                          disabled={targetTot === 0 && sk.allCount === 0}
+                          onClick={() => onOpenSkill(sk.id, targetTot > 0 ? openOpts : { examType: 'all' })}
+                          className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 disabled:opacity-40 text-white text-[11px] font-bold cursor-pointer whitespace-nowrap"
+                        >
+                          تدرب
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -699,17 +816,21 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             const targetTot = stats.byChapterTotal[ch.id] ?? 0;
             const correctCnt = stats.byChapterCorrect[ch.id] ?? 0;
             const pct = targetTot > 0 ? Math.round((correctCnt / targetTot) * 100) : 0;
-            const disabled = targetTot === 0;
+            const chSkills = skillsByChapter[ch.id] ?? [];
+            const chReadCnt = chSkills.filter((s) => foundationReadMap[s.id]).length;
+            const isExpanded = expandedChapterId === ch.id;
             return (
-              <button
-                key={ch.id}
-                type="button"
-                disabled={disabled}
-                onClick={() => onOpenChapter(ch.id, openOpts)}
-                className="w-full grid grid-cols-12 gap-2 items-center px-4 py-3 text-right hover:bg-slate-50 dark:hover:bg-slate-800/40 disabled:opacity-45 transition-colors cursor-pointer"
-              >
-                <div className="col-span-6 sm:col-span-5 min-w-0">
-                  <div className="flex items-center gap-2">
+              <div key={ch.id} data-chapter-row={ch.id}>
+                <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                  <button
+                    type="button"
+                    data-chapter-expand={ch.id}
+                    onClick={() => setExpandedChapterId(isExpanded ? null : ch.id)}
+                    className="flex items-center gap-2 min-w-0 flex-1 text-right cursor-pointer"
+                  >
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 text-slate-400 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                    />
                     <span dir="ltr" className="text-xs font-bold text-blue-700 dark:text-blue-400 shrink-0">
                       {ch.code}
                     </span>
@@ -719,32 +840,107 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     <span dir="ltr" className="hidden md:inline-block px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
                       {ch.sections}
                     </span>
+                    <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">
+                      {SCOPE_LABEL[ch.scope]}
+                    </span>
+                  </button>
+
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums hidden sm:inline">
+                      تأسيس {chReadCnt}/{chSkills.length}
+                    </span>
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 tabular-nums">
+                      {targetTot} سؤال
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-12 sm:w-16 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div className="h-full bg-blue-700 dark:bg-blue-500" style={{ width: `${pct}%` }} />
+                      </div>
+                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 w-7 text-left tabular-nums">
+                        {pct}%
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      data-chapter-foundation={ch.id}
+                      onClick={() => onOpenChapter(ch.id, { ...openOpts, openFoundation: true })}
+                      className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
+                    >
+                      تأسيس
+                    </button>
+                    <button
+                      type="button"
+                      disabled={targetTot === 0}
+                      onClick={() => onOpenChapter(ch.id, openOpts)}
+                      className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 disabled:opacity-40 text-white text-[11px] font-bold cursor-pointer"
+                    >
+                      تدرب
+                    </button>
                   </div>
                 </div>
 
-                <div className="col-span-3 sm:col-span-2">
-                  <span className="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                    {SCOPE_LABEL[ch.scope]}
-                  </span>
-                </div>
-
-                <div className="hidden sm:block sm:col-span-2 text-center text-xs font-bold text-slate-700 dark:text-slate-300 tabular-nums">
-                  {targetTot} سؤال
-                </div>
-
-                <div className="hidden sm:block sm:col-span-1 text-center text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
-                  {ch.repeatQuestionCount > 0 ? `${ch.repeatQuestionCount}×` : '—'}
-                </div>
-
-                <div className="col-span-3 sm:col-span-2 flex items-center gap-2 justify-end">
-                  <div className="w-12 sm:w-20 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <div className="h-full bg-blue-700 dark:bg-blue-500" style={{ width: `${pct}%` }} />
+                {isExpanded && chSkills.length > 0 && (
+                  <div className="bg-[#FAFAF9] dark:bg-[#0B0F14] border-t border-slate-200 dark:border-slate-800 px-4 py-2.5 space-y-1.5">
+                    {chSkills.map((sk) => {
+                      const skTot = stats.bySkillTotal[sk.id] ?? 0;
+                      const skOk = stats.bySkillCorrect[sk.id] ?? 0;
+                      const isRead = Boolean(foundationReadMap[sk.id]);
+                      const st = skillStatusMap[sk.id];
+                      const dotCls =
+                        st === 'mastered' || (skTot > 0 && skOk >= skTot)
+                          ? 'bg-emerald-600'
+                          : st === 'in_progress' || isRead || skOk > 0
+                            ? 'bg-blue-600'
+                            : 'bg-slate-300 dark:bg-slate-600';
+                      return (
+                        <div
+                          key={sk.id}
+                          className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-xs"
+                        >
+                          <div className="flex flex-wrap items-center gap-2 min-w-0">
+                            <span className={`w-2 h-2 rounded-full shrink-0 ${dotCls}`} />
+                            <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">
+                              {sk.id}
+                            </span>
+                            <span dir="ltr" className="font-mono text-[10px] text-slate-500">
+                              {sk.section}
+                            </span>
+                            <span className="font-bold text-slate-900 dark:text-slate-100">{sk.titleAr}</span>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span dir="ltr" className="font-mono text-[11px] text-slate-600 dark:text-slate-400 tabular-nums">
+                              {skOk}/{skTot || sk.allCount}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onOpenSkill(sk.id, {
+                                  ...(skTot > 0 ? openOpts : { examType: 'all' }),
+                                  openFoundation: true,
+                                })
+                              }
+                              className={`px-2 py-0.5 rounded border text-[11px] font-bold cursor-pointer ${
+                                isRead
+                                  ? 'border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+                                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700'
+                              }`}
+                            >
+                              تأسيس
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onOpenSkill(sk.id, skTot > 0 ? openOpts : { examType: 'all' })}
+                              className="px-2.5 py-0.5 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
+                            >
+                              تدرب
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 w-8 text-left tabular-nums">
-                    {pct}%
-                  </span>
-                </div>
-              </button>
+                )}
+              </div>
             );
           })}
         </div>

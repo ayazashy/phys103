@@ -5,6 +5,7 @@ interface MathTextProps {
   text: string;
   className?: string;
   displayLatex?: string;
+  dir?: 'ltr' | 'rtl';
 }
 
 function renderKatexSafe(expr: string, displayMode: boolean): string {
@@ -34,14 +35,14 @@ export const LatexBlock: React.FC<{ tex: string; displayMode?: boolean; classNam
   );
 };
 
-export const MathText: React.FC<MathTextProps> = ({ text, className = '' }) => {
+export const MathText: React.FC<MathTextProps> = ({ text, className = '', dir = 'ltr' }) => {
   if (!text) return null;
 
   // Split by $$...$$ first, then inline $...$
   const tokens = text.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g);
 
   return (
-    <span dir="ltr" className={`inline leading-relaxed ${className}`}>
+    <span dir={dir} className={`inline leading-relaxed ${className}`}>
       {tokens.map((tok, idx) => {
         if (!tok) return null;
         if (tok.startsWith('$$') && tok.endsWith('$$') && tok.length > 4) {
@@ -49,6 +50,7 @@ export const MathText: React.FC<MathTextProps> = ({ text, className = '' }) => {
           return (
             <span
               key={idx}
+              dir="ltr"
               className="block my-1.5 overflow-x-auto max-w-full"
               dangerouslySetInnerHTML={{ __html: renderKatexSafe(expr, true) }}
             />
@@ -59,6 +61,7 @@ export const MathText: React.FC<MathTextProps> = ({ text, className = '' }) => {
           return (
             <span
               key={idx}
+              dir="ltr"
               className="inline-block align-middle max-w-full overflow-x-auto"
               dangerouslySetInnerHTML={{ __html: renderKatexSafe(expr, false) }}
             />

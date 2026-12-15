@@ -4,8 +4,37 @@ export type OptionKey = 'A' | 'B' | 'C' | 'D' | 'E';
 export type NavTab = 'roadmap' | 'practice' | 'exams' | 'formulas';
 export type ThemeMode = 'light' | 'dark';
 export type DashboardTargetMode = 'all' | 'mid1' | 'mid2' | 'final' | 'last_x';
+export type LearnerGoalTarget = 'all' | 'mid1' | 'mid2' | 'final';
+export type SkillStudyStatus = 'not_started' | 'in_progress' | 'mastered';
 export type PracticeSortOrder = 'recent' | 'priority';
 export type RecencyFilter = 'all' | 'recent';
+
+export interface ChapterFoundation {
+  summaryAr: string;
+  keyPointsAr: string[];
+  examFocusAr: string;
+}
+
+export interface SkillWorkedExample {
+  problemAr: string;
+  stepsAr: string[];
+  answerAr: string;
+}
+
+export interface SkillFoundation {
+  conceptAr: string;
+  stepsAr: string[];
+  pitfallAr: string;
+  example: SkillWorkedExample;
+}
+
+export interface LearnerProfile {
+  name: string;
+  goalTarget: LearnerGoalTarget;
+  examDate?: string;
+  dailyGoal: number;
+  onboarded: boolean;
+}
 
 export interface ScopeConfig {
   id: ScopeId;
@@ -36,6 +65,7 @@ export interface ChapterInfo {
   mid2Count: number;
   finalCount: number;
   formulas: FormulaItem[];
+  foundation?: ChapterFoundation;
 }
 
 export interface SkillInfo {
@@ -46,6 +76,7 @@ export interface SkillInfo {
   titleAr: string;
   titleEn: string;
   formulas: string[];
+  foundation?: SkillFoundation;
   allCount: number;
   mid1Count: number;
   mid2Count: number;
@@ -168,6 +199,11 @@ export interface ProgressState {
   dashboardTargetMode?: DashboardTargetMode;
   dashboardLastExamType?: ScopeId;
   dashboardLastCount?: number;
+  profile?: LearnerProfile;
+  foundationRead?: Record<string, boolean>;
+  skillStatus?: Record<string, SkillStudyStatus>;
+  skillNotes?: Record<string, string>;
+  dailyActivity?: Record<string, number>;
 }
 
 export interface PracticeFilterState {
@@ -181,4 +217,5 @@ export interface PracticeFilterState {
   repeatsOnly: boolean;
   blindMode: boolean;
   focusIds?: string[];
+  openFoundation?: boolean;
 }
