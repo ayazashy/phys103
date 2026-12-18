@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, Minus, Plus } from 'lucide-react';
 import { todayLocalIso } from '../store/useProgress';
+import { getTodayPlanDay } from '../utils/planGenerator';
 import type {
   DashboardTargetMode,
   LearnerGoalTarget,
@@ -22,6 +23,9 @@ interface RoadmapViewProps {
   dataset: PhysDataset;
   progress: ProgressState;
   onOpenGoalModal: () => void;
+  onOpenPlanTab: () => void;
+  onTogglePlanDaySkill: (dayIndex: number, skillId: string) => void;
+  onGenerateQuickPlan: () => void;
   onSetDashboardTarget: (mode: DashboardTargetMode, lastExamType?: ScopeId, lastCount?: number) => void;
   onOpenSkill: (skillId: string, opts?: OpenPracticeOptions) => void;
   onOpenChapter: (chapterId: string, opts?: OpenPracticeOptions) => void;
@@ -78,6 +82,9 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   dataset,
   progress,
   onOpenGoalModal,
+  onOpenPlanTab,
+  onTogglePlanDaySkill,
+  onGenerateQuickPlan,
   onSetDashboardTarget,
   onOpenSkill,
   onOpenChapter,
@@ -135,6 +142,12 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   const readSkillsCount = useMemo(
     () => dataset.skills.filter((s) => foundationReadMap[s.id]).length,
     [dataset.skills, foundationReadMap]
+  );
+  const autoPlan = progress.studyPlan?.autoPlan ?? null;
+  const todayPlanDay = useMemo(() => getTodayPlanDay(autoPlan), [autoPlan]);
+  const skillMap = useMemo(
+    () => Object.fromEntries(dataset.skills.map((s) => [s.id, s])),
+    [dataset.skills]
   );
   const skillsByChapter = useMemo(() => {
     const map: Record<string, typeof dataset.skills> = {};
@@ -357,6 +370,92 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             {profile?.name ? 'تعديل الهدف' : 'حدد هدفك'}
           </button>
         </div>
+      </section>
+
+      {/* Today's Skills Checklist Strip (synced with Daily Goal Plan) */}
+      <section
+        id="today-checklist-strip"
+        data-today-checklist="true"
+        className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3 space-y-2"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="font-extrabold text-slate-900 dark:text-slate-100">مهام اليوم</span>
+            {todayPlanDay && (
+              <span dir="ltr" className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300 tabular-nums">
+                {todayPlanDay.completedSkillIds.length}/{todayPlanDay.skillIds.length} · اليوم {todayPlanDay.dayIndex}
+              </span>
+            )}
+          </div>
+          {todayPlanDay ? (
+            <button
+              type="button"
+              onClick={onOpenPlanTab}
+              className="text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
+            >
+              الخطة الكاملة ({autoPlan?.days.length ?? 0} يوم)
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-quick-generate-plan="true"
+              onClick={onGenerateQuickPlan}
+              className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold cursor-pointer"
+            >
+              توليد خطة يومية
+            </button>
+          )}
+        </div>
+
+        {todayPlanDay && (
+          <div className="flex flex-wrap gap-2">
+            {todayPlanDay.skillIds.map((sid) => {
+              const sk = skillMap[sid];
+              if (!sk) return null;
+              const done = todayPlanDay.completedSkillIds.includes(sid);
+              return (
+                <div
+                  key={sid}
+                  data-today-skill={sid}
+                  className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded border text-xs ${
+                    done
+                      ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50/60 dark:bg-emerald-950/25'
+                      : 'border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14]'
+                  }`}
+                >
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={done}
+                      onChange={() => onTogglePlanDaySkill(todayPlanDay.dayIndex, sid)}
+                      className="accent-blue-700 cursor-pointer"
+                    />
+                    <span dir="ltr" className="font-mono font-bold text-blue-700 dark:text-blue-400">
+                      {sk.id}
+                    </span>
+                    <span className={`font-bold max-w-[160px] truncate ${done ? 'line-through text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>
+                      {sk.titleAr}
+                    </span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => onOpenSkill(sk.id, { openFoundation: true })}
+                    className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
+                  >
+                    تأسيس
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenSkill(sk.id)}
+                    className="px-1.5 py-0.5 rounded bg-blue-700 text-white text-[10px] font-bold cursor-pointer"
+                  >
+                    تدرب
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* Target Scope Bar */}

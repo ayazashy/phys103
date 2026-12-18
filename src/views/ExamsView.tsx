@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FigureLightbox } from '../components/FigureLightbox';
-import { MathText } from '../components/MathText';
+import { LatexBlock, MathText } from '../components/MathText';
 import type { ExamAttemptRecord, OptionKey, PhysDataset, QuestionItem, ScopeFilter, ScopeId } from '../types';
 
 interface ExamsViewProps {
   dataset: PhysDataset;
+  examHistory: ExamAttemptRecord[];
   onRecordAttempt: (attempt: ExamAttemptRecord) => void;
   onReviewQuestions: (ids: string[]) => void;
 }
@@ -21,6 +22,7 @@ interface ActiveSession {
 
 export const ExamsView: React.FC<ExamsViewProps> = ({
   dataset,
+  examHistory,
   onRecordAttempt,
   onReviewQuestions,
 }) => {
@@ -29,6 +31,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
   const [session, setSession] = useState<ActiveSession | null>(null);
   const [curIdx, setCurIdx] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [showPostSolutions, setShowPostSolutions] = useState(false);
 
   const visiblePastExams = useMemo(
     () => (pastTypeFilter === 'all' ? dataset.exams : dataset.exams.filter((ex) => ex.examType === pastTypeFilter)),
@@ -170,6 +173,61 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
               );
             })}
           </div>
+
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              data-exam-review-solutions="true"
+              onClick={() => setShowPostSolutions((v) => !v)}
+              className="px-3.5 py-1.5 rounded border border-blue-300 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/30 text-blue-800 dark:text-blue-300 text-xs font-bold cursor-pointer"
+            >
+              {showPostSolutions ? 'إخفاء الأسئلة والحلول' : `عرض الأسئلة والحلول (${session.questions.length})`}
+            </button>
+          </div>
+
+          {showPostSolutions && (
+            <div className="space-y-3" data-post-exam-solutions="true">
+              {session.questions.map((q, idx) => {
+                const picked = session.answers[q.id];
+                const ok = picked === q.correctOption;
+                return (
+                  <div
+                    key={q.id}
+                    className={`bg-white dark:bg-[#131920] border rounded-md p-4 space-y-2.5 text-xs ${
+                      ok ? 'border-emerald-300 dark:border-emerald-900' : 'border-red-300 dark:border-red-900'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+                      <span className="text-slate-700 dark:text-slate-300">
+                        س {idx + 1} · {q.term} (س {q.qNumber})
+                      </span>
+                      <span dir="ltr" className={ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}>
+                        إجابتك: {picked ?? '—'} · الصحيح: {q.correctOption}
+                      </span>
+                    </div>
+                    <div dir="ltr" className="text-sm text-slate-900 dark:text-slate-100">
+                      <MathText text={q.stem} />
+                    </div>
+                    {q.solution && (
+                      <div className="border-t border-slate-200 dark:border-slate-800 pt-2 space-y-1.5">
+                        {q.solution.formula && (
+                          <LatexBlock tex={q.solution.formula} displayMode={true} className="text-xs" />
+                        )}
+                        {q.solution.stepsAr.map((st, sIdx) => (
+                          <div key={sIdx} className="text-slate-800 dark:text-slate-200 leading-6">
+                            <MathText dir="rtl" text={st} />
+                          </div>
+                        ))}
+                        <div className="font-bold text-emerald-800 dark:text-emerald-300">
+                          <MathText dir="rtl" text={q.solution.finalAr} />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       );
     }
@@ -402,6 +460,26 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
             </div>
           ))}
         </div>
+      )}
+      {examHistory.length > 0 && (
+        <section
+          data-exam-history="true"
+          className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden"
+        >
+          <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold text-slate-900 dark:text-slate-100">
+            سجل المحاولات ({examHistory.length})
+          </div>
+          <div className="divide-y divide-slate-200 dark:divide-slate-800">
+            {examHistory.slice(0, 8).map((h) => (
+              <div key={h.id} className="px-4 py-2 flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-slate-800 dark:text-slate-200">{h.title}</span>
+                <div dir="ltr" className="font-mono font-bold text-slate-600 dark:text-slate-300 tabular-nums">
+                  {h.correct}/{h.total} ({Math.round((h.correct / Math.max(1, h.total)) * 100)}%)
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

@@ -1,13 +1,42 @@
 export type ScopeId = 'mid1' | 'mid2' | 'final';
 export type ScopeFilter = 'all' | ScopeId;
 export type OptionKey = 'A' | 'B' | 'C' | 'D' | 'E';
-export type NavTab = 'roadmap' | 'practice' | 'exams' | 'formulas';
+export type NavTab = 'roadmap' | 'plan' | 'practice' | 'exams' | 'formulas';
 export type ThemeMode = 'light' | 'dark';
 export type DashboardTargetMode = 'all' | 'mid1' | 'mid2' | 'final' | 'last_x';
 export type LearnerGoalTarget = 'all' | 'mid1' | 'mid2' | 'final';
 export type SkillStudyStatus = 'not_started' | 'in_progress' | 'mastered';
 export type PracticeSortOrder = 'recent' | 'priority';
 export type RecencyFilter = 'all' | 'recent';
+
+export interface VariableDef {
+  symbol: string;
+  nameAr: string;
+  nameEn: string;
+  unit: string;
+  kind?: 'scalar' | 'vector' | 'constant';
+}
+
+export interface ConstantItem {
+  symbol: string;
+  nameAr: string;
+  nameEn: string;
+  valueTex: string;
+}
+
+export interface SkillTerm {
+  en: string;
+  ar: string;
+  symbol?: string;
+  unit?: string;
+}
+
+export interface SkillFormulaCard {
+  labelAr: string;
+  labelEn: string;
+  tex: string;
+  variables: VariableDef[];
+}
 
 export interface ChapterFoundation {
   summaryAr: string;
@@ -23,8 +52,11 @@ export interface SkillWorkedExample {
 
 export interface SkillFoundation {
   conceptAr: string;
+  conceptEn?: string;
   stepsAr: string[];
   pitfallAr: string;
+  terms?: SkillTerm[];
+  formulaCards?: SkillFormulaCard[];
   example: SkillWorkedExample;
 }
 
@@ -47,7 +79,12 @@ export interface ScopeConfig {
 
 export interface FormulaItem {
   label: string;
+  labelAr?: string;
+  labelEn?: string;
   tex: string;
+  whenAr?: string;
+  whenEn?: string;
+  variables?: VariableDef[];
 }
 
 export interface ChapterInfo {
@@ -65,6 +102,7 @@ export interface ChapterInfo {
   mid2Count: number;
   finalCount: number;
   formulas: FormulaItem[];
+  glossary?: VariableDef[];
   foundation?: ChapterFoundation;
 }
 
@@ -122,6 +160,13 @@ export interface QuestionOccurrence {
   qNumber: number;
 }
 
+export interface QuestionSolution {
+  hintAr: string;
+  formula?: string;
+  stepsAr: string[];
+  finalAr: string;
+}
+
 export interface QuestionItem {
   id: string;
   examId: string;
@@ -141,6 +186,7 @@ export interface QuestionItem {
   constants: string[];
   repeatCount: number;
   occurrences: QuestionOccurrence[];
+  solution?: QuestionSolution;
 }
 
 export interface PhysDataset {
@@ -164,7 +210,11 @@ export interface PhysDataset {
     totalFigures: number;
     chaptersCovered: number;
     archiveTotalPdfs: number;
+    solvedQuestionsCount?: number;
+    last5YearsTotal?: number;
+    last5YearsSolved?: number;
   };
+  constants?: ConstantItem[];
   scopes: ScopeConfig[];
   chapters: ChapterInfo[];
   skills: SkillInfo[];
@@ -189,6 +239,32 @@ export interface ExamAttemptRecord {
   completedAt: string;
 }
 
+export interface StudyPlanDay {
+  dayIndex: number;
+  date: string;
+  isReviewDay: boolean;
+  skillIds: string[];
+  completedSkillIds: string[];
+  targetQuestions: number;
+}
+
+export interface AutoStudyPlan {
+  id: string;
+  target: LearnerGoalTarget;
+  dailyGoal: number;
+  startDate: string;
+  examDate: string;
+  days: StudyPlanDay[];
+  createdAt: string;
+}
+
+export interface CustomSkillList {
+  id: string;
+  name: string;
+  skillIds: string[];
+  completedSkillIds: string[];
+}
+
 export interface ProgressState {
   version: 1;
   theme: ThemeMode;
@@ -204,7 +280,12 @@ export interface ProgressState {
   foundationRead?: Record<string, boolean>;
   skillStatus?: Record<string, SkillStudyStatus>;
   skillNotes?: Record<string, string>;
+  questionNotes?: Record<string, string>;
   dailyActivity?: Record<string, number>;
+  studyPlan?: {
+    autoPlan: AutoStudyPlan | null;
+    customLists: CustomSkillList[];
+  };
 }
 
 export interface PracticeFilterState {
@@ -217,6 +298,7 @@ export interface PracticeFilterState {
   status: 'all' | 'unseen' | 'wrong' | 'bookmarked';
   repeatsOnly: boolean;
   blindMode: boolean;
+  withSolutionOnly?: boolean;
   focusIds?: string[];
   openFoundation?: boolean;
 }

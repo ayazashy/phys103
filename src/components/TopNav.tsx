@@ -16,6 +16,7 @@ interface TopNavProps {
 
 const TABS: Array<{ id: NavTab; label: string }> = [
   { id: 'roadmap', label: 'الخريطة' },
+  { id: 'plan', label: 'الخطة' },
   { id: 'practice', label: 'التدريب' },
   { id: 'exams', label: 'الاختبارات' },
   { id: 'formulas', label: 'القوانين' },
@@ -66,7 +67,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-white dark:bg-[#131920] border-b border-slate-200 dark:border-slate-800">
       <div className="max-w-5xl mx-auto h-14 px-3 sm:px-5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+        <div className="flex items-center gap-3 sm:gap-5 min-w-0">
           <button
             type="button"
             onClick={() => onTabChange('roadmap')}
@@ -75,15 +76,16 @@ export const TopNav: React.FC<TopNavProps> = ({
             103 فيز
           </button>
 
-          <nav className="hidden sm:flex items-center gap-2">
+          <nav className="hidden sm:flex items-center gap-1.5">
             {TABS.map((t) => {
               const active = activeTab === t.id;
               return (
                 <button
                   key={t.id}
                   type="button"
+                  data-nav-tab={t.id}
                   onClick={() => onTabChange(t.id)}
-                  className={`h-14 px-3 text-sm whitespace-nowrap border-b-2 cursor-pointer ${
+                  className={`h-14 px-2.5 text-sm whitespace-nowrap border-b-2 cursor-pointer ${
                     active
                       ? 'border-blue-700 dark:border-blue-400 text-blue-700 dark:text-blue-400 font-bold'
                       : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium'
@@ -170,16 +172,17 @@ export const TopNav: React.FC<TopNavProps> = ({
         </div>
       </div>
 
-      {/* Mobile navigation row — all 4 tabs visible without horizontal scroll clipping */}
-      <nav className="sm:hidden grid grid-cols-4 border-t border-slate-200 dark:border-slate-800">
+      {/* Mobile navigation row — all 5 terse 1-word tabs fit cleanly on 390px */}
+      <nav className="sm:hidden grid grid-cols-5 border-t border-slate-200 dark:border-slate-800">
         {TABS.map((t) => {
           const active = activeTab === t.id;
           return (
             <button
               key={`mob-${t.id}`}
               type="button"
+              data-nav-tab={t.id}
               onClick={() => onTabChange(t.id)}
-              className={`py-2.5 text-xs text-center border-b-2 cursor-pointer ${
+              className={`py-2.5 text-[11px] text-center border-b-2 cursor-pointer whitespace-nowrap ${
                 active
                   ? 'border-blue-700 dark:border-blue-400 text-blue-700 dark:text-blue-400 font-bold'
                   : 'border-transparent text-slate-600 dark:text-slate-400 font-medium'

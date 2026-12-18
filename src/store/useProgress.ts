@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
+import { todayLocalIso } from '../utils/planGenerator';
 import type {
   AnswerEntry,
+  AutoStudyPlan,
+  CustomSkillList,
   DashboardTargetMode,
   ExamAttemptRecord,
   LearnerGoalTarget,
@@ -12,16 +15,10 @@ import type {
   ThemeMode,
 } from '../types';
 
+export { todayLocalIso };
+
 const STORAGE_KEY = 'phys103_theo_progress_v1';
 const THEME_KEY = 'phys103_theo_theme_v1';
-
-export function todayLocalIso(): string {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
 
 const DEFAULT_PROFILE: LearnerProfile = {
   name: '',
@@ -46,7 +43,12 @@ const DEFAULT_STATE: ProgressState = {
   foundationRead: {},
   skillStatus: {},
   skillNotes: {},
+  questionNotes: {},
   dailyActivity: {},
+  studyPlan: {
+    autoPlan: null,
+    customLists: [],
+  },
 };
 
 function sanitizeTargetMode(val: unknown): DashboardTargetMode {
@@ -77,6 +79,19 @@ function sanitizeProfile(raw: unknown): LearnerProfile {
         : 15,
     onboarded: Boolean(p.onboarded),
   };
+}
+
+function sanitizeStudyPlan(raw: unknown): { autoPlan: AutoStudyPlan | null; customLists: CustomSkillList[] } {
+  if (!raw || typeof raw !== 'object') return { autoPlan: null, customLists: [] };
+  const s = raw as { autoPlan?: unknown; customLists?: unknown };
+  const autoPlan =
+    s.autoPlan && typeof s.autoPlan === 'object' && Array.isArray((s.autoPlan as AutoStudyPlan).days)
+      ? (s.autoPlan as AutoStudyPlan)
+      : null;
+  const customLists = Array.isArray(s.customLists)
+    ? (s.customLists as CustomSkillList[]).filter((l) => l && typeof l.id === 'string' && Array.isArray(l.skillIds))
+    : [];
+  return { autoPlan, customLists };
 }
 
 function readInitialState(): ProgressState {
@@ -114,8 +129,11 @@ function readInitialState(): ProgressState {
         parsed.skillStatus && typeof parsed.skillStatus === 'object' ? parsed.skillStatus : {},
       skillNotes:
         parsed.skillNotes && typeof parsed.skillNotes === 'object' ? parsed.skillNotes : {},
+      questionNotes:
+        parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
       dailyActivity:
         parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+      studyPlan: sanitizeStudyPlan(parsed.studyPlan),
     };
   } catch {
     return DEFAULT_STATE;
@@ -142,18 +160,25 @@ export function useProgress() {
     }));
   }, []);
 
-  const saveProfile = useCallback((nextProfile: LearnerProfile, recentFinalsCount?: number) => {
-    const clean = sanitizeProfile({ ...nextProfile, onboarded: true });
-    setState((prev) => ({
-      ...prev,
-      profile: clean,
-      dashboardTargetMode: clean.goalTarget,
-      recentFinalsCount:
-        typeof recentFinalsCount === 'number' && recentFinalsCount >= 1
-          ? Math.min(30, Math.round(recentFinalsCount))
-          : prev.recentFinalsCount ?? 8,
-    }));
-  }, []);
+  const saveProfile = useCallback(
+    (nextProfile: LearnerProfile, recentFinalsCount?: number, generatedPlan?: AutoStudyPlan | null) => {
+      const clean = sanitizeProfile({ ...nextProfile, onboarded: true });
+      setState((prev) => ({
+        ...prev,
+        profile: clean,
+        dashboardTargetMode: clean.goalTarget,
+        recentFinalsCount:
+          typeof recentFinalsCount === 'number' && recentFinalsCount >= 1
+            ? Math.min(30, Math.round(recentFinalsCount))
+            : prev.recentFinalsCount ?? 8,
+        studyPlan:
+          generatedPlan !== undefined
+            ? { ...(prev.studyPlan ?? { autoPlan: null, customLists: [] }), autoPlan: generatedPlan }
+            : prev.studyPlan,
+      }));
+    },
+    []
+  );
 
   const setRecentFinalsCount = useCallback((count: number) => {
     const clean = Math.max(1, Math.min(30, Math.round(count) || 8));
@@ -208,6 +233,15 @@ export function useProgress() {
     },
     []
   );
+
+  const clearAnswer = useCallback((questionId: string) => {
+    setState((prev) => {
+      if (!prev.answers[questionId]) return prev;
+      const nextAnswers = { ...prev.answers };
+      delete nextAnswers[questionId];
+      return { ...prev, answers: nextAnswers };
+    });
+  }, []);
 
   const setLastQuestionId = useCallback((questionId: string) => {
     setState((prev) => (prev.lastQuestionId === questionId ? prev : { ...prev, lastQuestionId: questionId }));
@@ -268,6 +302,99 @@ export function useProgress() {
     });
   }, []);
 
+  const setQuestionNote = useCallback((questionId: string, note: string) => {
+    setState((prev) => {
+      const next = { ...(prev.questionNotes ?? {}) };
+      if (note.trim()) {
+        next[questionId] = note;
+      } else {
+        delete next[questionId];
+      }
+      return { ...prev, questionNotes: next };
+    });
+  }, []);
+
+  const setAutoPlan = useCallback((plan: AutoStudyPlan | null) => {
+    setState((prev) => ({
+      ...prev,
+      studyPlan: {
+        ...(prev.studyPlan ?? { autoPlan: null, customLists: [] }),
+        autoPlan: plan,
+      },
+    }));
+  }, []);
+
+  const togglePlanDaySkill = useCallback((dayIndex: number, skillId: string) => {
+    setState((prev) => {
+      const sp = prev.studyPlan;
+      if (!sp?.autoPlan) return prev;
+      const days = sp.autoPlan.days.map((d) => {
+        if (d.dayIndex !== dayIndex) return d;
+        const done = new Set(d.completedSkillIds);
+        if (done.has(skillId)) done.delete(skillId);
+        else done.add(skillId);
+        return { ...d, completedSkillIds: Array.from(done) };
+      });
+      return {
+        ...prev,
+        studyPlan: {
+          ...sp,
+          autoPlan: { ...sp.autoPlan, days },
+        },
+      };
+    });
+  }, []);
+
+  const createCustomList = useCallback((name: string, skillIds: string[]) => {
+    const cleanName = name.trim();
+    if (!cleanName || skillIds.length === 0) return;
+    setState((prev) => {
+      const sp = prev.studyPlan ?? { autoPlan: null, customLists: [] };
+      const item: CustomSkillList = {
+        id: `list_${Date.now()}`,
+        name: cleanName,
+        skillIds: Array.from(new Set(skillIds)),
+        completedSkillIds: [],
+      };
+      return {
+        ...prev,
+        studyPlan: {
+          ...sp,
+          customLists: [item, ...sp.customLists],
+        },
+      };
+    });
+  }, []);
+
+  const toggleCustomListSkill = useCallback((listId: string, skillId: string) => {
+    setState((prev) => {
+      const sp = prev.studyPlan;
+      if (!sp) return prev;
+      const customLists = sp.customLists.map((l) => {
+        if (l.id !== listId) return l;
+        const done = new Set(l.completedSkillIds);
+        if (done.has(skillId)) done.delete(skillId);
+        else done.add(skillId);
+        return { ...l, completedSkillIds: Array.from(done) };
+      });
+      return { ...prev, studyPlan: { ...sp, customLists } };
+    });
+  }, []);
+
+  const deleteCustomList = useCallback((listId: string) => {
+    setState((prev) => {
+      const sp = prev.studyPlan;
+      if (!sp) return prev;
+      return {
+        ...prev,
+        studyPlan: {
+          ...sp,
+          customLists: sp.customLists.filter((l) => l.id !== listId),
+        },
+      };
+    });
+  }, []);
+
   const toggleBookmark = useCallback((questionId: string) => {
     setState((prev) => {
       const next = { ...prev.bookmarks };
@@ -321,8 +448,11 @@ export function useProgress() {
               parsed.skillStatus && typeof parsed.skillStatus === 'object' ? parsed.skillStatus : {},
             skillNotes:
               parsed.skillNotes && typeof parsed.skillNotes === 'object' ? parsed.skillNotes : {},
+            questionNotes:
+              parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
             dailyActivity:
               parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+            studyPlan: sanitizeStudyPlan(parsed.studyPlan),
           };
         }
         return {
@@ -337,7 +467,9 @@ export function useProgress() {
           foundationRead: { ...(prev.foundationRead || {}), ...(parsed.foundationRead || {}) },
           skillStatus: { ...(prev.skillStatus || {}), ...(parsed.skillStatus || {}) },
           skillNotes: { ...(prev.skillNotes || {}), ...(parsed.skillNotes || {}) },
+          questionNotes: { ...(prev.questionNotes || {}), ...(parsed.questionNotes || {}) },
           dailyActivity: { ...(prev.dailyActivity || {}), ...(parsed.dailyActivity || {}) },
+          studyPlan: parsed.studyPlan ? sanitizeStudyPlan(parsed.studyPlan) : prev.studyPlan,
           examHistory: [...(parsed.examHistory || []), ...prev.examHistory].slice(0, 30),
         };
       });
@@ -362,11 +494,18 @@ export function useProgress() {
     setRecentFinalsCount,
     dismissOnboarding,
     recordAnswer,
+    clearAnswer,
     setLastQuestionId,
     setDashboardTarget,
     markFoundationRead,
     setSkillStatus,
     setSkillNote,
+    setQuestionNote,
+    setAutoPlan,
+    togglePlanDaySkill,
+    createCustomList,
+    toggleCustomListSkill,
+    deleteCustomList,
     toggleBookmark,
     recordExamAttempt,
     exportProgressJson,

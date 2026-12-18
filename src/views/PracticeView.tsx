@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Bookmark, ChevronLeft, ChevronRight, EyeOff, SlidersHorizontal } from 'lucide-react';
+import { BookOpen, Bookmark, ChevronLeft, ChevronRight, EyeOff, FileText, Lightbulb, RotateCcw, SlidersHorizontal, StickyNote } from 'lucide-react';
 import { FigureLightbox } from '../components/FigureLightbox';
 import { FoundationPanel } from '../components/FoundationPanel';
-import { MathText } from '../components/MathText';
+import { LatexBlock, MathText } from '../components/MathText';
 import type {
   ChapterInfo,
   OptionKey,
@@ -22,11 +22,13 @@ interface PracticeViewProps {
   filters: PracticeFilterState;
   onFiltersChange: (next: PracticeFilterState) => void;
   onRecordAnswer: (qId: string, selected: OptionKey, correct: OptionKey, skillId?: string) => void;
+  onClearAnswer: (qId: string) => void;
   onSetLastVisited: (qId: string) => void;
   onToggleBookmark: (qId: string) => void;
   onMarkFoundationRead: (key: string, read?: boolean) => void;
   onSetSkillStatus: (skillId: string, status: SkillStudyStatus) => void;
   onSetSkillNote: (skillId: string, note: string) => void;
+  onSetQuestionNote: (qId: string, note: string) => void;
   onOpenSettings: () => void;
 }
 
@@ -43,11 +45,14 @@ interface QuestionCardItemProps {
   chInfo?: ChapterInfo;
   skInfo?: SkillInfo;
   answer?: ProgressState['answers'][string];
+  questionNote: string;
   isBookmarked: boolean;
   isRecentExam: boolean;
   blindMode: boolean;
   onRecordAnswer: (qId: string, selected: OptionKey, correct: OptionKey, skillId?: string) => void;
+  onClearAnswer: (qId: string) => void;
   onToggleBookmark: (qId: string) => void;
+  onSetQuestionNote: (qId: string, note: string) => void;
 }
 
 const QuestionCardItem: React.FC<QuestionCardItemProps> = ({
@@ -57,13 +62,22 @@ const QuestionCardItem: React.FC<QuestionCardItemProps> = ({
   chInfo,
   skInfo,
   answer,
+  questionNote,
   isBookmarked,
   isRecentExam,
   blindMode,
   onRecordAnswer,
+  onClearAnswer,
   onToggleBookmark,
+  onSetQuestionNote,
 }) => {
   const [showConstants, setShowConstants] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
+  const [showNoteBox, setShowNoteBox] = useState(false);
+
+  const sol = q.solution;
+  const isAnswered = Boolean(answer);
 
   const examBadgeCls =
     q.isFinal && isRecentExam
@@ -165,7 +179,6 @@ const QuestionCardItem: React.FC<QuestionCardItemProps> = ({
         {q.options.map((opt) => {
           const isSelected = answer?.selected === opt.key;
           const isCorrectKey = opt.key === q.correctOption;
-          const isAnswered = Boolean(answer);
 
           let cls =
             'border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] hover:border-blue-700 dark:hover:border-blue-400 text-slate-900 dark:text-slate-100';
@@ -195,6 +208,134 @@ const QuestionCardItem: React.FC<QuestionCardItemProps> = ({
           );
         })}
       </div>
+
+      {/* Action Strip: Hint / Written Solution / Retry / Note */}
+      <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-2 text-xs">
+        {sol && (
+          <>
+            <button
+              type="button"
+              data-hint-toggle={q.id}
+              onClick={() => setShowHint((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border font-bold cursor-pointer ${
+                showHint
+                  ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700'
+              }`}
+            >
+              <Lightbulb className="w-3.5 h-3.5" />
+              <span>تلميح</span>
+            </button>
+
+            <button
+              type="button"
+              data-solution-toggle={q.id}
+              onClick={() => setShowSolution((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border font-bold cursor-pointer ${
+                showSolution
+                  ? 'border-blue-700 bg-blue-700 text-white'
+                  : isAnswered
+                    ? 'border-blue-300 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/30 text-blue-800 dark:text-blue-300 hover:border-blue-700'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>الحل</span>
+            </button>
+          </>
+        )}
+
+        <button
+          type="button"
+          data-qnote-toggle={q.id}
+          onClick={() => setShowNoteBox((v) => !v)}
+          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border font-bold cursor-pointer ${
+            questionNote.trim() || showNoteBox
+              ? 'border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/30 text-amber-900 dark:text-amber-300'
+              : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-700'
+          }`}
+        >
+          <StickyNote className="w-3.5 h-3.5" />
+          <span>ملاحظة</span>
+        </button>
+
+        {isAnswered && (
+          <button
+            type="button"
+            data-clear-answer={q.id}
+            onClick={() => {
+              onClearAnswer(q.id);
+              setShowSolution(false);
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400 font-bold cursor-pointer mr-auto"
+          >
+            <RotateCcw className="w-3 h-3" />
+            <span>إعادة</span>
+          </button>
+        )}
+      </div>
+
+      {/* Progressive Hint Box */}
+      {sol && showHint && (
+        <div
+          data-hint-box={q.id}
+          className="bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded px-3.5 py-2.5 text-xs text-amber-950 dark:text-amber-200 leading-6 space-y-1.5"
+        >
+          <div>
+            <span className="font-extrabold ml-1">تلميح:</span>
+            <MathText dir="rtl" text={sol.hintAr} />
+          </div>
+          {sol.formula && !showSolution && (
+            <div className="pt-1 border-t border-amber-200/70 dark:border-amber-900/50">
+              <LatexBlock tex={sol.formula} displayMode={false} className="text-xs font-bold" />
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Full Written Solution Box */}
+      {sol && showSolution && (
+        <div
+          data-solution-box={q.id}
+          className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-blue-200 dark:border-blue-900/70 rounded p-3.5 text-xs sm:text-[13px] space-y-2.5"
+        >
+          {sol.formula && (
+            <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2">
+              <LatexBlock tex={sol.formula} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
+            </div>
+          )}
+
+          <ol className="space-y-1.5 pr-1">
+            {sol.stepsAr.map((st, sIdx) => (
+              <li key={sIdx} className="flex items-start gap-2 text-slate-800 dark:text-slate-200 leading-6">
+                <span className="shrink-0 w-5 h-5 mt-0.5 rounded bg-blue-50 dark:bg-blue-950/50 font-mono text-[11px] font-bold text-blue-700 dark:text-blue-400 flex items-center justify-center">
+                  {sIdx + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <MathText dir="rtl" text={st} />
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="px-3 py-2 rounded border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-200 font-bold">
+            <MathText dir="rtl" text={sol.finalAr} />
+          </div>
+        </div>
+      )}
+
+      {/* Per-Question Note */}
+      {showNoteBox && (
+        <div className="pt-1">
+          <textarea
+            rows={2}
+            value={questionNote}
+            onChange={(e) => onSetQuestionNote(q.id, e.target.value)}
+            placeholder="ملاحظتك على هذا السؤال..."
+            className="w-full px-3 py-2 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-700"
+          />
+        </div>
+      )}
     </article>
   );
 };
@@ -205,11 +346,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   filters,
   onFiltersChange,
   onRecordAnswer,
+  onClearAnswer,
   onSetLastVisited,
   onToggleBookmark,
   onMarkFoundationRead,
   onSetSkillStatus,
   onSetSkillNote,
+  onSetQuestionNote,
   onOpenSettings,
 }) => {
   const [index, setIndex] = useState(0);
@@ -321,6 +464,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           return false;
         }
       }
+      if (filters.withSolutionOnly && !q.solution) return false;
       return true;
     });
 
@@ -331,7 +475,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       });
     }
     return base;
-  }, [scopeBaseQuestions, filters.examType, filters.recency, filters.sortOrder, recentFinalIds, recentMid1Ids, recentMid2Ids]);
+  }, [scopeBaseQuestions, filters.examType, filters.recency, filters.sortOrder, filters.withSolutionOnly, recentFinalIds, recentMid1Ids, recentMid2Ids]);
+
+  const solvedInScopeCount = useMemo(
+    () =>
+      scopeBaseQuestions.filter((q) => {
+        if (filters.examType !== 'all' && q.examType !== filters.examType) return false;
+        return Boolean(q.solution);
+      }).length,
+    [scopeBaseQuestions, filters.examType]
+  );
 
   // Switch automatically to full list view when selecting a skill or exam so all questions appear
   useEffect(() => {
@@ -639,6 +792,22 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             متكرر
           </button>
 
+          {solvedInScopeCount > 0 && (
+            <button
+              type="button"
+              data-solution-filter="true"
+              onClick={() => onFiltersChange({ ...filters, withSolutionOnly: !filters.withSolutionOnly })}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold border transition-colors cursor-pointer tabular-nums ${
+                filters.withSolutionOnly
+                  ? 'bg-emerald-700 text-white border-emerald-700'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>محلول ({solvedInScopeCount})</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => onFiltersChange({ ...filters, blindMode: !filters.blindMode })}
@@ -782,11 +951,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               chInfo={chapterMap[q.chapterId]}
               skInfo={skillMap[q.skillId]}
               answer={progress.answers[q.id]}
+              questionNote={progress.questionNotes?.[q.id] ?? ''}
               isBookmarked={Boolean(progress.bookmarks[q.id])}
               isRecentExam={isQuestionRecent(q)}
               blindMode={filters.blindMode}
               onRecordAnswer={onRecordAnswer}
+              onClearAnswer={onClearAnswer}
               onToggleBookmark={onToggleBookmark}
+              onSetQuestionNote={onSetQuestionNote}
             />
           ))}
           {!showAllDirectly && listQuestions.length < filteredQuestions.length && (
@@ -811,11 +983,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               chInfo={chapterMap[current.chapterId]}
               skInfo={skillMap[current.skillId]}
               answer={progress.answers[current.id]}
+              questionNote={progress.questionNotes?.[current.id] ?? ''}
               isBookmarked={Boolean(progress.bookmarks[current.id])}
               isRecentExam={isQuestionRecent(current)}
               blindMode={filters.blindMode}
               onRecordAnswer={onRecordAnswer}
+              onClearAnswer={onClearAnswer}
               onToggleBookmark={onToggleBookmark}
+              onSetQuestionNote={onSetQuestionNote}
             />
 
             {/* Compact bottom navigation */}

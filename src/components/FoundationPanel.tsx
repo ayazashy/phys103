@@ -42,6 +42,9 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
 
   if (skill && skill.foundation) {
     const f = skill.foundation;
+    const formulaCards = f.formulaCards ?? [];
+    const terms = f.terms ?? [];
+
     return (
       <section
         id="foundation-panel"
@@ -112,17 +115,101 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
         <div className="p-4 space-y-3.5 text-xs sm:text-[13px]">
           {tab === 'concept' && (
             <>
-              <div className="text-slate-800 dark:text-slate-200 leading-7">
-                <MathText dir="rtl" text={f.conceptAr} />
+              <div className="space-y-1">
+                <div className="text-slate-800 dark:text-slate-200 leading-7">
+                  <MathText dir="rtl" text={f.conceptAr} />
+                </div>
+                {f.conceptEn && (
+                  <p dir="ltr" className="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {f.conceptEn}
+                  </p>
+                )}
               </div>
 
-              {skill.formulas.length > 0 && (
-                <div className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3 py-2.5 space-y-1.5">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">القوانين الأساسية</div>
-                  {skill.formulas.map((tex, i) => (
-                    <LatexBlock key={i} tex={tex} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
+              {/* Bilingual Variables & Exam Terms */}
+              {terms.length > 0 && (
+                <div className="space-y-1.5" data-skill-terms="true">
+                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    المصطلحات والمتغيرات (AR / EN)
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+                    {terms.map((t, i) => (
+                      <div
+                        key={i}
+                        className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex items-center justify-between gap-2 text-[11px]"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{t.ar}</div>
+                          <div dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                            {t.en}
+                          </div>
+                        </div>
+                        <div dir="ltr" className="text-right shrink-0 space-y-0.5">
+                          {t.symbol && (
+                            <div className="font-bold text-blue-700 dark:text-blue-400">
+                              <MathText text={`$${t.symbol}$`} />
+                            </div>
+                          )}
+                          {t.unit && t.unit !== '—' && (
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                              <MathText text={t.unit.includes('\\') || t.unit.includes('^') ? `$${t.unit}$` : t.unit} />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Rich Formulas + Variable/Unit Legends */}
+              {formulaCards.length > 0 ? (
+                <div className="space-y-2" data-skill-formula-cards="true">
+                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    القوانين الأساسية والمتغيرات
+                  </div>
+                  {formulaCards.map((fc, i) => (
+                    <div
+                      key={i}
+                      className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3 py-2.5 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span className="font-extrabold text-slate-800 dark:text-slate-200">{fc.labelAr}</span>
+                        <span dir="ltr" className="font-semibold text-slate-500 dark:text-slate-400">
+                          {fc.labelEn}
+                        </span>
+                      </div>
+                      <LatexBlock tex={fc.tex} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
+                      {fc.variables.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+                          {fc.variables.map((v, vidx) => (
+                            <span
+                              key={vidx}
+                              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-700 text-[11px]"
+                            >
+                              <span dir="ltr" className="font-bold text-blue-700 dark:text-blue-400">
+                                <MathText text={`$${v.symbol}$`} />
+                              </span>
+                              <span className="text-slate-800 dark:text-slate-200 font-semibold">{v.nameAr}</span>
+                              <span dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400">
+                                ({v.nameEn} · <MathText text={v.unit.includes('\\') || v.unit.includes('^') ? `$${v.unit}$` : v.unit} />)
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   ))}
                 </div>
+              ) : (
+                skill.formulas.length > 0 && (
+                  <div className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3 py-2.5 space-y-1.5">
+                    <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">القوانين الأساسية</div>
+                    {skill.formulas.map((tex, i) => (
+                      <LatexBlock key={i} tex={tex} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
+                    ))}
+                  </div>
+                )
               )}
 
               <div className="space-y-1.5">
@@ -250,6 +337,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
 
   if (chapter && chapter.foundation) {
     const cf = chapter.foundation;
+    const glossary = chapter.glossary ?? [];
     return (
       <section
         id="foundation-panel"
@@ -268,6 +356,9 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
             <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
               {chapter.titleAr}
             </h3>
+            <span dir="ltr" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
+              ({chapter.titleEn})
+            </span>
             <span dir="ltr" className="px-1.5 py-0.5 rounded bg-white dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-700 font-mono text-[10px] text-slate-500 dark:text-slate-400">
               {chapter.sections}
             </span>
@@ -287,6 +378,37 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
           <div className="text-slate-800 dark:text-slate-200 leading-7">
             <MathText dir="rtl" text={cf.summaryAr} />
           </div>
+
+          {glossary.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                المتغيرات والوحدات الجديدة (AR / EN)
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+                {glossary.map((g, i) => (
+                  <div
+                    key={i}
+                    className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex items-center justify-between gap-2 text-[11px]"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold text-slate-900 dark:text-slate-100 truncate">{g.nameAr}</div>
+                      <div dir="ltr" className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                        {g.nameEn}
+                      </div>
+                    </div>
+                    <div dir="ltr" className="text-right shrink-0">
+                      <div className="font-bold text-blue-700 dark:text-blue-400">
+                        <MathText text={`$${g.symbol}$`} />
+                      </div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                        <MathText text={g.unit.includes('\\') || g.unit.includes('^') ? `$${g.unit}$` : g.unit} />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <ul className="space-y-1.5 pr-1">
             {cf.keyPointsAr.map((kp, i) => (

@@ -14,12 +14,20 @@ from config import (
     term_sort_key,
 )
 from foundations_content import CHAPTER_FOUNDATIONS, SKILL_FOUNDATIONS
+from foundations_rich import (
+    CHAPTER_FORMULAS_RICH,
+    CHAPTER_GLOSSARIES,
+    CONSTANTS_AND_CONVERSIONS,
+    SKILL_BILINGUAL_EXTRAS,
+)
 from skills_taxonomy import CHAPTER_MAP, OFFICIAL_CHAPTERS, SKILL_MAP, SKILLS_CATALOG
 
 val_mod = importlib.import_module("05_validate")
 cls_mod = importlib.import_module("06_classify_skills")
 
 CLASSIFIED_PATH = PIPELINE_DIR / "classified_questions.json"
+SOLUTIONS_PATH = PIPELINE_DIR / "solutions_last5.json"
+LAST5_YEARS = {"1443", "1444", "1445", "1446", "1447"}
 
 SCOPES = [
     {"id": "mid1", "titleAr": "النصفي 1", "titleEn": "Midterm 1", "chapters": ["ch1", "ch2", "ch3", "ch4"], "mockCount": 15, "durationMin": 90},
@@ -85,6 +93,8 @@ def main() -> None:
 
     # Validate every official chapter formula, skill formula, and foundation text in KaTeX
     def collect_inline_math(prefix: str, text: str) -> None:
+        if not text:
+            return
         if text.count("$") % 2 != 0:
             raise SystemExit(f"Unbalanced $ delimiter in {prefix}: {text[:80]}")
         parts = text.split("$")
@@ -93,21 +103,37 @@ def main() -> None:
             if expr:
                 katex_items.append({"id": f"{prefix}:{i}", "expr": expr, "displayMode": False})
 
+    # Validate global constants
+    for idx, c in enumerate(CONSTANTS_AND_CONVERSIONS):
+        katex_items.append({"id": f"const_sym:{idx}", "expr": c["symbol"], "displayMode": False})
+        katex_items.append({"id": f"const_val:{idx}", "expr": c["valueTex"], "displayMode": True})
+
     for ch in OFFICIAL_CHAPTERS:
         cid = ch["id"]
         assert cid in CHAPTER_FOUNDATIONS, f"Missing chapter foundation for {cid}"
+        assert cid in CHAPTER_GLOSSARIES, f"Missing chapter glossary for {cid}"
+        assert cid in CHAPTER_FORMULAS_RICH, f"Missing rich formulas for {cid}"
         cf = CHAPTER_FOUNDATIONS[cid]
         collect_inline_math(f"ch_found:{cid}:summary", cf["summaryAr"])
         collect_inline_math(f"ch_found:{cid}:focus", cf["examFocusAr"])
         for idx, kp in enumerate(cf["keyPointsAr"]):
             collect_inline_math(f"ch_found:{cid}:kp{idx}", kp)
-        for idx, f in enumerate(ch["formulas"]):
+        for idx, g in enumerate(CHAPTER_GLOSSARIES[cid]):
+            katex_items.append({"id": f"glos_sym:{cid}:{idx}", "expr": g["symbol"], "displayMode": False})
+            if "\\" in g["unit"] or "^" in g["unit"]:
+                katex_items.append({"id": f"glos_unit:{cid}:{idx}", "expr": g["unit"], "displayMode": False})
+        for idx, f in enumerate(CHAPTER_FORMULAS_RICH[cid]):
             katex_items.append({"id": f"formula:{cid}:{idx}", "expr": f["tex"], "displayMode": True})
+            collect_inline_math(f"formula_when:{cid}:{idx}", f.get("whenAr", ""))
+            for vidx, v in enumerate(f.get("variables", [])):
+                katex_items.append({"id": f"formula_var:{cid}:{idx}:{vidx}", "expr": v["symbol"], "displayMode": False})
 
     for sk in SKILLS_CATALOG:
         sid = sk["id"]
         assert sid in SKILL_FOUNDATIONS, f"Missing skill foundation for {sid}"
+        assert sid in SKILL_BILINGUAL_EXTRAS, f"Missing skill bilingual extras for {sid}"
         sf = SKILL_FOUNDATIONS[sid]
+        sb = SKILL_BILINGUAL_EXTRAS[sid]
         collect_inline_math(f"sk_found:{sid}:concept", sf["conceptAr"])
         collect_inline_math(f"sk_found:{sid}:pitfall", sf["pitfallAr"])
         for idx, st in enumerate(sf["stepsAr"]):
@@ -117,8 +143,35 @@ def main() -> None:
         collect_inline_math(f"sk_found:{sid}:ex_ans", ex["answerAr"])
         for idx, st in enumerate(ex["stepsAr"]):
             collect_inline_math(f"sk_found:{sid}:ex_step{idx}", st)
+        for tidx, term in enumerate(sb.get("terms", [])):
+            if term.get("symbol"):
+                katex_items.append({"id": f"sk_term_sym:{sid}:{tidx}", "expr": term["symbol"], "displayMode": False})
+        for fc_idx, fc in enumerate(sb.get("formulaCards", [])):
+            katex_items.append({"id": f"sk_fc:{sid}:{fc_idx}", "expr": fc["tex"], "displayMode": True})
+            for vidx, v in enumerate(fc.get("variables", [])):
+                katex_items.append({"id": f"sk_fcv:{sid}:{fc_idx}:{vidx}", "expr": v["symbol"], "displayMode": False})
         for idx, tex in enumerate(sk.get("formulas", [])):
             katex_items.append({"id": f"skill:{sid}:{idx}", "expr": tex, "displayMode": True})
+
+    # Load verified written solutions (1443-1447 H) if present
+    solutions_map: dict[str, dict] = load_json(SOLUTIONS_PATH, {})
+    if isinstance(solutions_map, dict) and "solutions" in solutions_map:
+        solutions_map = solutions_map["solutions"]
+    if not isinstance(solutions_map, dict):
+        solutions_map = {}
+
+    # Index solved questions by (normalized_stem, tuple_of_options, correctOption) for safe repeat propagation
+    repeat_sol_index: dict[tuple, dict] = {}
+    if solutions_map:
+        for q in questions:
+            sol = solutions_map.get(q["id"])
+            if sol:
+                sig = (
+                    " ".join(q["stem"].split()).lower(),
+                    tuple(" ".join(o.get("text", "").split()).lower() for o in q["options"]),
+                    q["correctOption"],
+                )
+                repeat_sol_index.setdefault(sig, sol)
 
     # Determine newest 8 exams per examType via chronological term_sort_key
     exam_groups: dict[str, list[dict]] = defaultdict(list)
@@ -200,7 +253,16 @@ def main() -> None:
 
         sk_all[sid].append(q)
 
-        clean_questions.append({
+        sol_obj = solutions_map.get(q["id"])
+        if not sol_obj and repeat_sol_index:
+            sig = (
+                " ".join(q["stem"].split()).lower(),
+                tuple(" ".join(o.get("text", "").split()).lower() for o in q["options"]),
+                q["correctOption"],
+            )
+            sol_obj = repeat_sol_index.get(sig)
+
+        q_record = {
             "id": q["id"],
             "examId": eid,
             "examType": etype,
@@ -219,7 +281,27 @@ def main() -> None:
             "constants": q.get("constants", []),
             "repeatCount": q.get("repeatCount", 1),
             "occurrences": q.get("occurrences", []),
-        })
+        }
+        if sol_obj:
+            sol_clean = {
+                "hintAr": str(sol_obj.get("hintAr", "")).strip(),
+                "formula": str(sol_obj.get("formula", "")).strip(),
+                "stepsAr": [str(s).strip() for s in sol_obj.get("stepsAr", []) if str(s).strip()],
+                "finalAr": str(sol_obj.get("finalAr", "")).strip(),
+            }
+            if q["correctOption"] not in sol_clean["finalAr"]:
+                raise SystemExit(
+                    f"Solution finalAr mismatch on {q['id']}: correctOption={q['correctOption']} not in finalAr={sol_clean['finalAr']}"
+                )
+            collect_inline_math(f"sol_hint:{q['id']}", sol_clean["hintAr"])
+            collect_inline_math(f"sol_final:{q['id']}", sol_clean["finalAr"])
+            if sol_clean["formula"]:
+                katex_items.append({"id": f"sol_formula:{q['id']}", "expr": sol_clean["formula"], "displayMode": True})
+            for s_idx, step_txt in enumerate(sol_clean["stepsAr"]):
+                collect_inline_math(f"sol_step:{q['id']}:{s_idx}", step_txt)
+            q_record["solution"] = sol_clean
+
+        clean_questions.append(q_record)
 
     katex_errs = val_mod.check_katex_batch(katex_items)
     if katex_errs:
@@ -237,6 +319,8 @@ def main() -> None:
         cid = ch["id"]
         chapters_out.append({
             **ch,
+            "formulas": CHAPTER_FORMULAS_RICH[cid],
+            "glossary": CHAPTER_GLOSSARIES[cid],
             "foundation": CHAPTER_FOUNDATIONS[cid],
             "skillIds": skills_by_ch[cid],
             "questionCount": ch_counts[cid],
@@ -255,7 +339,7 @@ def main() -> None:
         f_cnt = len(f_list)
         skills_out.append({
             **sk,
-            "foundation": SKILL_FOUNDATIONS[sid],
+            "foundation": {**SKILL_FOUNDATIONS[sid], **SKILL_BILINGUAL_EXTRAS[sid]},
             "allCount": len(sk_all[sid]),
             "mid1Count": sk_mid1[sid],
             "mid2Count": sk_mid2[sid],
@@ -315,6 +399,18 @@ def main() -> None:
 
     total_missing = sum(len(ex["missingQuestions"]) for ex in exams_out)
     complete_exams = sum(1 for ex in exams_out if len(ex["missingQuestions"]) == 0)
+    last5_total = sum(1 for q in clean_questions if q["term"].split("-")[0] in LAST5_YEARS)
+    last5_solved = sum(
+        1 for q in clean_questions if q["term"].split("-")[0] in LAST5_YEARS and "solution" in q
+    )
+    solved_total = sum(1 for q in clean_questions if "solution" in q)
+    if solutions_map and last5_solved != last5_total:
+        missing_l5 = [
+            q["id"]
+            for q in clean_questions
+            if q["term"].split("-")[0] in LAST5_YEARS and "solution" not in q
+        ]
+        raise SystemExit(f"Incomplete last-5-years solutions: {last5_solved}/{last5_total}, missing={missing_l5[:15]}")
 
     out_payload = {
         "meta": {
@@ -337,7 +433,11 @@ def main() -> None:
             "totalFigures": len(unique_figures),
             "chaptersCovered": sum(1 for c in chapters_out if c["questionCount"] > 0),
             "archiveTotalPdfs": manifest.get("total_pdfs", 61),
+            "solvedQuestionsCount": solved_total,
+            "last5YearsTotal": last5_total,
+            "last5YearsSolved": last5_solved,
         },
+        "constants": CONSTANTS_AND_CONVERSIONS,
         "scopes": SCOPES,
         "chapters": chapters_out,
         "skills": skills_out,
@@ -350,7 +450,7 @@ def main() -> None:
     print(
         f"[export] Wrote {out_path} -> questions={len(clean_questions)}, exams={len(exams_out)}, "
         f"chapters={len(chapters_out)}, skills={len(skills_out)}, figures={len(unique_figures)}, "
-        f"katex_checked={len(katex_items)} (0 errors)"
+        f"solved={solved_total} (last5={last5_solved}/{last5_total}), katex_checked={len(katex_items)} (0 errors)"
     )
 
 
