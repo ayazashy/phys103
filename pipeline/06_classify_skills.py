@@ -143,11 +143,13 @@ def classify_question(q: dict, overrides: dict[str, str]) -> tuple[str, str, str
         r"\brev/min\b.*(?:wheel|disk|fan|cylinder|rotate|rotates)|\bfastened together.*rotation axis",
     )
     if is_rot_domain:
-        if ex_type == "mid1" and _has(s_low, r"\brev/min\b|\bperiod\b|\bcentripetal\b|\btire\b") and not _has(s_low, r"angular|torque|inertia"):
+        if ex_type == "mid1" and _has(s_low, r"\brev/min\b|\bperiod\b|\bcentripetal\b") and not _has(s_low, r"angular|torque|inertia"):
             return "S4.3", "high", "mid1_ucm_rev_min"
         if _has(s_low, r"\btorque\b|\bseesaw|أرجوحة|ارجوحة|ارجوحه|\bwrench\b|\bscrewdriver\b|\bscrew driver\b|\btight screw\b|\bstubborn screw\b|\bfulcrum\b|\bopening the door\b|\bhinge\b") and not _has(s_low, r"angular acceleration|\bi\s*=.*mr|rotational kinetic|solid cylinder.*mass"):
             return "S10.3", "high", "torque_and_balance"
         if _has(s_low, r"\bangular acceleration\b|\bwork required\b.*rotat|\bwork\b.*\bflywheel|\bwork is done in accelerating a fan|\bcable is wrapped around a solid cylinder|\bpivoted.*rod.*angular|\bf\s*=\s*.*theta.*rod|\bangular momentum.*rotat"):
+            if not _has(s_low, r"\btorque\b|\bwork\b|\bpower\b|\bmass\b|\bmoment of inertia\b|\bkinetic energy\b|\bforce\b") and _has(s_low, r"\bangular velocity\b|\bangular speed\b|\brad/s\b|\brevolution"):
+                return "S10.1", "high", "rotational_kinematics"
             return "S10.4", "high", "rotational_dynamics_work"
         if _has(s_low, r"\bmoment of inertia\b|\brotational kinetic energy\b|\bangular momentum\b|\bfastened together.*rotation axis|\bsame angular momentum"):
             return "S10.2", "high", "inertia_rotational_ke"
@@ -188,7 +190,7 @@ def classify_question(q: dict, overrides: dict[str, str]) -> tuple[str, str, str
         r"(?:speed increases with time|constant magnitude and changes in direction of the vector velocity).*(?:acceleration|velocity)",
     ):
         return "S4.4", "high", "tangential_radial_accel"
-    if _has(s_low, r"\bcentripetal acceleration\b|\buniform circular motion\b|\bu-?turn\b.*radius|\brevolutions? per|\bvelocity is changing while the speed remains constant|\bcircular path\b|\bradial acceleration\b"):
+    if _has(s_low, r"\bcentripetal acceleration\b|\buniform circular motion\b|\bu-?turn\b.*radius|\brevolutions? per|\bcomplete[sd]?\b.*\brevolutions?\b.*\bseconds?\b|\brounds a curve\b|\boval racetrack\b|\bcircle\b.*\bradius\b|\bradius\b.*\bcircle\b|\bvelocity is changing while the speed remains constant|\bcircular path\b|\bradial acceleration\b") and not _has(s_low, r"\bwork done\b|\bforce\b|\bweight\b|\btension\b|\bfriction\b|\bmu_s\b|\bbanked\b"):
         return "S4.3", "high", "uniform_circular_kinematics"
 
     # 9. Potential Energy & Conservation of Energy (Ch. 8)
@@ -198,8 +200,8 @@ def classify_question(q: dict, overrides: dict[str, str]) -> tuple[str, str, str
         r"\bnon-?conservative\b|\birregularly curved slide\b|\brough.*track\b.*height|\bmountain slope and the valley\b|\bsled\b.*rough|\bskier\b.*friction|\bheat\b.*friction.*height",
         r"\buse energy methods to determine the force of friction\b|\bcomes to rest.*beneath the surface of the water\b",
         r"\bcompressed.*rough\b.*rest|\brough horizontal surface.*spring.*equilibrium",
-    ) or _has(s_low, r"\bconservative force\b") or _has(o_low, r"\bclosed path\b.*zero work"):
-        if _has(s_low, r"\bconservative force\b") and not _has(s_low, r"\blos[et]|\bdissipative|\bfriction"):
+    ) or _has(s_low, r"\bconservative force\b|\bconservative if\b") or _has(o_low, r"\bclosed path\b.*zero work"):
+        if _has(s_low, r"\bconservative force\b|\bconservative if\b") and not _has(s_low, r"\blos[et]|\bdissipative|\bfriction"):
             return "S8.1", "high", "conservative_force_def"
         return "S8.2", "high", "nonconservative_energy_loss"
 
@@ -245,6 +247,8 @@ def classify_question(q: dict, overrides: dict[str, str]) -> tuple[str, str, str
         s_low,
         r"\belevator\b|\bapparent weight\b|\bscale reads\b|\bnormal force\b|\bweight is \d+.*standing on the ground\b|\bforce the ground exerts\b",
     ):
+        if ex_type == "mid1" and _has(s_low, r"\bgraph\b|\bversus time\b|\bv_y\b"):
+            return "S2.2", "high", "elevator_motion_graph"
         if _has(s_low, r"drops a stone|falls from an elevator|accident(?:ly|ally) drops"):
             return "S2.4", "high", "free_fall_from_elevator"
         return "S5.2", "high", "elevator_normal_force"
@@ -252,18 +256,18 @@ def classify_question(q: dict, overrides: dict[str, str]) -> tuple[str, str, str
     if _has(
         s_low,
         r"\bsuspended\b|\bhangs from\b|\bin equilibrium\b|\btension in string [12]\b|\btwo ropes\b|\bstrings?\b.*ceiling|\btraffic light\b|\bstoplight\b|\bheld by two ropes\b",
-    ) and not _has(s_low, r"\baccelerat|\bpulley|\batwood"):
+    ) and not _has(s_low, r"\baccelerat|\bpulley|\batwood|\ball surfaces are frictionless\b"):
         return "S5.3", "high", "static_equilibrium_tensions"
 
     if _has(
         s_low,
-        r"\b(?:blocks?|boxes?|objects?)\s*(?:[ab].*[ab].*)?(?:are|is)\s*connected\b|\bpulley\b|\batwood\b|\bconnecting string\b|\btension in the (?:string|cord|rope)\b|\bfrictionless\s+[^\n]*inclin(?:ed|e)\b|\bfrictionless (?:horizontal )?(?:surface|floor|table)\b.*(?:force|blocks?|boxes?|tension|pulls?|pushes?)",
+        r"\ball surfaces are frictionless\b|\breleased from rest\b.*(?:pulley|system shown|frictionless.*incline)|\b(?:blocks?|boxes?|objects?)\s*(?:[ab].*[ab].*)?(?:are|is)\s*connected\b|\bpulley\b|\batwood\b|\bconnecting string\b|\btension in the (?:string|cord|rope)\b|\bfrictionless\s+[^\n]*inclin(?:ed|e)\b|\bfrictionless (?:horizontal )?(?:surface|floor|table)\b.*(?:force|blocks?|boxes?|tension|pulls?|pushes?|accelerat)",
     ) and not _has(s_low, r"\bramp.*velocity|slides down.*angle.*no friction.*bottom speed"):
         return "S5.4", "high", "incline_pulley_connected"
 
     if _has(
         f_low,
-        r"\binertia\b|\bresist changing its motion\b|\bnewton|\bnet force\b|\bzero net force\b|\bresultant force\b|\bweight of\b|\bmassless\b|\bfree-?body|\bpush(?:es|ing)?\b.*(?:block|box|object)|\bacted on by\b.*force|\bforces? act(?:s|ing)? on\b|\beach force equals\b|\bforce of the stone on the glass\b|\bforces?\s*\$?f_?\{?1\}?|\bif\s*\$?f\s*=.*\$?m\s*=.*acceleration",
+        r"\binertia\b|\bresist changing its motion\b|\bnewton|\bnet force\b|\bzero net force\b|\bresultant force\b|\bweight of\b|\bmassless\b|\bfree-?body|\bpush(?:es|ing)?\b.*(?:block|box|object)|\bacted on by\b.*force|\bforces? act(?:s|ing)? on\b|\beach force equals\b|\bforce of the stone on the glass\b|\bfly\b.*\bwindshield\b.*\bbus\b|\bdriving force\b|\bforces?\s*\$?f_?\{?1\}?|\bif\s*\$?f\s*=.*\$?m\s*=.*acceleration",
         r"\btwo forces\b.*\\mathbf\{f\}_1|\bundergoes an acceleration given by\b.*force",
     ):
         return "S5.1", "high", "newtons_laws_net_force"
@@ -274,14 +278,14 @@ def classify_question(q: dict, overrides: dict[str, str]) -> tuple[str, str, str
         r"\bprojectile|\bthrown horizontally\b|\bfired horizontally\b|\bparabolic path\b|\blaunched at an angle\b|\bcliff\b|\bvolcano\b",
         r"\bkick(?:s|ed)?\b.*angle|\bthrows a ball at\b|\bhits a ball\b.*angle|\bball is hit\b.*angle|\brock is projected\b.*angle|\bstream of water\b|\bdirected?.*firefighter|\bhits a tennis ball.*trajectory|\blaunched from ground level\b",
         r"\bmaximum horizontal distance\b|\bhorizontal range\b|\bminimum time of flight\b|\bangle of elevation\b|\bangle.*\d+\s*(?:\^?\\circ|°|degrees?)\b.*(?:horizontal|vertical)",
-        r"\bcargo plane\b|\bairplane.*level flight|\bplane.*dropping|\bdrops a package\b|\bmoving to the right.*gun straight upward|\bwindless day.*car moving.*throws|\btrapped on the top of a burning building|\bski jump\b|\bra(?:mp|mp).*leaves.*water|\bcatch it as it comes back down",
+        r"\bcargo plane\b|\bairplane.*level flight|\bplane\b.*\bdropp?(?:s|ed)?\b|\bhelicopter\b.*\bdrops?\b|\bdrops a package\b|\bmoving to the right.*gun straight upward|\bwindless day.*car moving.*throws|\btrapped on the top of a burning building|\bski jump\b|\bra(?:mp|mp).*leaves.*water|\bcatch it as it comes back down",
         r"\baimed horizontally\b|\bfired at a target\b|\bstrike a target\b|\barrow is shot horizontally\b|\bis shot horizontally\b|\bshoots an arrow horizontally\b",
     ):
         return "S4.2", "high", "projectile_motion"
 
     if _has(
         s_low,
-        r"\bxy\s*-?\s*plane\b|\$?x\$?-\$?y\$?\s*plane\b|\bmoves in a plane\b|\bmoves in two dimensions\b",
+        r"x\s*-?\s*y\s*\$?\s*plane\b|\$?x\$?-\$?y\$?\s*plane\b|\bmoves in a plane\b|\bmoves in two dimensions\b",
         r"(?:\b[ij]\b|î|\\hat\{i\}|\\mathbf\{i\}).*(?:\b[ij]\b|ĵ|\\hat\{j\}|\\mathbf\{j\}).*(?:acceleration|velocity|motion)|(?:acceleration|velocity).*(?:\b[ij]\b|î|\\hat\{i\}|\\mathbf\{i\}).*(?:\b[ij]\b|ĵ|\\hat\{j\}|\\mathbf\{j\})",
         r"\bposition vector\b|\bvector position\b|\bposition and velocity vectors\b|\bleaves the origin with\b.*velocity|\bstarts from the origin\b.*velocity|\bx\s*=\s*[^.\n]+\band\s+y\s*=|\$x\$\s*and\s*\$y\$\s*coordinates",
         r"relative velocity|\bboat\b.*\briver\b|\bairplane\b.*\bwind\b",
@@ -467,6 +471,23 @@ def main() -> None:
         if conf == "low":
             low_conf.append((q["id"], q["examType"], sid, q["stem"][:100]))
 
+    # Check exam-level chapter monotonicity for regression detection
+    by_exam = defaultdict(list)
+    for q in classified:
+        by_exam[q["examId"]].append(q)
+    mono_anomalies = []
+    for eid, eqs in by_exam.items():
+        eqs.sort(key=lambda x: x["qNumber"])
+        chs = [int(q["chapterId"][2:]) for q in eqs]
+        inversions = sum(1 for i in range(len(chs) - 1) if chs[i] > chs[i + 1])
+        if inversions <= max(4, len(chs) // 4):
+            for i, q in enumerate(eqs):
+                c = chs[i]
+                prev_c = chs[i - 1] if i > 0 else c
+                next_c = chs[i + 1] if i < len(chs) - 1 else c
+                if i > 0 and i < len(chs) - 1 and prev_c <= next_c and not (prev_c <= c <= next_c):
+                    mono_anomalies.append((eid, q["qNumber"], f"ch{prev_c}->[ch{c} {q['skillId']}]->ch{next_c}", q["stem"][:70]))
+
     classified.sort(key=lambda q: (term_sort_key(q.get("term", ""), q["examId"]), q["qNumber"], q["id"]))
     atomic_write_json(CLASSIFIED_PATH, {"count": len(classified), "questions": classified})
 
@@ -474,11 +495,15 @@ def main() -> None:
         f"- Confidence breakdown: {dict(reason_counts)}",
         f"- Cross-scope questions (Mid1 outside Ch.1-4 or Mid2 outside Ch.5-8): {len(cross_scope)}",
         f"- Low-confidence fallbacks: {len(low_conf)}",
+        f"- Exam chapter-sequence monotonicity outliers: {len(mono_anomalies)}",
     ]
     report = build_report(classified, manifest, audit_lines)
     atomic_write_text(SKILLS_ANALYSIS_PATH, report)
 
-    print(f"[classify] total={len(classified)} | confidence={dict(reason_counts)} | cross_scope={len(cross_scope)} | low_conf={len(low_conf)}")
+    print(
+        f"[classify] total={len(classified)} | confidence={dict(reason_counts)} "
+        f"| cross_scope={len(cross_scope)} | low_conf={len(low_conf)} | mono_outliers={len(mono_anomalies)}"
+    )
 
     if args.audit:
         print(f"\n=== LOW CONFIDENCE ({len(low_conf)}) ===")
@@ -486,6 +511,9 @@ def main() -> None:
             print(" ", item)
         print(f"\n=== CROSS SCOPE ({len(cross_scope)}) ===")
         for item in cross_scope:
+            print(" ", item)
+        print(f"\n=== MONOTONICITY OUTLIERS ({len(mono_anomalies)}) ===")
+        for item in mono_anomalies:
             print(" ", item)
         print("\n=== PER-SKILL COUNTS ===")
         sk_cnt = Counter(q["skillId"] for q in classified)

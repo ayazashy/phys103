@@ -348,7 +348,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch5",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$, and $1\\text{ mi} = 1609\\text{ m}$ wherever needed"
@@ -363,10 +363,10 @@
           "qNumber": 7
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-2-final-103_q8",
@@ -721,7 +721,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "low",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$, and $1\\text{ mi} = 1609\\text{ m}$ wherever needed"
@@ -736,10 +736,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-2-final-103_q16",
@@ -945,10 +945,10 @@
           "qNumber": 21
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-2-final-103_q22",
@@ -1101,10 +1101,10 @@
           "qNumber": 24
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-2-final-103_q25",
@@ -1205,10 +1205,10 @@
           "qNumber": 26
         }
       ],
-      "skillId": "S10.3",
-      "section": "10.6",
-      "classifyConfidence": "high",
-      "classifyRule": "torque_and_balance"
+      "skillId": "S10.4",
+      "section": "10.7–10.8",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-2-final-103_q27",
@@ -1583,10 +1583,10 @@
           "qNumber": 6
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.2",
+      "section": "7.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_47-2-mid2-103_q7",
@@ -1743,10 +1743,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S8.2",
-      "section": "8.3–8.4",
-      "classifyConfidence": "high",
-      "classifyRule": "nonconservative_energy_loss"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_47-2-mid2-103_q10",
@@ -1884,7 +1884,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -1901,10 +1901,10 @@
           "qNumber": 12
         }
       ],
-      "skillId": "S7.3",
-      "section": "7.5–7.7",
-      "classifyConfidence": "high",
-      "classifyRule": "work_ke_theorem"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_47-2-mid2-103_q13",
@@ -1937,7 +1937,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "low",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -1954,10 +1954,10 @@
           "qNumber": 13
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_47-2-mid2-103_q14",
@@ -2513,7 +2513,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch3",
+      "chapterId": "ch4",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -2527,10 +2527,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S3.3",
-      "section": "3.4",
-      "classifyConfidence": "high",
-      "classifyRule": "vector_components_resultant"
+      "skillId": "S4.1",
+      "section": "4.1–4.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_47-2-mid1_q10",
@@ -3626,7 +3626,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -3641,10 +3641,10 @@
           "qNumber": 16
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-1_q17",
@@ -3794,10 +3794,10 @@
           "qNumber": 19
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-1_q20",
@@ -3845,10 +3845,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-1_q21",
@@ -3896,10 +3896,10 @@
           "qNumber": 21
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.4",
+      "section": "9.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-1_q22",
@@ -3952,10 +3952,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-1_q23",
@@ -4109,10 +4109,10 @@
           "qNumber": 25
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_47-1_q26",
@@ -4160,10 +4160,10 @@
           "qNumber": 26
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_47-1_q1",
@@ -4210,10 +4210,10 @@
           "qNumber": 1
         }
       ],
-      "skillId": "S5.4",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "incline_pulley_connected"
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_47-1_q2",
@@ -4929,7 +4929,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -4943,10 +4943,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_47-1_q1",
@@ -5491,7 +5491,7 @@
       "answerSource": "red_box",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch3",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "$g = 9.8\\text{ ms}^{-2}$"
@@ -5505,10 +5505,10 @@
           "qNumber": 11
         }
       ],
-      "skillId": "S3.3",
-      "section": "3.4",
-      "classifyConfidence": "high",
-      "classifyRule": "vector_components_resultant"
+      "skillId": "S4.1",
+      "section": "4.1–4.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_47-1_q12",
@@ -5695,7 +5695,7 @@
       "answerSource": "red_box",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "$g = 9.8\\text{ ms}^{-2}$"
@@ -5709,10 +5709,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_46-2_q1",
@@ -5818,10 +5818,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S5.4",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "incline_pulley_connected"
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_46-2_q3",
@@ -5871,10 +5871,10 @@
           "qNumber": 3
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_46-2_q4",
@@ -5924,10 +5924,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_46-2_q5",
@@ -6440,10 +6440,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_46-2_q15",
@@ -6639,10 +6639,10 @@
           "qNumber": 3
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.2",
+      "section": "2.2–2.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_46-2_q4",
@@ -6737,10 +6737,10 @@
           "qNumber": 5
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.4",
+      "section": "2.6",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_46-2_q6",
@@ -6931,10 +6931,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S3.1",
-      "section": "3.1",
-      "classifyConfidence": "high",
-      "classifyRule": "polar_cartesian_coords"
+      "skillId": "S3.3",
+      "section": "3.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_46-2_q10",
@@ -7015,7 +7015,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch3",
+      "chapterId": "ch4",
       "chapterConfidence": "medium",
       "constants": [],
       "sourcePage": 4,
@@ -7028,10 +7028,10 @@
           "qNumber": 11
         }
       ],
-      "skillId": "S3.3",
-      "section": "3.4",
-      "classifyConfidence": "high",
-      "classifyRule": "vector_components_resultant"
+      "skillId": "S4.1",
+      "section": "4.1–4.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_46-2_q12",
@@ -7163,7 +7163,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [],
       "sourcePage": 5,
@@ -7175,10 +7175,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_46-2_q15",
@@ -7211,7 +7211,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [],
       "sourcePage": 5,
@@ -7223,10 +7223,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.4",
+      "section": "4.5",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q1",
@@ -7323,10 +7323,10 @@
           "qNumber": 2
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.4",
+      "section": "2.6",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q3",
@@ -7716,7 +7716,7 @@
       "answerSource": "red_underline",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch6",
       "chapterConfidence": "high",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -7730,10 +7730,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S6.1",
+      "section": "6.1",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q11",
@@ -7818,7 +7818,7 @@
       "answerSource": "red_underline",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -7832,10 +7832,10 @@
           "qNumber": 12
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q13",
@@ -7920,7 +7920,7 @@
       "answerSource": "red_underline",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "low",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -7934,10 +7934,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q15",
@@ -7972,7 +7972,7 @@
       "answerSource": "red_underline",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -7986,10 +7986,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q16",
@@ -8240,10 +8240,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.4",
+      "section": "9.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q21",
@@ -8292,10 +8292,10 @@
           "qNumber": 21
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q22",
@@ -8347,10 +8347,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q23",
@@ -8433,7 +8433,7 @@
       "answerSource": "red_underline",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch10",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -8447,10 +8447,10 @@
           "qNumber": 24
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_46-1_q25",
@@ -9052,7 +9052,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch7",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -9066,10 +9066,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_46-1_q10",
@@ -9356,7 +9356,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -9370,10 +9370,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_46-1_q1",
@@ -9518,10 +9518,10 @@
           "qNumber": 3
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.2",
+      "section": "2.2–2.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_46-1_q4",
@@ -10470,7 +10470,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch6",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -10484,10 +10484,10 @@
           "qNumber": 7
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S6.1",
+      "section": "6.1",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_45-2_q8",
@@ -10522,7 +10522,7 @@
       "answerSource": "official_key_verified",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch6",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -10537,10 +10537,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S6.1",
+      "section": "6.1",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_45-2_q9",
@@ -10833,7 +10833,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -10847,10 +10847,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_45-2_q15",
@@ -11031,7 +11031,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch2",
       "chapterConfidence": "low",
       "constants": [],
       "sourcePage": 3,
@@ -11044,10 +11044,10 @@
           "qNumber": 3
         }
       ],
-      "skillId": "S5.2",
-      "section": "5.5–5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "elevator_normal_force"
+      "skillId": "S2.2",
+      "section": "2.2–2.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_45-2_q4",
@@ -11421,7 +11421,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [],
       "sourcePage": 4,
@@ -11433,10 +11433,10 @@
           "qNumber": 11
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.2",
+      "section": "4.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_45-2_q12",
@@ -11616,7 +11616,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [],
       "sourcePage": 5,
@@ -11628,10 +11628,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.4",
+      "section": "4.5",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_45-1_q1",
@@ -11820,7 +11820,7 @@
       "answerSource": "red_underline",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -11835,10 +11835,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_45-1_q5",
@@ -12196,10 +12196,10 @@
           "qNumber": 11
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.2",
+      "section": "7.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_45-1_q12",
@@ -12232,7 +12232,7 @@
       "answerSource": "red_underline",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -12247,10 +12247,10 @@
           "qNumber": 12
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_45-1_q13",
@@ -12387,7 +12387,7 @@
       "answerSource": "red_underline",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -12403,10 +12403,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S2.4",
-      "section": "2.6",
-      "classifyConfidence": "high",
-      "classifyRule": "free_fall"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_45-1_q16",
@@ -12558,10 +12558,10 @@
           "qNumber": 18
         }
       ],
-      "skillId": "S9.2",
-      "section": "9.3",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_inelastic_recoil"
+      "skillId": "S9.1",
+      "section": "9.1–9.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_45-1_q19",
@@ -12923,10 +12923,10 @@
           "qNumber": 25
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_45-1_q26",
@@ -12974,10 +12974,10 @@
           "qNumber": 26
         }
       ],
-      "skillId": "S10.3",
-      "section": "10.6",
-      "classifyConfidence": "high",
-      "classifyRule": "torque_and_balance"
+      "skillId": "S10.4",
+      "section": "10.7–10.8",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_45-1_q27",
@@ -13443,10 +13443,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.4",
+      "section": "7.8",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_45-1_q9",
@@ -13533,7 +13533,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch7",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -13548,10 +13548,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_45-1_q11",
@@ -13636,7 +13636,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -13650,10 +13650,10 @@
           "qNumber": 12
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_45-1_q13",
@@ -13788,7 +13788,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -13802,10 +13802,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_45-1_q1",
@@ -15396,7 +15396,7 @@
       "answerSource": "official_key_verified",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "high",
       "constants": [],
       "sourcePage": 5,
@@ -15409,10 +15409,10 @@
           "qNumber": 17
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.1",
+      "section": "4.1–4.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_44-3_q18",
@@ -15493,7 +15493,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [],
       "sourcePage": 5,
@@ -15505,10 +15505,10 @@
           "qNumber": 19
         }
       ],
-      "skillId": "S2.2",
-      "section": "2.2–2.3",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_derivatives_graphs"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_44-3_q20",
@@ -15844,7 +15844,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ ms}^{-2}$ wherever needed"
@@ -15859,10 +15859,10 @@
           "qNumber": 6
         }
       ],
-      "skillId": "S2.4",
-      "section": "2.6",
-      "classifyConfidence": "high",
-      "classifyRule": "free_fall"
+      "skillId": "S4.2",
+      "section": "4.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_44-1_q7",
@@ -16462,7 +16462,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ ms}^{-2}$ wherever needed"
@@ -16477,10 +16477,10 @@
           "qNumber": 18
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_44-1_q19",
@@ -16839,7 +16839,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ ms}^{-2}$ wherever needed"
@@ -16854,10 +16854,10 @@
           "qNumber": 25
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_44-1_q26",
@@ -16892,7 +16892,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take $g = 9.8\\text{ ms}^{-2}$ wherever needed"
@@ -16907,10 +16907,10 @@
           "qNumber": 26
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_44-1_q27",
@@ -17961,7 +17961,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch5",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -17975,10 +17975,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-2_q1",
@@ -18373,7 +18373,7 @@
       "answerSource": "official_key_verified",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -18388,10 +18388,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.1",
+      "section": "4.1–4.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-2_q9",
@@ -18733,7 +18733,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch9",
+      "chapterId": "ch5",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -18747,10 +18747,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-2_q16",
@@ -18886,7 +18886,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch7",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -18900,10 +18900,10 @@
           "qNumber": 18
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S7.4",
+      "section": "7.8",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-2_q19",
@@ -19050,7 +19050,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -19064,10 +19064,10 @@
           "qNumber": 21
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-2_q22",
@@ -19116,10 +19116,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S8.2",
-      "section": "8.3–8.4",
-      "classifyConfidence": "high",
-      "classifyRule": "nonconservative_energy_loss"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-2_q23",
@@ -19326,10 +19326,10 @@
           "qNumber": 26
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.3",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-2_q27",
@@ -19728,7 +19728,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch10",
+      "chapterId": "ch4",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -19743,10 +19743,10 @@
           "qNumber": 7
         }
       ],
-      "skillId": "S10.1",
-      "section": "10.1–10.3",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_kinematics"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q8",
@@ -19779,7 +19779,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch10",
+      "chapterId": "ch4",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -19794,10 +19794,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S10.1",
-      "section": "10.1–10.3",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_kinematics"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q9",
@@ -19903,10 +19903,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S5.4",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "incline_pulley_connected"
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q11",
@@ -20251,7 +20251,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -20266,10 +20266,10 @@
           "qNumber": 17
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q18",
@@ -20304,7 +20304,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -20319,10 +20319,10 @@
           "qNumber": 18
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q19",
@@ -20406,7 +20406,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -20421,10 +20421,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S5.1",
-      "section": "5.1–5.4",
-      "classifyConfidence": "high",
-      "classifyRule": "newtons_laws_net_force"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q21",
@@ -20457,7 +20457,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -20472,10 +20472,10 @@
           "qNumber": 21
         }
       ],
-      "skillId": "S7.3",
-      "section": "7.5–7.7",
-      "classifyConfidence": "high",
-      "classifyRule": "work_ke_theorem"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q22",
@@ -20510,7 +20510,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -20525,10 +20525,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q23",
@@ -20563,7 +20563,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -20578,10 +20578,10 @@
           "qNumber": 23
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_43-1_q24",
@@ -20897,10 +20897,10 @@
           "qNumber": 2
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.1",
+      "section": "2.1–2.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_43-1_q3",
@@ -21455,10 +21455,10 @@
           "qNumber": 13
         }
       ],
-      "skillId": "S4.3",
-      "section": "4.4",
-      "classifyConfidence": "high",
-      "classifyRule": "uniform_circular_kinematics"
+      "skillId": "S4.4",
+      "section": "4.5",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_43-1_q14",
@@ -21493,7 +21493,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 wherever needed"
@@ -21507,10 +21507,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_43-1_q15",
@@ -21611,10 +21611,10 @@
           "qNumber": 16
         }
       ],
-      "skillId": "S5.3",
+      "skillId": "S5.4",
       "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "static_equilibrium_tensions"
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_43-1_q17",
@@ -23247,7 +23247,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -23262,10 +23262,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_42-1_q9",
@@ -23661,7 +23661,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -23676,10 +23676,10 @@
           "qNumber": 16
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_42-1_q17",
@@ -23763,7 +23763,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch7",
       "chapterConfidence": "high",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -23778,10 +23778,10 @@
           "qNumber": 18
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_42-1_q19",
@@ -23916,7 +23916,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch7",
       "chapterConfidence": "high",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -23931,10 +23931,10 @@
           "qNumber": 21
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_42-1_q22",
@@ -23969,7 +23969,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -23984,10 +23984,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S7.3",
-      "section": "7.5–7.7",
-      "classifyConfidence": "high",
-      "classifyRule": "spring_work_ke_collision"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_42-1_q23",
@@ -24022,7 +24022,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -24037,10 +24037,10 @@
           "qNumber": 23
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_42-1_q24",
@@ -24088,10 +24088,10 @@
           "qNumber": 24
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_42-1_q25",
@@ -24435,10 +24435,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.4",
+      "section": "2.6",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_42-1_q5",
@@ -25013,7 +25013,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -25032,10 +25032,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_42-1_q15",
@@ -25544,10 +25544,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S5.4",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "incline_pulley_connected"
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_41-1_q11",
@@ -26030,10 +26030,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.4",
+      "section": "2.6",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_41-1_q5",
@@ -26608,7 +26608,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -26627,10 +26627,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_41-1_q15",
@@ -26750,10 +26750,10 @@
           "qNumber": 1
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.1",
+      "section": "2.1–2.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-2_q2",
@@ -27179,7 +27179,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -27193,10 +27193,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S2.2",
-      "section": "2.2–2.3",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_derivatives_graphs"
+      "skillId": "S4.4",
+      "section": "4.5",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-2_q10",
@@ -27697,7 +27697,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch8",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -27711,10 +27711,10 @@
           "qNumber": 18
         }
       ],
-      "skillId": "S2.4",
-      "section": "2.6",
-      "classifyConfidence": "high",
-      "classifyRule": "free_fall"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-2_q19",
@@ -27938,10 +27938,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-2_q23",
@@ -27993,10 +27993,10 @@
           "qNumber": 23
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.4",
+      "section": "9.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-2_q24",
@@ -28047,10 +28047,10 @@
           "qNumber": 24
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-2_q25",
@@ -28474,7 +28474,7 @@
       "answerSource": "highlight_yellow",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch8",
+      "chapterId": "ch5",
       "chapterConfidence": "medium",
       "constants": [
         "Constants:"
@@ -28489,10 +28489,10 @@
           "qNumber": 5
         }
       ],
-      "skillId": "S8.1",
-      "section": "8.1–8.2",
-      "classifyConfidence": "high",
-      "classifyRule": "mechanical_energy_conservation"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_40-2_q6",
@@ -28630,7 +28630,7 @@
       "answerSource": "highlight_yellow",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Constants:"
@@ -28645,10 +28645,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_40-2_q9",
@@ -29412,10 +29412,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S3.3",
-      "section": "3.4",
-      "classifyConfidence": "high",
-      "classifyRule": "vector_components_resultant"
+      "skillId": "S3.2",
+      "section": "3.2–3.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_40-2_q9",
@@ -30264,10 +30264,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-1_q10",
@@ -30540,10 +30540,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.2",
+      "section": "7.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-1_q15",
@@ -30596,10 +30596,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-1_q16",
@@ -30744,7 +30744,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -30758,10 +30758,10 @@
           "qNumber": 18
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-1_q19",
@@ -30861,7 +30861,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -30875,10 +30875,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-1_q21",
@@ -30934,10 +30934,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-1_q22",
@@ -30993,10 +30993,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-1_q23",
@@ -31107,10 +31107,10 @@
           "qNumber": 17
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_40-1_q25",
@@ -31606,10 +31606,10 @@
           "qNumber": 6
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_40-1_q7",
@@ -31702,7 +31702,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -31716,10 +31716,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S5.4",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "incline_pulley_connected"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_40-1_q9",
@@ -31772,10 +31772,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S8.1",
-      "section": "8.1–8.2",
-      "classifyConfidence": "high",
-      "classifyRule": "mechanical_energy_conservation"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_40-1_q10",
@@ -31814,7 +31814,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -31828,10 +31828,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_40-1_q11",
@@ -32090,7 +32090,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch9",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -32104,10 +32104,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S5.4",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "incline_pulley_connected"
+      "skillId": "S9.1",
+      "section": "9.1–9.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_40-1_q1",
@@ -32853,10 +32853,10 @@
           "qNumber": 2
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S2.4",
+      "section": "2.6",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_39-2_q3",
@@ -33443,7 +33443,7 @@
       "answerSource": "official_key_verified",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch5",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -33458,10 +33458,10 @@
           "qNumber": 13
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_39-2_q14",
@@ -33623,10 +33623,10 @@
           "qNumber": 16
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_39-2_q17",
@@ -33665,7 +33665,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -33679,10 +33679,10 @@
           "qNumber": 17
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_39-2_q18",
@@ -33786,7 +33786,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -33800,10 +33800,10 @@
           "qNumber": 19
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_39-2_q20",
@@ -34074,10 +34074,10 @@
           "qNumber": 24
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_39-2_q25",
@@ -34284,7 +34284,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch6",
       "chapterConfidence": "high",
       "constants": [
         "g = 9.8 m/s^2"
@@ -34298,10 +34298,10 @@
           "qNumber": 1
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S6.1",
+      "section": "6.1",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_38-s_q2",
@@ -34448,7 +34448,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "g = 9.8 m/s^2"
@@ -34462,10 +34462,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_38-s_q5",
@@ -34572,10 +34572,10 @@
           "qNumber": 6
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_38-s_q7",
@@ -34774,7 +34774,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch9",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "g = 9.8 m/s^2"
@@ -34788,10 +34788,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_38-s_q11",
@@ -34896,10 +34896,10 @@
           "qNumber": 12
         }
       ],
-      "skillId": "S8.2",
-      "section": "8.3–8.4",
-      "classifyConfidence": "high",
-      "classifyRule": "nonconservative_energy_loss"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_38-s_q13",
@@ -34938,7 +34938,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "g = 9.8 m/s^2"
@@ -34952,10 +34952,10 @@
           "qNumber": 13
         }
       ],
-      "skillId": "S7.3",
-      "section": "7.5–7.7",
-      "classifyConfidence": "high",
-      "classifyRule": "work_ke_theorem"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_38-s_q14",
@@ -35500,7 +35500,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 m/s^2 wherever needed"
@@ -35515,10 +35515,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_38-1_q10",
@@ -37539,10 +37539,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_37-2_q19",
@@ -38529,7 +38529,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -38544,10 +38544,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_37-2_q10",
@@ -38584,7 +38584,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take $g = 9.8\\text{ m/s}^2$ wherever needed"
@@ -38599,10 +38599,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_37-2_q11",
@@ -39560,7 +39560,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -39581,10 +39581,10 @@
           "qNumber": 12
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_37-1_q13",
@@ -39810,10 +39810,10 @@
           "qNumber": 17
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_37-1_q18",
@@ -39976,7 +39976,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch5",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -39998,10 +39998,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_37-1_q21",
@@ -40934,7 +40934,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 10\\text{ m/s}^2$"
@@ -40948,10 +40948,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S5.3",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "static_equilibrium_tensions"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-s_q10",
@@ -41282,10 +41282,10 @@
           "qNumber": 15
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.4",
+      "section": "9.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-s_q16",
@@ -41376,7 +41376,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch4",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 10\\text{ m/s}^2$"
@@ -41390,10 +41390,10 @@
           "qNumber": 17
         }
       ],
-      "skillId": "S4.2",
-      "section": "4.3",
-      "classifyConfidence": "high",
-      "classifyRule": "projectile_motion"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-s_q18",
@@ -41444,10 +41444,10 @@
           "qNumber": 18
         }
       ],
-      "skillId": "S8.2",
-      "section": "8.3–8.4",
-      "classifyConfidence": "high",
-      "classifyRule": "nonconservative_energy_loss"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-s_q19",
@@ -41552,10 +41552,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_36-s_q1",
@@ -42810,7 +42810,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch5",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -42825,10 +42825,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-2_q9",
@@ -43255,7 +43255,7 @@
       "answerSource": "official_key_verified",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -43271,10 +43271,10 @@
           "qNumber": 16
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-2_q17",
@@ -43595,10 +43595,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-2_q24",
@@ -43799,7 +43799,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch9",
+      "chapterId": "ch10",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -43813,10 +43813,10 @@
           "qNumber": 27
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S10.2",
+      "section": "10.4–10.5",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-2_q1",
@@ -43926,10 +43926,10 @@
           "qNumber": 2
         }
       ],
-      "skillId": "S5.1",
-      "section": "5.1–5.4",
+      "skillId": "S5.4",
+      "section": "5.7",
       "classifyConfidence": "high",
-      "classifyRule": "newtons_laws_net_force"
+      "classifyRule": "incline_pulley_connected"
     },
     {
       "id": "mid2_36-2_q3",
@@ -44419,7 +44419,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 m/s^2 where ever needed"
@@ -44434,10 +44434,10 @@
           "qNumber": 11
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-2_q12",
@@ -45153,7 +45153,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -45168,10 +45168,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.2",
+      "section": "4.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_36-2_q10",
@@ -45208,7 +45208,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "medium",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -45222,10 +45222,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S2.2",
-      "section": "2.2–2.3",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_derivatives_graphs"
+      "skillId": "S4.1",
+      "section": "4.1–4.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_36-2_q11",
@@ -45805,7 +45805,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -45819,10 +45819,10 @@
           "qNumber": 6
         }
       ],
-      "skillId": "S2.4",
-      "section": "2.6",
-      "classifyConfidence": "high",
-      "classifyRule": "free_fall"
+      "skillId": "S4.2",
+      "section": "4.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-1_q7",
@@ -46241,7 +46241,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch10",
+      "chapterId": "ch6",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -46255,10 +46255,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S10.1",
-      "section": "10.1–10.3",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_kinematics"
+      "skillId": "S6.1",
+      "section": "6.1",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-1_q15",
@@ -46419,10 +46419,10 @@
           "qNumber": 17
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S7.2",
+      "section": "7.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-1_q18",
@@ -46513,7 +46513,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -46527,10 +46527,10 @@
           "qNumber": 19
         }
       ],
-      "skillId": "S7.3",
-      "section": "7.5–7.7",
-      "classifyConfidence": "high",
-      "classifyRule": "spring_work_ke_collision"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-1_q20",
@@ -46567,7 +46567,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 9.8\\text{ m/s}^2$"
@@ -46581,10 +46581,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S2.4",
-      "section": "2.6",
-      "classifyConfidence": "high",
-      "classifyRule": "free_fall"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-1_q21",
@@ -46689,10 +46689,10 @@
           "qNumber": 22
         }
       ],
-      "skillId": "S9.2",
-      "section": "9.3",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_inelastic_recoil"
+      "skillId": "S9.4",
+      "section": "9.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-1_q24",
@@ -46799,10 +46799,10 @@
           "qNumber": 25
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_36-1_q26",
@@ -47184,10 +47184,10 @@
           "qNumber": 5
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "scalar_dot_product"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-1_q6",
@@ -47241,10 +47241,10 @@
           "qNumber": 6
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-1_q7",
@@ -47391,7 +47391,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 10\\text{ m/s}^2$ in problems wherever needed"
@@ -47406,10 +47406,10 @@
           "qNumber": 9
         }
       ],
-      "skillId": "S5.3",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "static_equilibrium_tensions"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-1_q10",
@@ -47520,10 +47520,10 @@
           "qNumber": 11
         }
       ],
-      "skillId": "S5.1",
-      "section": "5.1–5.4",
-      "classifyConfidence": "high",
-      "classifyRule": "newtons_laws_net_force"
+      "skillId": "S5.4",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-1_q12",
@@ -47577,8 +47577,8 @@
       ],
       "skillId": "S7.1",
       "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-1_q13",
@@ -47615,7 +47615,7 @@
       "answerSource": "page1_key_table",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take $g = 10\\text{ m/s}^2$ in problems wherever needed"
@@ -47630,10 +47630,10 @@
           "qNumber": 13
         }
       ],
-      "skillId": "S7.1",
-      "section": "7.2–7.3",
-      "classifyConfidence": "high",
-      "classifyRule": "constant_force_work"
+      "skillId": "S8.2",
+      "section": "8.3–8.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-1_q14",
@@ -47685,10 +47685,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S8.2",
-      "section": "8.3–8.4",
-      "classifyConfidence": "high",
-      "classifyRule": "nonconservative_energy_loss"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_36-1_q15",
@@ -48173,7 +48173,7 @@
       "answerSource": "highlight_yellow",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch4",
+      "chapterId": "ch2",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 10\\text{ m/s}^2$"
@@ -48188,10 +48188,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S4.3",
-      "section": "4.4",
-      "classifyConfidence": "high",
-      "classifyRule": "uniform_circular_kinematics"
+      "skillId": "S2.1",
+      "section": "2.1–2.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_36-1_q9",
@@ -48514,7 +48514,7 @@
       "answerSource": "highlight_yellow",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "$g = 10\\text{ m/s}^2$"
@@ -48529,10 +48529,10 @@
           "qNumber": 14
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_36-1_q15",
@@ -48625,7 +48625,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch6",
       "chapterConfidence": "high",
       "constants": [
         "Take g (gravitational acceleration) = 10 m/s^2"
@@ -48641,10 +48641,10 @@
           "qNumber": 1
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S6.1",
+      "section": "6.1",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_35-2_q2",
@@ -48793,7 +48793,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch7",
       "chapterConfidence": "low",
       "constants": [
         "Take g (gravitational acceleration) = 10 m/s^2"
@@ -48809,10 +48809,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S5.5",
-      "section": "5.8",
-      "classifyConfidence": "high",
-      "classifyRule": "friction_force"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_35-2_q5",
@@ -49158,10 +49158,10 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_35-2_q11",
@@ -50009,8 +50009,8 @@
           "qNumber": 10
         }
       ],
-      "skillId": "S5.4",
-      "section": "5.7",
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
       "classifyConfidence": "override",
       "classifyRule": "manual_override"
     },
@@ -50722,7 +50722,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "$g = 10\\text{ m/s}^2$"
@@ -50736,10 +50736,10 @@
           "qNumber": 8
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_35-1_q9",
@@ -51026,10 +51026,10 @@
           "qNumber": 13
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_35-1_q14",
@@ -51358,10 +51358,10 @@
           "qNumber": 19
         }
       ],
-      "skillId": "S5.1",
-      "section": "5.1–5.4",
-      "classifyConfidence": "high",
-      "classifyRule": "newtons_laws_net_force"
+      "skillId": "S5.3",
+      "section": "5.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_35-1_q20",
@@ -51454,7 +51454,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "$g = 10\\text{ m/s}^2$"
@@ -51468,10 +51468,10 @@
           "qNumber": 21
         }
       ],
-      "skillId": "S5.3",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "static_equilibrium_tensions"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_35-1_q22",
@@ -51900,7 +51900,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch7",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 10\\text{ m/s}^2$"
@@ -51915,10 +51915,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S5.4",
-      "section": "5.7",
-      "classifyConfidence": "high",
-      "classifyRule": "incline_pulley_connected"
+      "skillId": "S7.3",
+      "section": "7.5–7.7",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_35-1_q5",
@@ -52012,7 +52012,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "medium",
       "constants": [
         "Take $g = 10\\text{ m/s}^2$"
@@ -52027,10 +52027,10 @@
           "qNumber": 6
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_35-1_q7",
@@ -52741,7 +52741,7 @@
       "answerSource": "official_key_pdf",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch5",
+      "chapterId": "ch7",
       "chapterConfidence": "medium",
       "constants": [
         "Take g (earth gravitational constant) = 10 m/s^2"
@@ -52756,10 +52756,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S5.1",
-      "section": "5.1–5.4",
-      "classifyConfidence": "high",
-      "classifyRule": "newtons_laws_net_force"
+      "skillId": "S7.4",
+      "section": "7.8",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_34-2_q5",
@@ -52866,10 +52866,10 @@
           "qNumber": 6
         }
       ],
-      "skillId": "S9.1",
-      "section": "9.1–9.2",
-      "classifyConfidence": "high",
-      "classifyRule": "impulse_momentum"
+      "skillId": "S9.2",
+      "section": "9.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid2_34-2_q7",
@@ -54234,7 +54234,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch3",
+      "chapterId": "ch4",
       "chapterConfidence": "medium",
       "constants": [
         "Take g (earth gravitational constant) = 10 m/s^2"
@@ -54249,10 +54249,10 @@
           "qNumber": 7
         }
       ],
-      "skillId": "S3.3",
-      "section": "3.4",
-      "classifyConfidence": "high",
-      "classifyRule": "vector_components_resultant"
+      "skillId": "S4.1",
+      "section": "4.1–4.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_33-1_q8",
@@ -54344,7 +54344,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch5",
       "chapterConfidence": "high",
       "constants": [
         "g = 9.8 m/s^2"
@@ -54359,10 +54359,10 @@
           "qNumber": 1
         }
       ],
-      "skillId": "S2.4",
-      "section": "2.6",
-      "classifyConfidence": "high",
-      "classifyRule": "free_fall"
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_30-1_q2",
@@ -54519,7 +54519,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "g = 9.8 m/s^2"
@@ -54534,10 +54534,10 @@
           "qNumber": 4
         }
       ],
-      "skillId": "S2.1",
-      "section": "2.1–2.2",
-      "classifyConfidence": "high",
-      "classifyRule": "avg_velocity_speed"
+      "skillId": "S4.2",
+      "section": "4.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_30-1_q5",
@@ -54684,7 +54684,7 @@
       "answerSource": "verified_solution",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch4",
       "chapterConfidence": "low",
       "constants": [
         "g = 9.8 m/s^2"
@@ -54699,10 +54699,10 @@
           "qNumber": 7
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S4.3",
+      "section": "4.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "mid1_30-1_q8",
@@ -55407,7 +55407,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch7",
+      "chapterId": "ch8",
       "chapterConfidence": "high",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -55427,10 +55427,10 @@
           "qNumber": 12
         }
       ],
-      "skillId": "S7.2",
-      "section": "7.4",
-      "classifyConfidence": "high",
-      "classifyRule": "varying_force_spring_work"
+      "skillId": "S8.1",
+      "section": "8.1–8.2",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_answer-past-final_q13",
@@ -55705,10 +55705,10 @@
           "qNumber": 17
         }
       ],
-      "skillId": "S10.4",
-      "section": "10.7–10.8",
-      "classifyConfidence": "high",
-      "classifyRule": "rotational_dynamics_work"
+      "skillId": "S10.1",
+      "section": "10.1–10.3",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_answer-past-final_q18",
@@ -55863,7 +55863,7 @@
       "answerSource": "red_text",
       "hasHandwriting": false,
       "hasGarbledMath": false,
-      "chapterId": "ch2",
+      "chapterId": "ch5",
       "chapterConfidence": "low",
       "constants": [
         "Take g = 9.8 ms-2 where ever needed"
@@ -55882,10 +55882,10 @@
           "qNumber": 20
         }
       ],
-      "skillId": "S2.3",
-      "section": "2.5",
-      "classifyConfidence": "high",
-      "classifyRule": "1d_constant_accel"
+      "skillId": "S5.1",
+      "section": "5.1–5.4",
+      "classifyConfidence": "override",
+      "classifyRule": "manual_override"
     },
     {
       "id": "final_answer-past-final_q21",
