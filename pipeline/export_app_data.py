@@ -27,7 +27,9 @@ cls_mod = importlib.import_module("06_classify_skills")
 
 CLASSIFIED_PATH = PIPELINE_DIR / "classified_questions.json"
 SOLUTIONS_PATH = PIPELINE_DIR / "solutions_last5.json"
+SOLUTIONS_6_TO_10_PATH = PIPELINE_DIR / "solutions_1438_1442.json"
 LAST5_YEARS = {"1443", "1444", "1445", "1446", "1447"}
+LAST10_YEARS = {"1438", "1439", "1440", "1441", "1442"} | LAST5_YEARS
 
 SCOPES = [
     {"id": "mid1", "titleAr": "النصفي 1", "titleEn": "Midterm 1", "chapters": ["ch1", "ch2", "ch3", "ch4"], "mockCount": 15, "durationMin": 90},
@@ -153,12 +155,16 @@ def main() -> None:
         for idx, tex in enumerate(sk.get("formulas", [])):
             katex_items.append({"id": f"skill:{sid}:{idx}", "expr": tex, "displayMode": True})
 
-    # Load verified written solutions (1443-1447 H) if present
-    solutions_map: dict[str, dict] = load_json(SOLUTIONS_PATH, {})
-    if isinstance(solutions_map, dict) and "solutions" in solutions_map:
-        solutions_map = solutions_map["solutions"]
-    if not isinstance(solutions_map, dict):
-        solutions_map = {}
+    # Load verified written solutions (1443-1447 H and 1438-1442 H) if present
+    solutions_map: dict[str, dict] = {}
+    for spath in (SOLUTIONS_PATH, SOLUTIONS_6_TO_10_PATH):
+        raw_sols = load_json(spath, {})
+        if isinstance(raw_sols, dict) and "solutions" in raw_sols:
+            raw_sols = raw_sols["solutions"]
+        if isinstance(raw_sols, dict):
+            for k, v in raw_sols.items():
+                if k not in solutions_map:
+                    solutions_map[k] = v
 
     # Index solved questions by (normalized_stem, tuple_of_options, correctOption) for safe repeat propagation
     repeat_sol_index: dict[tuple, dict] = {}
@@ -403,14 +409,25 @@ def main() -> None:
     last5_solved = sum(
         1 for q in clean_questions if q["term"].split("-")[0] in LAST5_YEARS and "solution" in q
     )
+    last10_total = sum(1 for q in clean_questions if q["term"].split("-")[0] in LAST10_YEARS)
+    last10_solved = sum(
+        1 for q in clean_questions if q["term"].split("-")[0] in LAST10_YEARS and "solution" in q
+    )
     solved_total = sum(1 for q in clean_questions if "solution" in q)
-    if solutions_map and last5_solved != last5_total:
+    if SOLUTIONS_PATH.exists() and last5_solved != last5_total:
         missing_l5 = [
             q["id"]
             for q in clean_questions
             if q["term"].split("-")[0] in LAST5_YEARS and "solution" not in q
         ]
         raise SystemExit(f"Incomplete last-5-years solutions: {last5_solved}/{last5_total}, missing={missing_l5[:15]}")
+    if SOLUTIONS_6_TO_10_PATH.exists() and last10_solved != last10_total:
+        missing_l10 = [
+            q["id"]
+            for q in clean_questions
+            if q["term"].split("-")[0] in LAST10_YEARS and "solution" not in q
+        ]
+        raise SystemExit(f"Incomplete last-10-years solutions: {last10_solved}/{last10_total}, missing={missing_l10[:15]}")
 
     out_payload = {
         "meta": {
@@ -436,6 +453,8 @@ def main() -> None:
             "solvedQuestionsCount": solved_total,
             "last5YearsTotal": last5_total,
             "last5YearsSolved": last5_solved,
+            "last10YearsTotal": last10_total,
+            "last10YearsSolved": last10_solved,
         },
         "constants": CONSTANTS_AND_CONVERSIONS,
         "scopes": SCOPES,
@@ -450,7 +469,8 @@ def main() -> None:
     print(
         f"[export] Wrote {out_path} -> questions={len(clean_questions)}, exams={len(exams_out)}, "
         f"chapters={len(chapters_out)}, skills={len(skills_out)}, figures={len(unique_figures)}, "
-        f"solved={solved_total} (last5={last5_solved}/{last5_total}), katex_checked={len(katex_items)} (0 errors)"
+        f"solved={solved_total} (last5={last5_solved}/{last5_total}, last10={last10_solved}/{last10_total}), "
+        f"katex_checked={len(katex_items)} (0 errors)"
     )
 
 

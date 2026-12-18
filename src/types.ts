@@ -213,6 +213,8 @@ export interface PhysDataset {
     solvedQuestionsCount?: number;
     last5YearsTotal?: number;
     last5YearsSolved?: number;
+    last10YearsTotal?: number;
+    last10YearsSolved?: number;
   };
   constants?: ConstantItem[];
   scopes: ScopeConfig[];
