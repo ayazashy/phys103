@@ -75,6 +75,27 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
                 <span>تم</span>
               </span>
             )}
+            {skill.finalProbabilityPct !== undefined && (
+              <span
+                data-skill-final-prob="true"
+                className={`inline-flex flex-wrap items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-bold tabular-nums ${
+                  skill.finalProbabilityPct >= 50
+                    ? 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'
+                    : skill.finalProbabilityPct >= 25
+                      ? 'border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0F14] text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                <span>
+                  احتمال النهائي {skill.finalProbabilityPct}% ({skill.distinctFinals}/{skill.chapterFinals})
+                </span>
+                {skill.allExamsRatePct !== undefined && (
+                  <span className="opacity-80">
+                    · {skill.allCount} سؤال ({skill.allExamsRatePct}%)
+                  </span>
+                )}
+              </span>
+            )}
           </div>
 
           <button

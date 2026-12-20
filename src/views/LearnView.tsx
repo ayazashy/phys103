@@ -693,6 +693,33 @@ export const LearnView: React.FC<LearnViewProps> = ({
                 </div>
 
                 <div className="space-y-2">
+                  {ch.examStats && (
+                    <div
+                      data-chapter-exam-stats={ch.chapterId}
+                      className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold tabular-nums"
+                    >
+                      <span
+                        className={`px-1.5 py-0.5 rounded border ${
+                          ch.examStats.finalProbabilityPct >= 50
+                            ? 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'
+                            : ch.examStats.finalProbabilityPct >= 25
+                              ? 'border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300'
+                              : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        النهائي{' '}
+                        <span dir="ltr" className="font-mono">
+                          {ch.examStats.finalProbabilityPct}%
+                        </span>
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-600 dark:text-slate-300">
+                        {ch.examStats.avgFinalQuestions} س/نهائي
+                      </span>
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {ch.examStats.totalQuestions} سؤال
+                      </span>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-400 tabular-nums">
                     <span>
                       {doneSteps}/{totalSteps} خطوة
@@ -1162,7 +1189,11 @@ export const LearnView: React.FC<LearnViewProps> = ({
                 <button
                   key={st.id}
                   type="button"
-                  title={`${idx + 1}. ${st.titleAr}`}
+                  title={
+                    st.examStats
+                      ? `${idx + 1}. ${st.titleAr} · نهائي ${st.examStats.finalProbabilityPct}%`
+                      : `${idx + 1}. ${st.titleAr}`
+                  }
                   aria-label={`فكرة ${idx + 1}`}
                   onClick={() => goToStep(idx)}
                   className={`h-2 flex-1 rounded-sm transition-colors cursor-pointer ${
@@ -1297,6 +1328,87 @@ export const LearnView: React.FC<LearnViewProps> = ({
                 {activeStep.titleEn}
               </p>
             </div>
+
+            {activeStep.examStats && (() => {
+              const es = activeStep.examStats;
+              const prob = es.finalProbabilityPct;
+              const toneCls =
+                prob >= 50
+                  ? 'border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/25 text-rose-900 dark:text-rose-200'
+                  : prob >= 25
+                    ? 'border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/25 text-amber-900 dark:text-amber-200'
+                    : 'border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-700 dark:text-slate-300';
+              const barCls =
+                prob >= 50
+                  ? 'bg-rose-600 dark:bg-rose-500'
+                  : prob >= 25
+                    ? 'bg-amber-500 dark:bg-amber-400'
+                    : 'bg-slate-400 dark:bg-slate-500';
+              return (
+                <div
+                  data-step-exam-stats="true"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"
+                >
+                  <div className={`rounded border px-3 py-2 space-y-1.5 ${toneCls}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold">احتمال النهائي</span>
+                      <div className="flex items-center gap-1.5 tabular-nums">
+                        <span dir="ltr" className="font-mono text-sm font-extrabold">
+                          {prob}%
+                        </span>
+                        <span className="text-[11px] font-bold opacity-85">
+                          ({es.distinctFinals}/{es.chapterFinals} نهائي)
+                        </span>
+                      </div>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                      <div className={`h-full ${barCls}`} style={{ width: `${prob}%` }} />
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold tabular-nums opacity-90">
+                      {es.recentChapterFinals > 0 && (
+                        <span>
+                          حديث {es.recentFinalsCount}/{es.recentChapterFinals}
+                        </span>
+                      )}
+                      {prob === 0 && es.skillFinalProbabilityPct >= 30 && (
+                        <span className="px-1.5 py-0.5 rounded border border-current/25">
+                          المهارة {activeStep.skillId}: {es.skillFinalProbabilityPct}% نهائي
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] px-3 py-2 space-y-1.5 text-slate-700 dark:text-slate-300">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold text-slate-900 dark:text-slate-100">التكرار</span>
+                      <span className="font-bold tabular-nums">
+                        {es.totalQuestions} سؤال · {es.allExamsCount}/{es.totalExams} اختبار ({es.allExamsRatePct}%)
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold tabular-nums">
+                      {es.finalQuestions > 0 && (
+                        <span className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920]">
+                          نهائي {es.finalQuestions}
+                        </span>
+                      )}
+                      {es.mid1Questions > 0 && (
+                        <span className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920]">
+                          نصفي1 {es.mid1Questions}
+                        </span>
+                      )}
+                      {es.mid2Questions > 0 && (
+                        <span className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920]">
+                          نصفي2 {es.mid2Questions}
+                        </span>
+                      )}
+                      {es.totalQuestions === 0 && (
+                        <span className="text-slate-500 dark:text-slate-400">0 سؤال</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             <ul className="space-y-2 text-sm leading-7 text-slate-800 dark:text-slate-200 list-disc list-inside">
               {activeStep.pointsAr.map((pt, idx) => (

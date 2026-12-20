@@ -116,10 +116,14 @@ export interface SkillInfo {
   formulas: string[];
   foundation?: SkillFoundation;
   allCount: number;
+  allExamsCount?: number;
+  allExamsRatePct?: number;
   mid1Count: number;
   mid2Count: number;
   finalCount: number;
   distinctFinals: number;
+  chapterFinals?: number;
+  finalProbabilityPct?: number;
   recentFinalCount: number;
   distinctRecentFinals: number;
   recentMid1Count: number;
@@ -315,6 +319,35 @@ export interface ChapterExamNight {
   suggestedProblems: number[];
 }
 
+export interface StepExamStats {
+  totalQuestions: number;
+  allExamsCount: number;
+  totalExams: number;
+  allExamsRatePct: number;
+  mid1Questions: number;
+  mid2Questions: number;
+  finalQuestions: number;
+  distinctFinals: number;
+  chapterFinals: number;
+  totalFinals: number;
+  finalProbabilityPct: number;
+  recentFinalsCount: number;
+  recentChapterFinals: number;
+  skillFinalProbabilityPct: number;
+}
+
+export interface ChapterLessonExamStats {
+  totalQuestions: number;
+  allExamsCount: number;
+  totalExams: number;
+  allExamsRatePct: number;
+  finalQuestions: number;
+  distinctFinals: number;
+  chapterFinals: number;
+  finalProbabilityPct: number;
+  avgFinalQuestions: number;
+}
+
 export interface LessonStep {
   id: string;
   order: number;
@@ -330,6 +363,7 @@ export interface LessonStep {
   miniExample?: LessonMiniExample;
   quickChecks: QuickCheckItem[];
   linkedQuestionIds: string[];
+  examStats?: StepExamStats;
 }
 
 export interface ChapterLesson {
@@ -339,6 +373,7 @@ export interface ChapterLesson {
   sections: string;
   sourceSlides: string;
   steps: LessonStep[];
+  examStats?: ChapterLessonExamStats;
 }
 
 export interface LessonsDataset {
@@ -347,6 +382,8 @@ export interface LessonsDataset {
     totalSteps: number;
     totalQuickChecks: number;
     coordinatorQuickChecks: number;
+    totalExams?: number;
+    totalFinals?: number;
   };
   chapters: ChapterLesson[];
   examNight?: Record<string, ChapterExamNight>;

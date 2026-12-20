@@ -3,7 +3,9 @@
     "totalChapters": 10,
     "totalSteps": 97,
     "totalQuickChecks": 87,
-    "coordinatorQuickChecks": 47
+    "coordinatorQuickChecks": 47,
+    "totalExams": 58,
+    "totalFinals": 18
   },
   "chapters": [
     {
@@ -59,7 +61,23 @@
           "quickChecks": [],
           "linkedQuestionIds": [
             "mid1_43-1_q1"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 1,
+            "allExamsCount": 1,
+            "totalExams": 58,
+            "allExamsRatePct": 2,
+            "mid1Questions": 1,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 39
+          }
         },
         {
           "id": "ch1_s2",
@@ -111,7 +129,23 @@
             "answerAr": "$5.0 \\times 10^{-3}\\ \\text{s}$ و $0.020\\ \\text{m}$."
           },
           "quickChecks": [],
-          "linkedQuestionIds": []
+          "linkedQuestionIds": [],
+          "examStats": {
+            "totalQuestions": 0,
+            "allExamsCount": 0,
+            "totalExams": 58,
+            "allExamsRatePct": 0,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 39
+          }
         },
         {
           "id": "ch1_s3",
@@ -180,7 +214,23 @@
           "linkedQuestionIds": [
             "mid1_47-1_q1",
             "mid1_47-2-mid1_q1"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 20,
+            "allExamsCount": 19,
+            "totalExams": 58,
+            "allExamsRatePct": 33,
+            "mid1Questions": 14,
+            "mid2Questions": 0,
+            "finalQuestions": 6,
+            "distinctFinals": 6,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 33,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 39
+          }
         },
         {
           "id": "ch1_s4",
@@ -222,7 +272,23 @@
           "linkedQuestionIds": [
             "mid1_45-2_q1",
             "mid1_46-1_q1"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 5,
+            "allExamsCount": 5,
+            "totalExams": 58,
+            "allExamsRatePct": 9,
+            "mid1Questions": 4,
+            "mid2Questions": 0,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 39
+          }
         },
         {
           "id": "ch1_s5",
@@ -292,9 +358,36 @@
           ],
           "linkedQuestionIds": [
             "mid1_40-1_q11"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 1,
+            "allExamsCount": 1,
+            "totalExams": 58,
+            "allExamsRatePct": 2,
+            "mid1Questions": 1,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 0
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 27,
+        "allExamsCount": 26,
+        "totalExams": 58,
+        "allExamsRatePct": 45,
+        "finalQuestions": 7,
+        "distinctFinals": 7,
+        "chapterFinals": 18,
+        "finalProbabilityPct": 39,
+        "avgFinalQuestions": 0.4
+      }
     },
     {
       "chapterId": "ch2",
@@ -343,7 +436,23 @@
           "quickChecks": [],
           "linkedQuestionIds": [
             "mid1_43-1_q2"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 2,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 39
+          }
         },
         {
           "id": "ch2_s2",
@@ -412,7 +521,23 @@
           "linkedQuestionIds": [
             "mid1_46-1_q5",
             "mid1_46-1_q2"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 19,
+            "allExamsCount": 16,
+            "totalExams": 58,
+            "allExamsRatePct": 28,
+            "mid1Questions": 11,
+            "mid2Questions": 0,
+            "finalQuestions": 8,
+            "distinctFinals": 7,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 39,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 39
+          }
         },
         {
           "id": "ch2_s3",
@@ -453,7 +578,23 @@
           "linkedQuestionIds": [
             "mid1_45-2_q4",
             "mid1_44-3_q4"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 4,
+            "allExamsCount": 4,
+            "totalExams": 58,
+            "allExamsRatePct": 7,
+            "mid1Questions": 3,
+            "mid2Questions": 0,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 11
+          }
         },
         {
           "id": "ch2_s4",
@@ -541,7 +682,23 @@
           "linkedQuestionIds": [
             "mid1_47-1_q2",
             "mid1_45-2_q3"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 7,
+            "allExamsCount": 7,
+            "totalExams": 58,
+            "allExamsRatePct": 12,
+            "mid1Questions": 7,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 11
+          }
         },
         {
           "id": "ch2_s5",
@@ -603,7 +760,23 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q2"
           ],
-          "miniLab": "kinematics"
+          "miniLab": "kinematics",
+          "examStats": {
+            "totalQuestions": 4,
+            "allExamsCount": 4,
+            "totalExams": 58,
+            "allExamsRatePct": 7,
+            "mid1Questions": 3,
+            "mid2Questions": 0,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 11
+          }
         },
         {
           "id": "ch2_s6",
@@ -679,7 +852,23 @@
           "linkedQuestionIds": [
             "mid1_47-1_q3",
             "mid1_45-1_q2"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 39,
+            "allExamsCount": 26,
+            "totalExams": 58,
+            "allExamsRatePct": 45,
+            "mid1Questions": 24,
+            "mid2Questions": 0,
+            "finalQuestions": 15,
+            "distinctFinals": 10,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 56,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 72
+          }
         },
         {
           "id": "ch2_s7",
@@ -720,7 +909,23 @@
           "linkedQuestionIds": [
             "mid1_46-2_q4",
             "mid1_46-1_q4"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 13,
+            "allExamsCount": 12,
+            "totalExams": 58,
+            "allExamsRatePct": 21,
+            "mid1Questions": 11,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 11,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 72
+          }
         },
         {
           "id": "ch2_s8",
@@ -762,7 +967,23 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q3",
             "mid1_45-2_q5"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 6,
+            "allExamsCount": 6,
+            "totalExams": 58,
+            "allExamsRatePct": 10,
+            "mid1Questions": 5,
+            "mid2Questions": 0,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 72
+          }
         },
         {
           "id": "ch2_s9a",
@@ -864,7 +1085,23 @@
           "linkedQuestionIds": [
             "mid1_47-1_q4",
             "final_43-2_q5"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 8,
+            "allExamsCount": 6,
+            "totalExams": 58,
+            "allExamsRatePct": 10,
+            "mid1Questions": 6,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 11,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch2_s9b",
@@ -934,7 +1171,23 @@
           "linkedQuestionIds": [
             "mid1_46-2_q5",
             "final_43-1_q2"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 29,
+            "allExamsCount": 20,
+            "totalExams": 58,
+            "allExamsRatePct": 34,
+            "mid1Questions": 20,
+            "mid2Questions": 0,
+            "finalQuestions": 9,
+            "distinctFinals": 6,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 33,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch2_s10",
@@ -975,9 +1228,36 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q4",
             "mid1_47-1_q7"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 27,
+            "allExamsCount": 23,
+            "totalExams": 58,
+            "allExamsRatePct": 40,
+            "mid1Questions": 18,
+            "mid2Questions": 0,
+            "finalQuestions": 9,
+            "distinctFinals": 9,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 50,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 158,
+        "allExamsCount": 41,
+        "totalExams": 58,
+        "allExamsRatePct": 71,
+        "finalQuestions": 48,
+        "distinctFinals": 18,
+        "chapterFinals": 18,
+        "finalProbabilityPct": 100,
+        "avgFinalQuestions": 2.7
+      }
     },
     {
       "chapterId": "ch3",
@@ -1037,7 +1317,23 @@
             "answerAr": "$(r, \\theta) = (4.30\\,\\text{m},\\,216^\\circ)$"
           },
           "quickChecks": [],
-          "linkedQuestionIds": []
+          "linkedQuestionIds": [],
+          "examStats": {
+            "totalQuestions": 0,
+            "allExamsCount": 0,
+            "totalExams": 58,
+            "allExamsRatePct": 0,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 0
+          }
         },
         {
           "id": "ch3_s2",
@@ -1105,7 +1401,23 @@
           ],
           "linkedQuestionIds": [
             "mid1_40-1_q12"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 4,
+            "allExamsCount": 4,
+            "totalExams": 58,
+            "allExamsRatePct": 7,
+            "mid1Questions": 4,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 0
+          }
         },
         {
           "id": "ch3_s3",
@@ -1191,7 +1503,23 @@
           "linkedQuestionIds": [
             "mid1_45-1_q10",
             "mid1_40-1_q7"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 2,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 0
+          }
         },
         {
           "id": "ch3_s4",
@@ -1261,7 +1589,23 @@
           "linkedQuestionIds": [
             "mid1_40-2_q8",
             "mid1_38-1_q11"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 3,
+            "allExamsCount": 3,
+            "totalExams": 58,
+            "allExamsRatePct": 5,
+            "mid1Questions": 3,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 0
+          }
         },
         {
           "id": "ch3_s5",
@@ -1349,7 +1693,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q3",
             "mid1_47-2-mid1_q7"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 16,
+            "allExamsCount": 14,
+            "totalExams": 58,
+            "allExamsRatePct": 24,
+            "mid1Questions": 12,
+            "mid2Questions": 0,
+            "finalQuestions": 4,
+            "distinctFinals": 4,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 22,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch3_s6",
@@ -1442,7 +1802,23 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q8",
             "mid1_46-2_q8"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 53,
+            "allExamsCount": 34,
+            "totalExams": 58,
+            "allExamsRatePct": 59,
+            "mid1Questions": 37,
+            "mid2Questions": 0,
+            "finalQuestions": 16,
+            "distinctFinals": 12,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 67,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch3_s7",
@@ -1485,9 +1861,36 @@
           "linkedQuestionIds": [
             "mid1_46-2_q9",
             "final_46-1_q3"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 8,
+            "allExamsCount": 8,
+            "totalExams": 58,
+            "allExamsRatePct": 14,
+            "mid1Questions": 6,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 11,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 86,
+        "allExamsCount": 38,
+        "totalExams": 58,
+        "allExamsRatePct": 66,
+        "finalQuestions": 22,
+        "distinctFinals": 15,
+        "chapterFinals": 18,
+        "finalProbabilityPct": 83,
+        "avgFinalQuestions": 1.2
+      }
     },
     {
       "chapterId": "ch4",
@@ -1543,7 +1946,23 @@
           "linkedQuestionIds": [
             "mid1_47-1_q11",
             "final_47-2-final-103_q6"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 7,
+            "allExamsCount": 7,
+            "totalExams": 58,
+            "allExamsRatePct": 12,
+            "mid1Questions": 5,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 11,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
+          }
         },
         {
           "id": "ch4_s2",
@@ -1636,7 +2055,23 @@
           "linkedQuestionIds": [
             "mid1_45-2_q12",
             "mid1_45-1_q11"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 2,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
+          }
         },
         {
           "id": "ch4_s3",
@@ -1679,7 +2114,23 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q9",
             "final_47-1_q4"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 26,
+            "allExamsCount": 25,
+            "totalExams": 58,
+            "allExamsRatePct": 43,
+            "mid1Questions": 16,
+            "mid2Questions": 0,
+            "finalQuestions": 10,
+            "distinctFinals": 10,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 56,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
+          }
         },
         {
           "id": "ch4_s4a",
@@ -1744,7 +2195,23 @@
           "linkedQuestionIds": [
             "final_47-1_q6",
             "final_42-1_q6"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 3,
+            "allExamsCount": 3,
+            "totalExams": 58,
+            "allExamsRatePct": 5,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch4_s4b",
@@ -1833,7 +2300,23 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q10",
             "final_43-1_q9"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 10,
+            "allExamsCount": 10,
+            "totalExams": 58,
+            "allExamsRatePct": 17,
+            "mid1Questions": 7,
+            "mid2Questions": 0,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch4_s5",
@@ -1906,7 +2389,23 @@
             "final_47-2-final-103_q4",
             "final_47-1_q5"
           ],
-          "miniLab": "projectile"
+          "miniLab": "projectile",
+          "examStats": {
+            "totalQuestions": 36,
+            "allExamsCount": 27,
+            "totalExams": 58,
+            "allExamsRatePct": 47,
+            "mid1Questions": 20,
+            "mid2Questions": 0,
+            "finalQuestions": 16,
+            "distinctFinals": 13,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 72,
+            "recentFinalsCount": 7,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch4_s6",
@@ -1949,7 +2448,23 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q12",
             "mid1_47-1_q13"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 28,
+            "allExamsCount": 26,
+            "totalExams": 58,
+            "allExamsRatePct": 45,
+            "mid1Questions": 19,
+            "mid2Questions": 0,
+            "finalQuestions": 9,
+            "distinctFinals": 9,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 50,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch4_s7",
@@ -2020,7 +2535,23 @@
           "linkedQuestionIds": [
             "mid2_47-2-mid2-103_q1",
             "final_45-1_q4"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 18,
+            "allExamsCount": 15,
+            "totalExams": 58,
+            "allExamsRatePct": 26,
+            "mid1Questions": 12,
+            "mid2Questions": 2,
+            "finalQuestions": 4,
+            "distinctFinals": 4,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 22,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 39
+          }
         },
         {
           "id": "ch4_s8",
@@ -2093,7 +2624,23 @@
           "linkedQuestionIds": [
             "mid1_47-1_q15",
             "mid1_46-2_q14"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 18,
+            "allExamsCount": 15,
+            "totalExams": 58,
+            "allExamsRatePct": 26,
+            "mid1Questions": 12,
+            "mid2Questions": 1,
+            "finalQuestions": 5,
+            "distinctFinals": 5,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 28,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 39
+          }
         },
         {
           "id": "ch4_s9",
@@ -2196,7 +2743,23 @@
           "linkedQuestionIds": [
             "mid1_47-1_q14",
             "mid1_46-2_q15"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 15,
+            "allExamsCount": 13,
+            "totalExams": 58,
+            "allExamsRatePct": 22,
+            "mid1Questions": 13,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 6
+          }
         },
         {
           "id": "ch4_s10",
@@ -2239,9 +2802,36 @@
           "linkedQuestionIds": [
             "mid1_46-1_q14",
             "mid1_45-1_q14"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 4,
+            "allExamsCount": 4,
+            "totalExams": 58,
+            "allExamsRatePct": 7,
+            "mid1Questions": 4,
+            "mid2Questions": 0,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 6
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 167,
+        "allExamsCount": 43,
+        "totalExams": 58,
+        "allExamsRatePct": 74,
+        "finalQuestions": 54,
+        "distinctFinals": 18,
+        "chapterFinals": 18,
+        "finalProbabilityPct": 100,
+        "avgFinalQuestions": 3.0
+      }
     },
     {
       "chapterId": "ch5",
@@ -2290,7 +2880,23 @@
           "linkedQuestionIds": [
             "mid2_45-2_q2",
             "mid2_45-1_q2"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 2,
+            "finalQuestions": 0,
+            "distinctFinals": 0,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 0,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch5_s2",
@@ -2359,6 +2965,22 @@
               "إذن $\\vec{F}_1 + \\vec{F}_2 = 0 \\implies \\vec{F}_2 = -\\vec{F}_1 = -12\\,\\hat{\\mathbf{i}}\\text{ N}$."
             ],
             "answerAr": "$F_2 = 12\\,\\text{N}$ باتجاه $-x$."
+          },
+          "examStats": {
+            "totalQuestions": 4,
+            "allExamsCount": 4,
+            "totalExams": 58,
+            "allExamsRatePct": 7,
+            "mid1Questions": 0,
+            "mid2Questions": 1,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
           }
         },
         {
@@ -2401,7 +3023,23 @@
           "linkedQuestionIds": [
             "mid1_44-1_q15",
             "mid1_44-1_q17"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 5,
+            "allExamsCount": 4,
+            "totalExams": 58,
+            "allExamsRatePct": 7,
+            "mid1Questions": 2,
+            "mid2Questions": 1,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 11,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch5_s4a",
@@ -2492,7 +3130,23 @@
           "linkedQuestionIds": [
             "mid2_47-1_q1",
             "final_43-1_q11"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 21,
+            "allExamsCount": 16,
+            "totalExams": 58,
+            "allExamsRatePct": 28,
+            "mid1Questions": 3,
+            "mid2Questions": 4,
+            "finalQuestions": 14,
+            "distinctFinals": 10,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 56,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch5_s4b",
@@ -2564,7 +3218,23 @@
           "linkedQuestionIds": [
             "final_47-1_q7",
             "final_42-1_q10"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 6,
+            "allExamsCount": 5,
+            "totalExams": 58,
+            "allExamsRatePct": 9,
+            "mid1Questions": 1,
+            "mid2Questions": 2,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch5_s5",
@@ -2651,6 +3321,22 @@
               "الوزن على الأرض: $F_{g,E} = 6.0 \\times 9.80 = 58.8\\,\\text{N}$، وعلى القمر: $F_{g,M} = 6.0 \\times 1.62 = 9.72\\,\\text{N}$."
             ],
             "answerAr": "الكتلة $6.0\\,\\text{kg}$، الوزن على الأرض $58.8\\,\\text{N}$ وعلى القمر $9.72\\,\\text{N}$."
+          },
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 1,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
           }
         },
         {
@@ -2737,7 +3423,23 @@
           "linkedQuestionIds": [
             "final_46-1_q7",
             "final_43-2_q15"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 11,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch5_s6b",
@@ -2819,7 +3521,23 @@
           ],
           "linkedQuestionIds": [
             "final_43-2_q12"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 1,
+            "allExamsCount": 1,
+            "totalExams": 58,
+            "allExamsRatePct": 2,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 83
+          }
         },
         {
           "id": "ch5_s7",
@@ -2862,7 +3580,23 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q15",
             "mid2_47-1_q2"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 9,
+            "allExamsCount": 9,
+            "totalExams": 58,
+            "allExamsRatePct": 16,
+            "mid1Questions": 1,
+            "mid2Questions": 4,
+            "finalQuestions": 4,
+            "distinctFinals": 4,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 22,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 22
+          }
         },
         {
           "id": "ch5_s8",
@@ -2905,7 +3639,23 @@
           "linkedQuestionIds": [
             "mid1_47-2-mid1_q13",
             "mid2_45-1_q3"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 17,
+            "allExamsCount": 15,
+            "totalExams": 58,
+            "allExamsRatePct": 26,
+            "mid1Questions": 5,
+            "mid2Questions": 9,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 17
+          }
         },
         {
           "id": "ch5_s9",
@@ -2948,6 +3698,22 @@
               "بعزل الكتلة الثانية $m_2$: $P_{12} = m_2 a = (4.0)(3.0) = 12\\,\\text{N}$."
             ],
             "answerAr": "$a = 3.0\\,\\text{m/s}^2$ و$P_{12} = 12\\,\\text{N}$."
+          },
+          "examStats": {
+            "totalQuestions": 12,
+            "allExamsCount": 10,
+            "totalExams": 58,
+            "allExamsRatePct": 17,
+            "mid1Questions": 3,
+            "mid2Questions": 5,
+            "finalQuestions": 4,
+            "distinctFinals": 4,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 22,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 61
           }
         },
         {
@@ -2991,7 +3757,23 @@
           "linkedQuestionIds": [
             "mid2_47-1_q3",
             "mid2_46-2_q4"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 26,
+            "allExamsCount": 22,
+            "totalExams": 58,
+            "allExamsRatePct": 38,
+            "mid1Questions": 3,
+            "mid2Questions": 12,
+            "finalQuestions": 11,
+            "distinctFinals": 10,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 56,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 61
+          }
         },
         {
           "id": "ch5_s11a",
@@ -3083,7 +3865,23 @@
           "linkedQuestionIds": [
             "mid2_45-2_q4",
             "final_42-1_q13"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 9,
+            "allExamsCount": 8,
+            "totalExams": 58,
+            "allExamsRatePct": 14,
+            "mid1Questions": 3,
+            "mid2Questions": 3,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         },
         {
           "id": "ch5_s11b",
@@ -3174,7 +3972,23 @@
           "linkedQuestionIds": [
             "final_47-1_q9",
             "final_43-2_q13"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 23,
+            "allExamsCount": 18,
+            "totalExams": 58,
+            "allExamsRatePct": 31,
+            "mid1Questions": 0,
+            "mid2Questions": 13,
+            "finalQuestions": 10,
+            "distinctFinals": 9,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 50,
+            "recentFinalsCount": 5,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         },
         {
           "id": "ch5_s12",
@@ -3217,9 +4031,36 @@
             "mid1_47-2-mid1_q14",
             "mid2_47-1_q4"
           ],
-          "miniLab": "incline"
+          "miniLab": "incline",
+          "examStats": {
+            "totalQuestions": 21,
+            "allExamsCount": 18,
+            "totalExams": 58,
+            "allExamsRatePct": 31,
+            "mid1Questions": 5,
+            "mid2Questions": 9,
+            "finalQuestions": 7,
+            "distinctFinals": 6,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 33,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 160,
+        "allExamsCount": 37,
+        "totalExams": 58,
+        "allExamsRatePct": 64,
+        "finalQuestions": 68,
+        "distinctFinals": 18,
+        "chapterFinals": 18,
+        "finalProbabilityPct": 100,
+        "avgFinalQuestions": 3.8
+      }
     },
     {
       "chapterId": "ch6",
@@ -3332,6 +4173,22 @@
               "القوة المركزية المحصلة: $\\sum F = m a_c = (2.0)(32) = 64\\,\\text{N}$ نحو المركز."
             ],
             "answerAr": "$a_c = 32\\,\\text{m/s}^2$ و$\\sum F = 64\\,\\text{N}$ نحو المركز."
+          },
+          "examStats": {
+            "totalQuestions": 8,
+            "allExamsCount": 7,
+            "totalExams": 58,
+            "allExamsRatePct": 12,
+            "mid1Questions": 1,
+            "mid2Questions": 6,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
           }
         },
         {
@@ -3373,7 +4230,23 @@
           "linkedQuestionIds": [
             "mid2_47-2-mid2-103_q4",
             "mid2_46-2_q8"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 6,
+            "allExamsCount": 6,
+            "totalExams": 58,
+            "allExamsRatePct": 10,
+            "mid1Questions": 0,
+            "mid2Questions": 3,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
+          }
         },
         {
           "id": "ch6_s3",
@@ -3415,6 +4288,22 @@
               "من $v = \\sqrt{r g \\tan\\theta} = \\sqrt{(0.50)(9.80)\\tan 30^\\circ} = \\sqrt{2.83} \\approx 1.68\\,\\text{m/s}$."
             ],
             "answerAr": "$v \\approx 1.68\\,\\text{m/s}$."
+          },
+          "examStats": {
+            "totalQuestions": 5,
+            "allExamsCount": 5,
+            "totalExams": 58,
+            "allExamsRatePct": 9,
+            "mid1Questions": 1,
+            "mid2Questions": 3,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
           }
         },
         {
@@ -3458,7 +4347,23 @@
           "linkedQuestionIds": [
             "mid2_46-2_q9",
             "mid2_47-1_q5"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 17,
+            "allExamsCount": 15,
+            "totalExams": 58,
+            "allExamsRatePct": 26,
+            "mid1Questions": 0,
+            "mid2Questions": 11,
+            "finalQuestions": 6,
+            "distinctFinals": 5,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 28,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
+          }
         },
         {
           "id": "ch6_s5",
@@ -3501,7 +4406,23 @@
           "linkedQuestionIds": [
             "mid2_47-2-mid2-103_q2",
             "final_47-1_q10"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 13,
+            "allExamsCount": 11,
+            "totalExams": 58,
+            "allExamsRatePct": 19,
+            "mid1Questions": 1,
+            "mid2Questions": 9,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
+          }
         },
         {
           "id": "ch6_s6",
@@ -3551,9 +4472,36 @@
           "linkedQuestionIds": [
             "final_43-2_q16",
             "final_43-1_q14"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 14,
+            "allExamsCount": 14,
+            "totalExams": 58,
+            "allExamsRatePct": 24,
+            "mid1Questions": 0,
+            "mid2Questions": 5,
+            "finalQuestions": 9,
+            "distinctFinals": 9,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 50,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 50
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 63,
+        "allExamsCount": 35,
+        "totalExams": 58,
+        "allExamsRatePct": 60,
+        "finalQuestions": 23,
+        "distinctFinals": 17,
+        "chapterFinals": 18,
+        "finalProbabilityPct": 94,
+        "avgFinalQuestions": 1.3
+      }
     },
     {
       "chapterId": "ch7",
@@ -3616,7 +4564,23 @@
           "linkedQuestionIds": [
             "mid2_46-2_q10",
             "final_43-2_q20"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 10,
+            "allExamsCount": 9,
+            "totalExams": 58,
+            "allExamsRatePct": 16,
+            "mid1Questions": 0,
+            "mid2Questions": 4,
+            "finalQuestions": 6,
+            "distinctFinals": 6,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 33,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
+          }
         },
         {
           "id": "ch7_s2",
@@ -3718,6 +4682,22 @@
               "عند $120^\\circ$: $W = 50(4.0)\\cos 120^\\circ = -100\\,\\text{J}$ (سالب)."
             ],
             "answerAr": "$+200\\,\\text{J}$، $0\\,\\text{J}$، $-100\\,\\text{J}$ على الترتيب."
+          },
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 1,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
           }
         },
         {
@@ -3813,7 +4793,23 @@
           "linkedQuestionIds": [
             "mid2_46-1_q8",
             "mid2_47-2-mid2-103_q7"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 26,
+            "allExamsCount": 22,
+            "totalExams": 58,
+            "allExamsRatePct": 38,
+            "mid1Questions": 0,
+            "mid2Questions": 16,
+            "finalQuestions": 10,
+            "distinctFinals": 10,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 56,
+            "recentFinalsCount": 6,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 67
+          }
         },
         {
           "id": "ch7_s4",
@@ -3856,7 +4852,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q13",
             "mid2_47-2-mid2-103_q6"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 14,
+            "allExamsCount": 14,
+            "totalExams": 58,
+            "allExamsRatePct": 24,
+            "mid1Questions": 0,
+            "mid2Questions": 5,
+            "finalQuestions": 9,
+            "distinctFinals": 9,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 50,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 61
+          }
         },
         {
           "id": "ch7_s5",
@@ -3936,7 +4948,23 @@
           "linkedQuestionIds": [
             "mid2_46-2_q12",
             "mid2_46-1_q12"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 15,
+            "allExamsCount": 13,
+            "totalExams": 58,
+            "allExamsRatePct": 22,
+            "mid1Questions": 0,
+            "mid2Questions": 12,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 17,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 61
+          }
         },
         {
           "id": "ch7_s6",
@@ -4014,7 +5042,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q11",
             "mid2_46-2_q11"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 15,
+            "allExamsCount": 14,
+            "totalExams": 58,
+            "allExamsRatePct": 24,
+            "mid1Questions": 0,
+            "mid2Questions": 6,
+            "finalQuestions": 9,
+            "distinctFinals": 9,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 50,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         },
         {
           "id": "ch7_s7a",
@@ -4104,7 +5148,23 @@
           "linkedQuestionIds": [
             "mid2_45-2_q11",
             "final_42-1_q20"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 1,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         },
         {
           "id": "ch7_s7b",
@@ -4190,7 +5250,23 @@
           "linkedQuestionIds": [
             "final_43-1_q16",
             "final_42-1_q18"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 11,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         },
         {
           "id": "ch7_s8",
@@ -4259,7 +5335,23 @@
           "linkedQuestionIds": [
             "mid2_46-1_q9",
             "mid2_45-1_q10"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 21,
+            "allExamsCount": 17,
+            "totalExams": 58,
+            "allExamsRatePct": 29,
+            "mid1Questions": 0,
+            "mid2Questions": 15,
+            "finalQuestions": 6,
+            "distinctFinals": 5,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 28,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         },
         {
           "id": "ch7_s9",
@@ -4337,7 +5429,23 @@
           "linkedQuestionIds": [
             "mid2_47-2-mid2-103_q8",
             "mid2_45-2_q15"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 22,
+            "allExamsCount": 22,
+            "totalExams": 58,
+            "allExamsRatePct": 38,
+            "mid1Questions": 0,
+            "mid2Questions": 12,
+            "finalQuestions": 10,
+            "distinctFinals": 10,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 56,
+            "recentFinalsCount": 5,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         },
         {
           "id": "ch7_s10",
@@ -4384,9 +5492,36 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q16",
             "mid2_47-1_q10"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 9,
+            "allExamsCount": 9,
+            "totalExams": 58,
+            "allExamsRatePct": 16,
+            "mid1Questions": 0,
+            "mid2Questions": 5,
+            "finalQuestions": 4,
+            "distinctFinals": 4,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 22,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 78
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 138,
+        "allExamsCount": 35,
+        "totalExams": 58,
+        "allExamsRatePct": 60,
+        "finalQuestions": 61,
+        "distinctFinals": 18,
+        "chapterFinals": 18,
+        "finalProbabilityPct": 100,
+        "avgFinalQuestions": 3.4
+      }
     },
     {
       "chapterId": "ch8",
@@ -4459,7 +5594,23 @@
           "linkedQuestionIds": [
             "mid2_47-2-mid2-103_q12",
             "final_43-1_q21"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 7,
+            "allExamsCount": 7,
+            "totalExams": 58,
+            "allExamsRatePct": 12,
+            "mid1Questions": 0,
+            "mid2Questions": 2,
+            "finalQuestions": 5,
+            "distinctFinals": 5,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 28,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch8_s1b",
@@ -4545,7 +5696,23 @@
           "linkedQuestionIds": [
             "final_45-1_q14",
             "final_43-1_q20"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 11,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch8_s2",
@@ -4643,7 +5810,23 @@
           "linkedQuestionIds": [
             "mid2_47-2-mid2-103_q11",
             "final_45-1_q15"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 28,
+            "allExamsCount": 20,
+            "totalExams": 58,
+            "allExamsRatePct": 34,
+            "mid1Questions": 0,
+            "mid2Questions": 15,
+            "finalQuestions": 13,
+            "distinctFinals": 10,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 56,
+            "recentFinalsCount": 5,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch8_s3",
@@ -4718,7 +5901,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q14",
             "mid2_47-2-mid2-103_q10"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 6,
+            "allExamsCount": 6,
+            "totalExams": 58,
+            "allExamsRatePct": 10,
+            "mid1Questions": 0,
+            "mid2Questions": 2,
+            "finalQuestions": 4,
+            "distinctFinals": 4,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 22,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch8_s4",
@@ -4815,7 +6014,23 @@
           "linkedQuestionIds": [
             "mid2_47-1_q12",
             "mid2_45-1_q12"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 25,
+            "allExamsCount": 19,
+            "totalExams": 58,
+            "allExamsRatePct": 33,
+            "mid1Questions": 0,
+            "mid2Questions": 9,
+            "finalQuestions": 16,
+            "distinctFinals": 11,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 61,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch8_s5",
@@ -4857,6 +6072,22 @@
               "التحقق: $W_{\\text{up}} = -mgh = -78.4\\,\\text{J}$ و$W_{\\text{down}} = +mgh = +78.4\\,\\text{J} \\implies W_{\\text{total}} = 0$."
             ],
             "answerAr": "$W_{\\text{total}} = 0\\,\\text{J}$."
+          },
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 1,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 72
           }
         },
         {
@@ -4952,7 +6183,23 @@
           "linkedQuestionIds": [
             "mid2_47-2-mid2-103_q14",
             "final_46-1_q15"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 16,
+            "allExamsCount": 13,
+            "totalExams": 58,
+            "allExamsRatePct": 22,
+            "mid1Questions": 0,
+            "mid2Questions": 11,
+            "finalQuestions": 5,
+            "distinctFinals": 4,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 22,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 72
+          }
         },
         {
           "id": "ch8_s7",
@@ -4993,7 +6240,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q15",
             "mid2_47-1_q15"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 17,
+            "allExamsCount": 14,
+            "totalExams": 58,
+            "allExamsRatePct": 24,
+            "mid1Questions": 0,
+            "mid2Questions": 7,
+            "finalQuestions": 10,
+            "distinctFinals": 9,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 50,
+            "recentFinalsCount": 4,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 72
+          }
         },
         {
           "id": "ch8_s8",
@@ -5061,9 +6324,36 @@
           "linkedQuestionIds": [
             "mid2_47-1_q13",
             "final_46-1_q16"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 6,
+            "allExamsCount": 6,
+            "totalExams": 58,
+            "allExamsRatePct": 10,
+            "mid1Questions": 0,
+            "mid2Questions": 2,
+            "finalQuestions": 4,
+            "distinctFinals": 4,
+            "chapterFinals": 18,
+            "totalFinals": 18,
+            "finalProbabilityPct": 22,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 8,
+            "skillFinalProbabilityPct": 22
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 109,
+        "allExamsCount": 33,
+        "totalExams": 58,
+        "allExamsRatePct": 57,
+        "finalQuestions": 60,
+        "distinctFinals": 18,
+        "chapterFinals": 18,
+        "finalProbabilityPct": 100,
+        "avgFinalQuestions": 3.3
+      }
     },
     {
       "chapterId": "ch9",
@@ -5177,7 +6467,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q17",
             "final_46-1_q17"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 15,
+            "allExamsCount": 10,
+            "totalExams": 58,
+            "allExamsRatePct": 17,
+            "mid1Questions": 0,
+            "mid2Questions": 3,
+            "finalQuestions": 12,
+            "distinctFinals": 8,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 47,
+            "recentFinalsCount": 5,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 82
+          }
         },
         {
           "id": "ch9_s2",
@@ -5272,7 +6578,23 @@
           "linkedQuestionIds": [
             "final_47-1_q17",
             "final_45-1_q20"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 5,
+            "allExamsCount": 5,
+            "totalExams": 58,
+            "allExamsRatePct": 9,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 5,
+            "distinctFinals": 5,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 29,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 82
+          }
         },
         {
           "id": "ch9_s3a",
@@ -5367,7 +6689,23 @@
           "linkedQuestionIds": [
             "final_47-1_q18",
             "final_43-1_q25"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 12,
+            "allExamsCount": 11,
+            "totalExams": 58,
+            "allExamsRatePct": 19,
+            "mid1Questions": 0,
+            "mid2Questions": 3,
+            "finalQuestions": 9,
+            "distinctFinals": 9,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 53,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 82
+          }
         },
         {
           "id": "ch9_s3b",
@@ -5435,7 +6773,23 @@
           "linkedQuestionIds": [
             "final_46-1_q19",
             "final_43-2_q24"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 6,
+            "allExamsCount": 6,
+            "totalExams": 58,
+            "allExamsRatePct": 10,
+            "mid1Questions": 0,
+            "mid2Questions": 1,
+            "finalQuestions": 5,
+            "distinctFinals": 5,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 29,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 82
+          }
         },
         {
           "id": "ch9_s4",
@@ -5476,7 +6830,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q19",
             "final_46-1_q18"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 5,
+            "allExamsCount": 4,
+            "totalExams": 58,
+            "allExamsRatePct": 7,
+            "mid1Questions": 0,
+            "mid2Questions": 1,
+            "finalQuestions": 4,
+            "distinctFinals": 3,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 18,
+            "recentFinalsCount": 3,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 71
+          }
         },
         {
           "id": "ch9_s5",
@@ -5545,7 +6915,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q21",
             "final_47-1_q20"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 17,
+            "allExamsCount": 15,
+            "totalExams": 58,
+            "allExamsRatePct": 26,
+            "mid1Questions": 0,
+            "mid2Questions": 3,
+            "finalQuestions": 14,
+            "distinctFinals": 12,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 71,
+            "recentFinalsCount": 6,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 71
+          }
         },
         {
           "id": "ch9_s6",
@@ -5589,7 +6975,23 @@
             "final_43-2_q26",
             "final_36-2_q21"
           ],
-          "miniLab": "collision"
+          "miniLab": "collision",
+          "examStats": {
+            "totalQuestions": 3,
+            "allExamsCount": 3,
+            "totalExams": 58,
+            "allExamsRatePct": 5,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 18,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 24
+          }
         },
         {
           "id": "ch9_s7",
@@ -5660,7 +7062,23 @@
           ],
           "linkedQuestionIds": [
             "final_42-1_q25"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 1,
+            "allExamsCount": 1,
+            "totalExams": 58,
+            "allExamsRatePct": 2,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 1,
+            "distinctFinals": 1,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 6,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 24
+          }
         },
         {
           "id": "ch9_s8",
@@ -5704,7 +7122,23 @@
           "linkedQuestionIds": [
             "final_46-1_q20",
             "final_45-1_q22"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 6,
+            "allExamsCount": 6,
+            "totalExams": 58,
+            "allExamsRatePct": 10,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 6,
+            "distinctFinals": 6,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 35,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 59
+          }
         },
         {
           "id": "ch9_s9",
@@ -5740,9 +7174,36 @@
           "linkedQuestionIds": [
             "final_47-1_q21",
             "final_42-1_q27"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 8,
+            "allExamsCount": 7,
+            "totalExams": 58,
+            "allExamsRatePct": 12,
+            "mid1Questions": 0,
+            "mid2Questions": 2,
+            "finalQuestions": 6,
+            "distinctFinals": 5,
+            "chapterFinals": 17,
+            "totalFinals": 18,
+            "finalProbabilityPct": 29,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 7,
+            "skillFinalProbabilityPct": 59
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 78,
+        "allExamsCount": 21,
+        "totalExams": 58,
+        "allExamsRatePct": 36,
+        "finalQuestions": 65,
+        "distinctFinals": 17,
+        "chapterFinals": 17,
+        "finalProbabilityPct": 100,
+        "avgFinalQuestions": 3.8
+      }
     },
     {
       "chapterId": "ch10",
@@ -5819,7 +7280,23 @@
           "linkedQuestionIds": [
             "final_45-1_q24",
             "final_46-1_q23"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 15,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch10_s2",
@@ -5909,7 +7386,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q23",
             "final_47-1_q26"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 3,
+            "allExamsCount": 3,
+            "totalExams": 58,
+            "allExamsRatePct": 5,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 23,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch10_s3",
@@ -5950,7 +7443,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q24",
             "final_47-1_q22"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 11,
+            "allExamsCount": 10,
+            "totalExams": 58,
+            "allExamsRatePct": 17,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 11,
+            "distinctFinals": 10,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 77,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch10_s4a",
@@ -6045,7 +7554,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q22",
             "final_40-2_q25"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 4,
+            "allExamsCount": 4,
+            "totalExams": 58,
+            "allExamsRatePct": 7,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 4,
+            "distinctFinals": 4,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 31,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch10_s4b",
@@ -6111,7 +7636,23 @@
           "linkedQuestionIds": [
             "final_46-1_q24",
             "final_45-1_q25"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 3,
+            "allExamsCount": 3,
+            "totalExams": 58,
+            "allExamsRatePct": 5,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 23,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 100
+          }
         },
         {
           "id": "ch10_s5",
@@ -6180,7 +7721,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q25",
             "final_45-1_q23"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 3,
+            "allExamsCount": 3,
+            "totalExams": 58,
+            "allExamsRatePct": 5,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 3,
+            "distinctFinals": 3,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 23,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 38
+          }
         },
         {
           "id": "ch10_s6",
@@ -6228,7 +7785,23 @@
           "linkedQuestionIds": [
             "final_36-1_q24",
             "final_40-1_q25"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 15,
+            "recentFinalsCount": 0,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 38
+          }
         },
         {
           "id": "ch10_s7",
@@ -6269,7 +7842,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q27",
             "final_45-1_q27"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 15,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 38
+          }
         },
         {
           "id": "ch10_s8",
@@ -6354,7 +7943,23 @@
           "linkedQuestionIds": [
             "final_46-1_q25",
             "final_46-1_q26"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 7,
+            "allExamsCount": 6,
+            "totalExams": 58,
+            "allExamsRatePct": 10,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 7,
+            "distinctFinals": 6,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 46,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 77
+          }
         },
         {
           "id": "ch10_s9",
@@ -6390,7 +7995,23 @@
           "linkedQuestionIds": [
             "final_47-1_q24",
             "final_47-1_q23"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 8,
+            "allExamsCount": 7,
+            "totalExams": 58,
+            "allExamsRatePct": 12,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 8,
+            "distinctFinals": 7,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 54,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 77
+          }
         },
         {
           "id": "ch10_s10",
@@ -6460,7 +8081,23 @@
           "linkedQuestionIds": [
             "final_47-2-final-103_q26",
             "final_46-1_q27"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 11,
+            "allExamsCount": 9,
+            "totalExams": 58,
+            "allExamsRatePct": 16,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 11,
+            "distinctFinals": 9,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 69,
+            "recentFinalsCount": 2,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 77
+          }
         },
         {
           "id": "ch10_s11",
@@ -6538,9 +8175,36 @@
           "linkedQuestionIds": [
             "final_45-1_q26",
             "final_39-2_q25"
-          ]
+          ],
+          "examStats": {
+            "totalQuestions": 2,
+            "allExamsCount": 2,
+            "totalExams": 58,
+            "allExamsRatePct": 3,
+            "mid1Questions": 0,
+            "mid2Questions": 0,
+            "finalQuestions": 2,
+            "distinctFinals": 2,
+            "chapterFinals": 13,
+            "totalFinals": 18,
+            "finalProbabilityPct": 15,
+            "recentFinalsCount": 1,
+            "recentChapterFinals": 4,
+            "skillFinalProbabilityPct": 77
+          }
         }
-      ]
+      ],
+      "examStats": {
+        "totalQuestions": 58,
+        "allExamsCount": 13,
+        "totalExams": 58,
+        "allExamsRatePct": 22,
+        "finalQuestions": 58,
+        "distinctFinals": 13,
+        "chapterFinals": 13,
+        "finalProbabilityPct": 100,
+        "avgFinalQuestions": 4.5
+      }
     }
   ],
   "examNight": {

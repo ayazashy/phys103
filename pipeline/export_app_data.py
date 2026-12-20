@@ -343,21 +343,42 @@ def main() -> None:
             "finalCount": ch_final[cid],
         })
 
+    # Honest chapter-coverage denominators for Final exams: max_chapter_in_exam >= k
+    total_exams_count = len(sorted_exam_items)
+    exam_type_by_id = {eid: qs[0]["examType"] for eid, qs in sorted_exam_items}
+    exam_max_ch: dict[str, int] = defaultdict(int)
+    for q in clean_questions:
+        chn = int(q["chapterId"][2:])
+        if chn > exam_max_ch[q["examId"]]:
+            exam_max_ch[q["examId"]] = chn
+    chapter_finals_map = {
+        f"ch{i}": sum(1 for eid, et in exam_type_by_id.items() if et == "final" and exam_max_ch[eid] >= i)
+        for i in range(1, 11)
+    }
+
     # Build 35-skill priority analytics table (matching math106 tie-breaker)
     skills_out = []
     for sk in SKILLS_CATALOG:
         sid = sk["id"]
+        cid = sk["chapterId"]
         f_list = sk_final[sid]
         rf_list = sk_rec_final[sid]
         f_cnt = len(f_list)
+        all_exams_cnt = len({q["examId"] for q in sk_all[sid]})
+        distinct_finals_cnt = len({q["examId"] for q in f_list})
+        ch_finals = chapter_finals_map[cid]
         skills_out.append({
             **sk,
             "foundation": {**SKILL_FOUNDATIONS[sid], **SKILL_BILINGUAL_EXTRAS[sid]},
             "allCount": len(sk_all[sid]),
+            "allExamsCount": all_exams_cnt,
+            "allExamsRatePct": round(100 * all_exams_cnt / total_exams_count) if total_exams_count > 0 else 0,
             "mid1Count": sk_mid1[sid],
             "mid2Count": sk_mid2[sid],
             "finalCount": f_cnt,
-            "distinctFinals": len({q["examId"] for q in f_list}),
+            "distinctFinals": distinct_finals_cnt,
+            "chapterFinals": ch_finals,
+            "finalProbabilityPct": round(100 * distinct_finals_cnt / ch_finals) if ch_finals > 0 else 0,
             "recentFinalCount": len(rf_list),
             "distinctRecentFinals": len({q["examId"] for q in rf_list}),
             "recentMid1Count": sk_rec_mid1[sid],

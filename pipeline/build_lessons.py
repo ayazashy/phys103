@@ -37,6 +37,15 @@ def _load_check_katex_batch():
     return mod.check_katex_batch
 
 
+def _load_classify_all_questions():
+    spec = importlib.util.spec_from_file_location("classify_ideas_mod", PIPELINE_DIR / "07_classify_ideas.py")
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Could not load pipeline/07_classify_ideas.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.classify_all_questions
+
+
 def _extract_prose_spans(field_id: str, text: str, spans: list[dict], errors: list[str]) -> None:
     if not isinstance(text, str) or not text:
         return
@@ -375,12 +384,32 @@ def build_lessons(chapter_ids: list[str], *, dry_run: bool = False) -> None:
             print(f"  - {err}", file=sys.stderr)
         raise SystemExit(1)
 
+    total_exams = len(phys_data.get("exams", []))
+    total_finals = sum(1 for e in phys_data.get("exams", []) if e.get("examType") == "final")
+
+    if len(chapters) == len(EXPECTED_CHAPTERS):
+        classify_all_questions = _load_classify_all_questions()
+        _, step_stats, chapter_stats = classify_all_questions(phys_data, chapters)
+        total_assigned = 0
+        for ch in chapters:
+            cid = ch["chapterId"]
+            ch["examStats"] = chapter_stats[cid]
+            for st in ch["steps"]:
+                st["examStats"] = step_stats[st["id"]]
+                total_assigned += st["examStats"]["totalQuestions"]
+        if total_assigned != len(phys_data["questions"]):
+            raise SystemExit(
+                f"[build_lessons] Idea stats mismatch: assigned={total_assigned} != total={len(phys_data['questions'])}"
+            )
+
     payload: dict[str, Any] = {
         "meta": {
             "totalChapters": len(chapters),
             "totalSteps": total_steps,
             "totalQuickChecks": total_qqs,
             "coordinatorQuickChecks": coord_qqs,
+            "totalExams": total_exams,
+            "totalFinals": total_finals,
         },
         "chapters": chapters,
     }
