@@ -1,0 +1,418 @@
+{
+  "chapterId": "ch2",
+  "titleAr": "الحركة في بُعد واحد",
+  "titleEn": "Motion in One Dimension",
+  "sections": "2.1–2.3, 2.5, 2.6",
+  "sourceSlides": "CH2_MA_V2.pdf",
+  "steps": [
+    {
+      "id": "ch2_s1",
+      "order": 1,
+      "section": "2.1",
+      "skillId": "S2.1",
+      "titleAr": "الموقع والإزاحة ونموذج الجسيم",
+      "titleEn": "Position, Displacement & Particle Model",
+      "pointsAr": [
+        "نصف الحركة الانتقالية في خط مستقيم باعتبار الجسم جسيماً نقطياً (Particle) نحدد موقعه $x$ بالنسبة لنقطة مرجعية $x=0$.",
+        "الإزاحة $\\Delta x$ هي التغيّر في الموقع وهي كمية متجهة (لها مقدار وإشارة تحدد الاتجاه).",
+        "المسافة الكلية كمية قياسية موجبة دائماً، بينما قد تكون الإزاحة موجبة أو سالبة أو صفراً.",
+        "إذا عاد الجسم إلى نقطة البداية فإن إزاحته تساوي صفراً، حتى لو قطع مسافة كبيرة."
+      ],
+      "terms": [
+        { "symbol": "x_i,\\ x_f", "ar": "الموقع الابتدائي والنهائي", "en": "Initial & final position", "unit": "m" },
+        { "symbol": "\\Delta x", "ar": "الإزاحة", "en": "Displacement", "unit": "m" }
+      ],
+      "formula": "\\Delta x = x_f - x_i",
+      "figure": "/figures/lessons/ch2/ch2_s1_fig2_1.webp",
+      "miniExample": {
+        "problemAr": "في الشكل 2.1، انتقلت السيارة من الموضع $A$ ($x_A = 30\\ \\text{m}$) إلى $B$ ($52\\ \\text{m}$) ثم إلى $F$ ($x_F = -53\\ \\text{m}$). أوجد الإزاحة والمسافة الكلية.",
+        "stepsAr": [
+          "الإزاحة من $A$ إلى $F$: $\\Delta x = x_F - x_A = -53 - 30 = -83\\ \\text{m}$.",
+          "المسافة الكلية = $|52 - 30| + |-53 - 52| = 22 + 105 = 127\\ \\text{m}$."
+        ],
+        "answerAr": "الإزاحة $-83\\ \\text{m}$ والمسافة الكلية $127\\ \\text{m}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_43-1_q2"]
+    },
+    {
+      "id": "ch2_s2",
+      "order": 2,
+      "section": "2.1",
+      "skillId": "S2.1",
+      "titleAr": "السرعة المتجهة المتوسطة والسرعة القياسية المتوسطة",
+      "titleEn": "Average Velocity & Average Speed",
+      "pointsAr": [
+        "السرعة المتجهة المتوسطة $\\bar{v}_x$ تساوي الإزاحة مقسومة على الفترة الزمنية $\\Delta t$، وهندسيّاً هي ميل القاطع بين نقطتين على منحنى $x\\text{-}t$.",
+        "السرعة القياسية المتوسطة تساوي المسافة الكلية مقسومة على الزمن الكلي وهي موجبة دائماً.",
+        "يتساوى مقدار السرعة المتجهة المتوسطة مع السرعة القياسية المتوسطة فقط إذا تحرك الجسم في اتجاه واحد دون عكس اتجاهه."
+      ],
+      "terms": [
+        { "symbol": "\\bar{v}_x", "ar": "السرعة المتجهة المتوسطة", "en": "Average velocity", "unit": "m/s" },
+        { "symbol": "v_{\\text{avg}}", "ar": "السرعة القياسية المتوسطة", "en": "Average speed", "unit": "m/s" }
+      ],
+      "formula": "\\bar{v}_x = \\frac{\\Delta x}{\\Delta t},\\qquad \\text{Average speed} = \\frac{d_{\\text{total}}}{\\Delta t}",
+      "miniExample": {
+        "problemAr": "مشيت $100\\ \\text{m}$ في $45.0\\ \\text{s}$، ثم عدت $25.0\\ \\text{m}$ في الاتجاه المعاكس خلال $10.0\\ \\text{s}$. احسب مقدار السرعة المتجهة المتوسطة والسرعة القياسية المتوسطة.",
+        "stepsAr": [
+          "الزمن الكلي: $\\Delta t = 45.0 + 10.0 = 55.0\\ \\text{s}$.",
+          "الإزاحة: $\\Delta x = 100 - 25.0 = 75.0\\ \\text{m}$، إذن $\\bar{v}_x = \\frac{75.0}{55.0} = 1.36\\ \\text{m/s}$.",
+          "المسافة الكلية: $d = 100 + 25.0 = 125\\ \\text{m}$، إذن السرعة القياسية $= \\frac{125}{55.0} = 2.27\\ \\text{m/s}$."
+        ],
+        "answerAr": "$1.36\\ \\text{m/s}$ (متجهة) و $2.27\\ \\text{m/s}$ (قياسية)."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_2_1",
+          "label": "Quick Quiz 2.1",
+          "inCoordinatorSlides": true,
+          "stem": "Under which of the following conditions is the magnitude of the average velocity of a particle moving in one dimension smaller than the average speed over some time interval?",
+          "options": [
+            { "key": "A", "text": "A particle moves in the $+x$ direction without reversing." },
+            { "key": "B", "text": "A particle moves in the $-x$ direction without reversing." },
+            { "key": "C", "text": "A particle moves in the $+x$ direction and then reverses the direction of its motion." },
+            { "key": "D", "text": "There are no conditions for which this is true." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "عندما يعكس الجسيم اتجاه حركته تصبح إزاحته أصغر من المسافة الكلية المقطوعة، وبالتالي يكون مقدار السرعة المتجهة المتوسطة أصغر من السرعة القياسية المتوسطة. أما بدون عكس الاتجاه فيتساويان."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_46-1_q5", "mid1_46-1_q2"]
+    },
+    {
+      "id": "ch2_s3",
+      "order": 3,
+      "section": "2.2",
+      "skillId": "S2.2",
+      "titleAr": "السرعة اللحظية وميل منحنى الموقع–الزمن",
+      "titleEn": "Instantaneous Velocity & Slope of x–t",
+      "pointsAr": [
+        "السرعة اللحظية $v_x$ هي نهاية السرعة المتوسطة عندما تؤول $\\Delta t \\to 0$، وتساوي المشتقة الأولى للموقع بالنسبة للزمن.",
+        "بيانياً، $v_x$ عند أي لحظة هي ميل المماس لمنحنى الموقع–الزمن ($x\\text{-}t$) عند تلك اللحظة.",
+        "عندما يبلغ المنحنى قمة أو قاعاً يكون ميل المماس صفراً أي أن الجسيم يتوقف لحظياً ($v_x = 0$)."
+      ],
+      "terms": [
+        { "symbol": "v_x(t)", "ar": "السرعة اللحظية", "en": "Instantaneous velocity", "unit": "m/s" },
+        { "symbol": "\\frac{dx}{dt}", "ar": "المشتقة الأولى للموقع", "en": "First derivative of x", "unit": "m/s" }
+      ],
+      "formula": "v_x = \\lim_{\\Delta t \\to 0} \\frac{\\Delta x}{\\Delta t} = \\frac{dx}{dt}",
+      "miniExample": {
+        "problemAr": "يتحرك جسيم حسب المعادلة $x(t) = -4t + 2t^2$ (بالمتر والثانية). أوجد سرعته اللحظية عند $t = 2.5\\ \\text{s}$.",
+        "stepsAr": [
+          "نشتق الموقع بالنسبة للزمن: $v_x(t) = \\frac{dx}{dt} = -4 + 4t$.",
+          "نعوّض $t = 2.5\\ \\text{s}$: $v_x(2.5) = -4 + 4(2.5) = +6\\ \\text{m/s}$."
+        ],
+        "answerAr": "$v_x = +6\\ \\text{m/s}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_45-2_q4", "mid1_44-3_q4"]
+    },
+    {
+      "id": "ch2_s4",
+      "order": 4,
+      "section": "2.3",
+      "skillId": "S2.2",
+      "titleAr": "التسارع وإشارة السرعة والتسارع",
+      "titleEn": "Acceleration & Sign Rules",
+      "pointsAr": [
+        "التسارع المتوسط هو $\\bar{a}_x = \\frac{\\Delta v_x}{\\Delta t}$، واللحظي هو المشتقة الأولى للسرعة (والثانية للموقع).",
+        "إذا كانت السرعة والتسارع في نفس الاتجاه (نفس الإشارة) فإن الجسم يتسارع (تزداد سرعته المقدارية).",
+        "إذا كانت السرعة والتسارع في اتجاهين متعاكسين (إشارتان مختلفتان) فإن الجسم يتباطأ (تقل سرعته المقدارية).",
+        "التسارع السالب لا يعني دائماً التباطؤ! جسم يتحرك نحو $-x$ بتسارع سالب تزداد سرعته المقدارية."
+      ],
+      "terms": [
+        { "symbol": "\\bar{a}_x", "ar": "التسارع المتوسط", "en": "Average acceleration", "unit": "m/s^2" },
+        { "symbol": "a_x(t)", "ar": "التسارع اللحظي", "en": "Instantaneous acceleration", "unit": "m/s^2" }
+      ],
+      "formula": "a_x = \\frac{dv_x}{dt} = \\frac{d^2x}{dt^2}",
+      "miniExample": {
+        "problemAr": "تتغير سرعة جسيم حسب العلاقة $v_x = 40 - 5t^2\\ (\\text{m/s})$. أوجد التسارع المتوسط من $t=0$ إلى $t=2.0\\ \\text{s}$ والتسارع اللحظي عند $t=2.0\\ \\text{s}$.",
+        "stepsAr": [
+          "$v_x(0) = 40\\ \\text{m/s}$، و $v_x(2.0) = 40 - 5(4) = 20\\ \\text{m/s}$.",
+          "التسارع المتوسط: $\\bar{a}_x = \\frac{20 - 40}{2.0 - 0} = -10\\ \\text{m/s}^2$.",
+          "التسارع اللحظي: $a_x(t) = \\frac{dv_x}{dt} = -10t \\implies a_x(2.0) = -20\\ \\text{m/s}^2$."
+        ],
+        "answerAr": "$\\bar{a}_x = -10\\ \\text{m/s}^2$ و $a_x(2.0) = -20\\ \\text{m/s}^2$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_2_2",
+          "label": "Quick Quiz 2.2",
+          "inCoordinatorSlides": true,
+          "stem": "If a car is traveling eastward and slowing down, what is the direction of the force on the car that causes it to slow down?",
+          "options": [
+            { "key": "A", "text": "eastward" },
+            { "key": "B", "text": "westward" },
+            { "key": "C", "text": "neither of these" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "غرباً (westward). لأن السيارة تتباطأ أثناء تحركها شرقاً، يجب أن تكون القوة (وبالتالي التسارع) في الاتجاه المعاكس للسرعة، أي نحو الغرب."
+        },
+        {
+          "id": "qq_2_4",
+          "label": "Quick Quiz 2.4",
+          "inCoordinatorSlides": false,
+          "stem": "Which of the following is true?",
+          "options": [
+            { "key": "A", "text": "If a car is traveling eastward, its acceleration is eastward." },
+            { "key": "B", "text": "If a car is slowing down, its acceleration must be negative." },
+            { "key": "C", "text": "A particle with constant acceleration can never stop and stay stopped." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "إذا توقف جسيم ذو تسارع ثابت (غير صفري) وبقي تسارعه ثابتاً، فلابد أن يعكس حركته فوراً؛ وإلا لتغيّر تسارعه إلى الصفر. الخيار (a) خطأ لأن اتجاه التسارع قد يعاكس السرعة، والخيار (b) خطأ لأن سيارة تسير نحو $-x$ وتتباطأ لها تسارع موجب."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_47-1_q2", "mid1_45-2_q3"]
+    },
+    {
+      "id": "ch2_s5",
+      "order": 5,
+      "section": "2.3",
+      "skillId": "S2.2",
+      "titleAr": "العلاقة البيانية بين x و v و a",
+      "titleEn": "Graphical Relationships Between x, v, and a",
+      "pointsAr": [
+        "ميل المماس لمنحنى $x\\text{-}t$ في أي لحظة يساوي قيمة السرعة $v_x$ في تلك اللحظة.",
+        "ميل المماس لمنحنى $v_x\\text{-}t$ في أي لحظة يساوي قيمة التسارع $a_x$ في تلك اللحظة.",
+        "خط مستقيم مائل على $x\\text{-}t$ يعني سرعة ثابتة وتسارعاً صفراً؛ وخط مستقيم مائل على $v_x\\text{-}t$ يعني تسارعاً ثابتاً."
+      ],
+      "terms": [
+        { "symbol": "\\text{slope}_{x-t}", "ar": "ميل منحنى الموقع–الزمن", "en": "Slope of x-t graph", "unit": "m/s" },
+        { "symbol": "\\text{slope}_{v-t}", "ar": "ميل منحنى السرعة–الزمن", "en": "Slope of v-t graph", "unit": "m/s^2" }
+      ],
+      "formula": "v_x = \\text{slope}(x\\text{-}t),\\qquad a_x = \\text{slope}(v_x\\text{-}t)",
+      "figure": "/figures/lessons/ch2/ch2_s5_fig2_7.webp",
+      "miniExample": {
+        "problemAr": "في منحنى السرعة–الزمن ($v_x\\text{-}t$) من الشكل 2.7b، ما قيمة التسارع بين $t_A$ و $t_B$؟ وما قيمة السرعة عند $t_D$؟",
+        "stepsAr": [
+          "بين $t_A$ و $t_B$: منحنى $v_x\\text{-}t$ أفقي (ميله صفر)، إذن التسارع $a_x = 0$.",
+          "عند $t_D$: منحنى $v_x\\text{-}t$ يقطع محور الزمن، إذن $v_x = 0$ (لحظة انعكاس الحركة عند قمة $x\\text{-}t$)."
+        ],
+        "answerAr": "$a_x = 0$ بين $t_A$ و $t_B$، و $v_x = 0$ عند $t_D$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_2_3",
+          "label": "Quick Quiz 2.3",
+          "inCoordinatorSlides": false,
+          "stem": "Make a velocity–time graph for the car in Figure 2.1a. The speed limit posted on the road sign is $30\\text{ km/h}$. True or false? The car exceeds the speed limit at some time within the interval.",
+          "figure": "/figures/lessons/ch2/qq_2_3.webp",
+          "options": [
+            { "key": "A", "text": "True" },
+            { "key": "B", "text": "False" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "خطأ (False). من ميل منحنى $x\\text{-}t$ في الشكل 2.1b تبلغ أقصى سرعة للسيارة حوالي $5.0\\ \\text{m/s}$ أي $5.0 \\times 3.6 = 18\\ \\text{km/h}$، وهي أقل من حد السرعة $30\\ \\text{km/h}$."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_47-2-mid1_q2"]
+    },
+    {
+      "id": "ch2_s6",
+      "order": 6,
+      "section": "2.5",
+      "skillId": "S2.3",
+      "titleAr": "معادلات الحركة بتسارع ثابت",
+      "titleEn": "Kinematic Equations for Constant Acceleration",
+      "pointsAr": [
+        "تُستخدم هذه المعادلات الأربع فقط عندما يكون التسارع $a_x$ ثابتاً طوال الفترة الزمنية.",
+        "السرعة المتوسطة عند ثبات التسارع هي المتوسط الحسابي: $\\bar{v}_x = \\frac{v_{xi} + v_{xf}}{2}$.",
+        "إذا كان $a_x = 0$ تتحول المعادلات إلى حركة منتظمة بسرعة ثابتة: $x_f = x_i + v_x t$."
+      ],
+      "terms": [
+        { "symbol": "v_{xi},\\ v_{xf}", "ar": "السرعة الابتدائية والنهائية", "en": "Initial & final velocity", "unit": "m/s" },
+        { "symbol": "a_x", "ar": "تسارع ثابت", "en": "Constant acceleration", "unit": "m/s^2" },
+        { "symbol": "t", "ar": "الزمن", "en": "Time", "unit": "s" }
+      ],
+      "formula": "v_{xf} = v_{xi} + a_x t,\\qquad x_f - x_i = v_{xi} t + \\frac{1}{2}a_x t^2",
+      "miniExample": {
+        "problemAr": "تنطلق طائرة نفاثة من السكون بتسارع ثابت $4.0\\ \\text{m/s}^2$. احسب المسافة المقطوعة وسرعتها بعد $5.0\\ \\text{s}$.",
+        "stepsAr": [
+          "من السكون يعني $v_{xi} = 0$.",
+          "المسافة: $\\Delta x = 0 + \\frac{1}{2}(4.0)(5.0)^2 = 50\\ \\text{m}$.",
+          "السرعة: $v_{xf} = 0 + (4.0)(5.0) = 20\\ \\text{m/s}$."
+        ],
+        "answerAr": "$\\Delta x = 50\\ \\text{m}$ و $v_{xf} = 20\\ \\text{m/s}$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_2_5",
+          "label": "Quick Quiz 2.5",
+          "inCoordinatorSlides": true,
+          "stem": "In Figure 2.11, match each $v_x\\text{-}t$ graph on the left with the $a_x\\text{-}t$ graph on the right that best describes the motion.",
+          "figure": "/figures/lessons/ch2/qq_2_5.webp",
+          "options": [
+            { "key": "A", "text": "(a)–(d), (b)–(e), (c)–(f)" },
+            { "key": "B", "text": "(a)–(e), (b)–(d), (c)–(f)" },
+            { "key": "C", "text": "(a)–(e), (b)–(f), (c)–(d)" },
+            { "key": "D", "text": "(a)–(f), (b)–(d), (c)–(e)" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "المنحنى (a) ميله ثابت أي تسارع ثابت فيطابق (e). المنحنى (b) ميله يزداد باستمرار أي تسارع متزايد فيطابق (d). المنحنى (c) ميله ثابت ثم يصبح صفراً (سرعة ثابتة) فيطابق (f)."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_47-1_q3", "mid1_45-1_q2"]
+    },
+    {
+      "id": "ch2_s7",
+      "order": 7,
+      "section": "2.5",
+      "skillId": "S2.3",
+      "titleAr": "المعادلة الخالية من الزمن وتطبيقات الكبح",
+      "titleEn": "Timeless Equation & Braking Problems",
+      "pointsAr": [
+        "عندما لا يُعطى الزمن $t$ ولا يُطلب، استخدم المعادلة الرابعة (الخالية من الزمن) مباشرةً.",
+        "عبارة \"بدأ من السكون\" تعني $v_{xi}=0$، وعبارة \"توقف تماماً\" تعني $v_{xf}=0$.",
+        "في مسائل الكبح (التباطؤ)، ضع إشارة التسارع سالبة عكس اتجاه الحركة، وحوّل $\\text{km/h}$ إلى $\\text{m/s}$ قبل التعويض."
+      ],
+      "terms": [
+        { "symbol": "v_{xf}^2", "ar": "مربع السرعة النهائية", "en": "Final speed squared", "unit": "m^2/s^2" },
+        { "symbol": "\\Delta x", "ar": "إزاحة التوقف", "en": "Stopping displacement", "unit": "m" }
+      ],
+      "formula": "v_{xf}^2 = v_{xi}^2 + 2 a_x (x_f - x_i)",
+      "miniExample": {
+        "problemAr": "سائق يتحرك بسرعة $90\\ \\text{km/h}$ ضغط المكابح بتباطؤ $3.0\\ \\text{m/s}^2$ لمدة $5.0\\ \\text{s}$. ما سرعته النهائية؟",
+        "stepsAr": [
+          "نحوّل السرعة الابتدائية: $v_{xi} = 90 \\times \\frac{1000}{3600} = 25\\ \\text{m/s}$.",
+          "نعوّض مع $a_x = -3.0\\ \\text{m/s}^2$: $v_{xf} = 25 + (-3.0)(5.0) = 10\\ \\text{m/s}$."
+        ],
+        "answerAr": "$v_{xf} = 10\\ \\text{m/s}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_46-2_q4", "mid1_46-1_q4"]
+    },
+    {
+      "id": "ch2_s8",
+      "order": 8,
+      "section": "2.5",
+      "skillId": "S2.3",
+      "titleAr": "مسائل جسمين والتلاحق",
+      "titleEn": "Two-Object Chase Problems",
+      "pointsAr": [
+        "اكتب معادلة الموقع $x(t)$ لكل جسم على حدة باستخدام نفس المحور ونفس لحظة الصفر الزمني $t=0$.",
+        "يحدث التقاء أو تجاوز الجسمين عند تساوي موقعيهما في اللحظة نفسها: $x_1(t) = x_2(t)$.",
+        "حل المعادلة التربيعية الناتجة واختر الجذر الموجب الفيزيائي ($t > 0$)."
+      ],
+      "terms": [
+        { "symbol": "x_1(t)", "ar": "موقع الجسم الأول", "en": "Position of object 1", "unit": "m" },
+        { "symbol": "x_2(t)", "ar": "موقع الجسم الثاني", "en": "Position of object 2", "unit": "m" }
+      ],
+      "formula": "x_1(t) = x_2(t) \\implies x_{1i} + v_{1i}t + \\frac{1}{2}a_1 t^2 = x_{2i} + v_{2i}t + \\frac{1}{2}a_2 t^2",
+      "miniExample": {
+        "problemAr": "مرت سيارة بسرعة ثابتة $45.0\\ \\text{m/s}$ أمام دورية. بعد $1.0\\ \\text{s}$ انطلقت الدورية من السكون بتسارع $3.00\\ \\text{m/s}^2$. متى تلحق الدورية بالسيارة؟",
+        "stepsAr": [
+          "عند $t=0$ لانطلاق الدورية، تكون السيارة قد قطعت $45.0\\ \\text{m}$، إذن $x_{\\text{car}} = 45.0 + 45.0t$.",
+          "موقع الدورية: $x_{\\text{trooper}} = \\frac{1}{2}(3.00)t^2 = 1.50t^2$.",
+          "بالمساواة: $1.50t^2 - 45.0t - 45.0 = 0 \\implies t = 31.0\\ \\text{s}$ (الجذر الموجب)."
+        ],
+        "answerAr": "بعد $31.0\\ \\text{s}$ من انطلاق الدورية."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_47-2-mid1_q3", "mid1_45-2_q5"]
+    },
+    {
+      "id": "ch2_s9",
+      "order": 9,
+      "section": "2.6",
+      "skillId": "S2.4",
+      "titleAr": "مفاهيم السقوط الحر والقذف الرأسي",
+      "titleEn": "Free Fall Concepts & Vertical Throw",
+      "pointsAr": [
+        "السقوط الحر هو حركة الجسم تحت تأثير الجاذبية فقط (مع إهمال مقاومة الهواء) سواء أُسقط أو قُذف لأعلى أو لأسفل.",
+        "التسارع الرأسي ثابت دائماً نحو الأسفل: $a_y = -g = -9.80\\ \\text{m/s}^2$ (وغالباً $10\\ \\text{m/s}^2$ في التقدير السريع).",
+        "عند أقصى ارتفاع تنعدم السرعة لحظياً ($v_y = 0$) لكن التسارع لا يزال $a_y = -g$ وليس صفراً!",
+        "تتماثل الحركة صعوداً وهبوطاً: عند العودة إلى نفس مستوى الإطلاق تكون السرعة مساوية مقداراً ومعاكسة اتجاهاً ($v_y = -v_{yi}$)."
+      ],
+      "terms": [
+        { "symbol": "g", "ar": "مقدار تسارع الجاذبية", "en": "Magnitude of gravity accel.", "unit": "9.80 m/s^2" },
+        { "symbol": "a_y", "ar": "تسارع السقوط الحر", "en": "Free-fall acceleration", "unit": "m/s^2" }
+      ],
+      "formula": "a_y = -g = -9.80\\ \\text{m/s}^2,\\qquad t_{\\text{top}} = \\frac{v_{yi}}{g},\\qquad h_{\\max} = \\frac{v_{yi}^2}{2g}",
+      "figure": "/figures/lessons/ch2/ch2_s9_fig2_14.webp",
+      "miniExample": {
+        "problemAr": "قُذف حجر رأسياً لأعلى بسرعة $20.0\\ \\text{m/s}$. ما زمن الوصول لأقصى ارتفاع وما مقدار أقصى ارتفاع؟",
+        "stepsAr": [
+          "عند القمة $v_{yB} = 0$: $0 = 20.0 - 9.80\\,t_B \\implies t_B = 2.04\\ \\text{s}$.",
+          "أقصى ارتفاع: $y_{\\max} = (20.0)(2.04) - \\frac{1}{2}(9.80)(2.04)^2 = 20.4\\ \\text{m}$."
+        ],
+        "answerAr": "$t_B = 2.04\\ \\text{s}$ و $y_{\\max} = 20.4\\ \\text{m}$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_2_6",
+          "label": "Quick Quiz 2.6",
+          "inCoordinatorSlides": true,
+          "stem": "A ball is thrown upward. While the ball is in free fall, does its acceleration:",
+          "options": [
+            { "key": "A", "text": "increase" },
+            { "key": "B", "text": "decrease" },
+            { "key": "C", "text": "increase and then decrease" },
+            { "key": "D", "text": "decrease and then increase" },
+            { "key": "E", "text": "remain constant" }
+          ],
+          "correctOption": "E",
+          "explanationAr": "يبقى ثابتاً (remain constant). طوال فترة السقوط الحر يكون تسارع الكرة هو تسارع الجاذبية الأرضية الثابت نحو الأسفل ($a_y = -g$)."
+        },
+        {
+          "id": "qq_2_7",
+          "label": "Quick Quiz 2.7",
+          "inCoordinatorSlides": true,
+          "stem": "After a ball is thrown upward and is in the air, its speed:",
+          "options": [
+            { "key": "A", "text": "increases" },
+            { "key": "B", "text": "decreases" },
+            { "key": "C", "text": "increases and then decreases" },
+            { "key": "D", "text": "decreases and then increases" },
+            { "key": "E", "text": "remains the same" }
+          ],
+          "correctOption": "D",
+          "explanationAr": "تتناقص ثم تزداد (decreases and then increases). أثناء الصعود تتباطأ الكرة حتى تصبح سرعتها صفراً عند القمة، وبعد ذلك تبدأ بالسقوط لأسفل فتزداد سرعتها المقدارية."
+        },
+        {
+          "id": "qq_2_8",
+          "label": "Quick Quiz 2.8",
+          "inCoordinatorSlides": true,
+          "stem": "Which values represent the ball's vertical velocity and acceleration at points A, C, and E in Figure 2.13a?",
+          "figure": "/figures/lessons/ch2/qq_2_8.webp",
+          "options": [
+            { "key": "A", "text": "$v_y = 0,\\ a_y = -9.80\\text{ m/s}^2$" },
+            { "key": "B", "text": "$v_y = 0,\\ a_y = 9.80\\text{ m/s}^2$" },
+            { "key": "C", "text": "$v_y = 0,\\ a_y = 0$" },
+            { "key": "D", "text": "$v_y = -9.80\\text{ m/s},\\ a_y = 0$" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "عند النقاط العليا $A$ و $C$ و $E$ تكون الكرة ساكنة لحظياً ($v_y = 0$)، لكنها ما زالت في سقوط حر تحت تأثير الجاذبية الأرضية، لذا يظل تسارعها $a_y = -9.80\\ \\text{m/s}^2$."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_47-1_q4", "mid1_46-2_q5"]
+    },
+    {
+      "id": "ch2_s10",
+      "order": 10,
+      "section": "2.6",
+      "skillId": "S2.4",
+      "titleAr": "معادلات السقوط الحر والحسابات من ارتفاع",
+      "titleEn": "Free-Fall Equations from a Height",
+      "pointsAr": [
+        "نختار المحور $+y$ للأعلى ونضع $y_i = 0$ عند نقطة الإطلاق، فتصبح الإزاحة أسفل نقطة الإطلاق سالبة ($y_f < 0$).",
+        "بالتعويض عن $a_y = -g$ في معادلات الحركة نحصل على المعادلات الأربع الرأسية.",
+        "جسم سقط من السكون من مصعد أو بالون صاعد يأخذ لحظة تركه نفس السرعة الابتدائية للمصعد أو البالون!"
+      ],
+      "terms": [
+        { "symbol": "y_f - y_i", "ar": "الإزاحة الرأسية", "en": "Vertical displacement", "unit": "m" },
+        { "symbol": "v_{yi}", "ar": "السرعة الرأسية الابتدائية", "en": "Initial vertical velocity", "unit": "m/s" }
+      ],
+      "formula": "y_f = y_i + v_{yi} t - \\frac{1}{2}g t^2,\\qquad v_{yf}^2 = v_{yi}^2 - 2g(y_f - y_i)",
+      "miniExample": {
+        "problemAr": "في الشكل 2.14، قُذف الحجر لأعلى بسرعة $20.0\\ \\text{m/s}$ من سطح مبنى ارتفاعه $50.0\\ \\text{m}$. أوجد سرعته وموقعه عند $t = 5.00\\ \\text{s}$.",
+        "stepsAr": [
+          "السرعة: $v_{y} = 20.0 - (9.80)(5.00) = -29.0\\ \\text{m/s}$ (لأسفل).",
+          "الموقع بالنسبة لنقطة الإطلاق: $y = (20.0)(5.00) - \\frac{1}{2}(9.80)(5.00)^2 = -22.5\\ \\text{m}$."
+        ],
+        "answerAr": "$v_y = -29.0\\ \\text{m/s}$ و $y = -22.5\\ \\text{m}$ أسفل سطح المبنى."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_47-2-mid1_q4", "mid1_47-1_q7"]
+    }
+  ]
+}

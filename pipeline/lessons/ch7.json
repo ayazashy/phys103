@@ -1,0 +1,465 @@
+{
+  "chapterId": "ch7",
+  "titleAr": "الشغل والطاقة والقدرة",
+  "titleEn": "Energy and Energy Transfer",
+  "sections": "7.2–7.8",
+  "sourceSlides": "CH7_MA_v2.pdf",
+  "steps": [
+    {
+      "id": "ch7_s1",
+      "order": 1,
+      "section": "7.2",
+      "skillId": "S7.1",
+      "titleAr": "شغل القوة الثابتة",
+      "titleEn": "Work Done by a Constant Force",
+      "pointsAr": [
+        "الشغل هو آلية لنقل الطاقة إلى النظام أو منه عبر قوة تؤثر خلال إزاحة $\\Delta\\vec{r}$.",
+        "لحساب شغل قوة ثابتة $\\vec{F}$ تصنع زاوية $\\theta$ مع الإزاحة نستخدم $W = F\\,\\Delta r\\cos\\theta$.",
+        "الشغل كمية قياسية وحدة قياسها الجول: $1\\text{ J} = 1\\text{ N}\\cdot\\text{m} = 1\\text{ kg}\\cdot\\text{m}^2/\\text{s}^2$.",
+        "تُسهم المركبة الموازية للإزاحة فقط ($F\\cos\\theta$) في بذل الشغل؛ أما المركبة العمودية فشغلها صفر."
+      ],
+      "terms": [
+        { "symbol": "W", "ar": "الشغل المبذول", "en": "Work", "unit": "J" },
+        { "symbol": "F", "ar": "مقدار القوة الثابتة", "en": "Constant force magnitude", "unit": "N" },
+        { "symbol": "\\Delta r", "ar": "مقدار الإزاحة", "en": "Displacement magnitude", "unit": "m" },
+        { "symbol": "\\theta", "ar": "الزاوية بين القوة والإزاحة", "en": "Angle between F and Δr", "unit": "deg" }
+      ],
+      "formula": "W = F\\,\\Delta r\\cos\\theta",
+      "figure": "/figures/lessons/ch7/ch7_s1_work_angle.webp",
+      "miniExample": {
+        "problemAr": "يسحب شخص مكنسة كهربائية بقوة ثابتة $F = 50.0\\text{ N}$ تصنع زاوية $30.0^\\circ$ فوق الأفقي لإزاحتها $\\Delta r = 3.00\\text{ m}$ نحو اليمين. احسب الشغل الذي تبذله القوة.",
+        "stepsAr": [
+          "نعوّض مباشرة في قانون شغل القوة الثابتة: $W = F\\,\\Delta r\\cos\\theta$.",
+          "$W = (50.0\\text{ N})(3.00\\text{ m})\\cos 30.0^\\circ = 150 \\times 0.866 = 130\\text{ J}$.",
+          "شغل القوة العمودية $\\vec{n}$ والوزن $m\\vec{g}$ يساوي صفراً لأنهما عموديان على الإزاحة الأفقية."
+        ],
+        "answerAr": "$W = 130\\text{ J}$"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid2_46-2_q10", "final_43-2_q20"]
+    },
+    {
+      "id": "ch7_s2",
+      "order": 2,
+      "section": "7.2",
+      "skillId": "S7.1",
+      "titleAr": "إشارة الشغل وحالات انعدامه",
+      "titleEn": "Sign of Work and Zero-Work Cases",
+      "pointsAr": [
+        "يكون الشغل موجباً عندما $0^\\circ \\le \\theta < 90^\\circ$ (مركبة القوة في نفس اتجاه الإزاحة)؛ فتنتقل الطاقة إلى النظام.",
+        "يكون الشغل سالباً عندما $90^\\circ < \\theta \\le 180^\\circ$ (مركبة القوة عكس اتجاه الإزاحة)؛ فتخرج الطاقة من النظام.",
+        "ينعدم الشغل ($W = 0$) إذا كانت الإزاحة صفراً ($\\Delta r = 0$) أو كانت القوة عمودية على الإزاحة ($\\theta = 90^\\circ$)."
+      ],
+      "terms": [
+        { "symbol": "W > 0", "ar": "شغل موجب (إدخال طاقة)", "en": "Positive work", "unit": "J" },
+        { "symbol": "W < 0", "ar": "شغل سالب (إخراج طاقة)", "en": "Negative work", "unit": "J" },
+        { "symbol": "W = 0", "ar": "شغل معدوم عند التعامد", "en": "Zero work", "unit": "J" }
+      ],
+      "formula": "\\cos 0^\\circ = +1,\\quad \\cos 90^\\circ = 0,\\quad \\cos 180^\\circ = -1",
+      "quickChecks": [
+        {
+          "id": "qq_7_1",
+          "label": "Quick Quiz 7.1",
+          "inCoordinatorSlides": false,
+          "stem": "The gravitational force exerted by the Sun on the Earth holds the Earth in an orbit around the Sun. Let us assume that the orbit is perfectly circular. The work done by this gravitational force during a short time interval in which the Earth moves through a displacement in its orbital path is",
+          "options": [
+            { "key": "A", "text": "zero" },
+            { "key": "B", "text": "positive" },
+            { "key": "C", "text": "negative" },
+            { "key": "D", "text": "impossible to determine." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "لا تبذل قوة الجاذبية شغلاً على الأرض لأنها تتجه نحو مركز المدار الدائري، وبالتالي فهي عمودية على اتجاه الإزاحة اللحظية ($\\theta = 90^\\circ$، $\\cos 90^\\circ = 0$)."
+        },
+        {
+          "id": "qq_7_2",
+          "label": "Quick Quiz 7.2",
+          "inCoordinatorSlides": false,
+          "stem": "Figure 7.4 shows four situations in which a force is applied to an object. In all four cases, the force has the same magnitude, and the displacement of the object is to the right and of the same magnitude. Rank the situations in order of the work done by the force on the object, from most positive to most negative.",
+          "figure": "/figures/lessons/ch7/qq_7_2.webp",
+          "options": [
+            { "key": "A", "text": "c, a, d, b" },
+            { "key": "B", "text": "c, d, a, b" },
+            { "key": "C", "text": "a, c, d, b" },
+            { "key": "D", "text": "b, d, a, c" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "في الحالة (c) القوة مع الإزاحة ($\\theta = 0^\\circ$) فالشغل موجب وأعظم ما يمكن. وفي (a) القوة عمودية ($\\theta = 90^\\circ$) فالشغل صفر. وفي (d) زاوية منفرجة ($90^\\circ < \\theta < 180^\\circ$) فالشغل سالب، وفي (b) عكس الإزاحة تماماً ($\\theta = 180^\\circ$) فهو الأكثر سلبية. الترتيب: c, a, d, b."
+        }
+      ],
+      "linkedQuestionIds": ["final_45-1_q10", "mid2_45-2_q10"]
+    },
+    {
+      "id": "ch7_s3",
+      "order": 3,
+      "section": "7.3",
+      "skillId": "S7.1",
+      "titleAr": "الضرب القياسي لمتجهين",
+      "titleEn": "The Scalar (Dot) Product of Two Vectors",
+      "pointsAr": [
+        "يُعرَّف الضرب القياسي بين متجهين بالصيغة $\\vec{A}\\cdot\\vec{B} = AB\\cos\\theta$، والشغل حالة خاصة منه: $W = \\vec{F}\\cdot\\Delta\\vec{r}$.",
+        "الضرب القياسي إبدالي وتوزيعي، وللمتجهات الوحدة المتعامدة: $\\hat{i}\\cdot\\hat{i} = \\hat{j}\\cdot\\hat{j} = \\hat{k}\\cdot\\hat{k} = 1$ و $\\hat{i}\\cdot\\hat{j} = \\hat{i}\\cdot\\hat{k} = \\hat{j}\\cdot\\hat{k} = 0$.",
+        "باستخدام المركبات نحسب $W = F_x\\Delta x + F_y\\Delta y + F_z\\Delta z$ دون الحاجة لمعرفة الزاوية.",
+        "لإيجاد الزاوية بين متجهين: $\\cos\\theta = \\dfrac{\\vec{A}\\cdot\\vec{B}}{AB}$."
+      ],
+      "terms": [
+        { "symbol": "\\vec{A}\\cdot\\vec{B}", "ar": "الضرب القياسي (النقطي)", "en": "Scalar (dot) product", "unit": "—" },
+        { "symbol": "\\hat{i},\\ \\hat{j},\\ \\hat{k}", "ar": "متجهات الوحدة القياسية", "en": "Unit vectors", "unit": "—" }
+      ],
+      "formula": "\\vec{A}\\cdot\\vec{B} = AB\\cos\\theta = A_x B_x + A_y B_y + A_z B_z",
+      "miniExample": {
+        "problemAr": "تؤثر قوة ثابتة $\\vec{F} = (5.0\\hat{i} + 2.0\\hat{j})\\text{ N}$ على جسيم يتحرك بإزاحة $\\Delta\\vec{r} = (2.0\\hat{i} + 3.0\\hat{j})\\text{ m}$. احسب الشغل المبذول.",
+        "stepsAr": [
+          "نطبق صيغة المركبات للضرب القياسي: $W = F_x\\Delta x + F_y\\Delta y$.",
+          "$W = (5.0)(2.0) + (2.0)(3.0) = 10 + 6 = 16\\text{ J}$."
+        ],
+        "answerAr": "$W = 16\\text{ J}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_7_3",
+          "label": "Quick Quiz 7.3",
+          "inCoordinatorSlides": false,
+          "stem": "Which of the following statements is true about the relationship between $\\vec{A}\\cdot\\vec{B}$ and $(-\\vec{A})\\cdot(-\\vec{B})$?",
+          "options": [
+            { "key": "A", "text": "$\\vec{A}\\cdot\\vec{B} = -[(-\\vec{A})\\cdot(-\\vec{B})]$" },
+            { "key": "B", "text": "If $\\vec{A}\\cdot\\vec{B} = AB\\cos\\theta$, then $(-\\vec{A})\\cdot(-\\vec{B}) = AB\\cos(\\theta + 180^\\circ)$" },
+            { "key": "C", "text": "Both (a) and (b) are true." },
+            { "key": "D", "text": "Neither (a) nor (b) is true." }
+          ],
+          "correctOption": "D",
+          "explanationAr": "الإجابة (d) لأنه لا (a) ولا (b) صحيحة: حاصل ضرب $(-\\vec{A})\\cdot(-\\vec{B})$ يساوي $+\\vec{A}\\cdot\\vec{B}$ لأن عكس اتجاه المتجهين معاً يُبقي الزاوية بينهما ثابتة. أما $\\cos(\\theta + 180^\\circ) = -\\cos\\theta$ فيعطي سالب القيمة الصحيحة."
+        },
+        {
+          "id": "qq_7_4",
+          "label": "Quick Quiz 7.4",
+          "inCoordinatorSlides": false,
+          "stem": "Which of the following statements is true about the relationship between the dot product of two vectors and the product of the magnitudes of the vectors?",
+          "options": [
+            { "key": "A", "text": "$\\vec{A}\\cdot\\vec{B}$ is larger than $AB$" },
+            { "key": "B", "text": "$\\vec{A}\\cdot\\vec{B}$ is smaller than $AB$" },
+            { "key": "C", "text": "$\\vec{A}\\cdot\\vec{B}$ could be larger or smaller than $AB$, depending on the angle between the vectors" },
+            { "key": "D", "text": "$\\vec{A}\\cdot\\vec{B}$ could be equal to $AB$." }
+          ],
+          "correctOption": "D",
+          "explanationAr": "بما أن مدى دالة جيب التمام محصور بين $-1$ و $+1$، فإن $\\vec{A}\\cdot\\vec{B}$ تتراوح بين $-AB$ و $+AB$؛ ولا يمكن أن تتجاوز $AB$، ولكنها تساوي $AB$ عندما $\\theta = 0^\\circ$."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_46-1_q8", "mid2_47-2-mid2-103_q7"]
+    },
+    {
+      "id": "ch7_s4",
+      "order": 4,
+      "section": "7.4",
+      "skillId": "S7.2",
+      "titleAr": "شغل القوة المتغيرة والمساحة تحت المنحنى",
+      "titleEn": "Work Done by a Varying Force and Area Under the Curve",
+      "pointsAr": [
+        "إذا تغيّرت القوة مع الموقع $F_x(x)$ لا يصح استخدام $Fd$، بل يُحسب الشغل بالتكامل من $x_i$ إلى $x_f$.",
+        "هندسياً، يساوي الشغل المساحة المحصورة بين منحنى $(F_x\\text{-}x)$ ومحور الموقع $x$.",
+        "المساحة فوق محور $x$ تُحسب موجبة، والمساحة تحت محور $x$ تُحسب سالبة."
+      ],
+      "terms": [
+        { "symbol": "F_x(x)", "ar": "القوة المتغيرة بدلالة الموقع", "en": "Position-dependent force", "unit": "N" },
+        { "symbol": "\\int_{x_i}^{x_f} F_x\\,dx", "ar": "المساحة الموقّعة تحت المنحنى", "en": "Signed area under F-x curve", "unit": "J" }
+      ],
+      "formula": "W = \\int_{x_i}^{x_f} F_x\\,dx",
+      "figure": "/figures/lessons/ch7/ch7_s4_fx_area.webp",
+      "miniExample": {
+        "problemAr": "تؤثر قوة ثابتة مقدارها $5.0\\text{ N}$ من $x = 0$ إلى $x = 4.0\\text{ m}$، ثم تتناقص خطياً إلى الصفر عند $x = 6.0\\text{ m}$. احسب الشغل الكلي.",
+        "stepsAr": [
+          "الشغل هو مجموع مساحة المستطيل ومساحة المثلث تحت منحنى $(F_x\\text{-}x)$.",
+          "مساحة المستطيل: $(5.0\\text{ N})(4.0\\text{ m}) = 20\\text{ J}$.",
+          "مساحة المثلث: $\\frac{1}{2}(5.0\\text{ N})(2.0\\text{ m}) = 5.0\\text{ J}$، إذن $W = 20 + 5.0 = 25\\text{ J}$."
+        ],
+        "answerAr": "$W = 25\\text{ J}$"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["final_47-2-final-103_q13", "mid2_47-2-mid2-103_q6"]
+    },
+    {
+      "id": "ch7_s5",
+      "order": 5,
+      "section": "7.4",
+      "skillId": "S7.2",
+      "titleAr": "قانون هوك وشغل النابض",
+      "titleEn": "Hooke's Law and Work Done by a Spring",
+      "pointsAr": [
+        "يبذل النابض قوة استرجاع معاكسة للإزاحة عن موضع الاتزان ($x=0$): $F_s = -kx$، حيث $k$ ثابت صلابة النابض بوحدة $\\text{N/m}$.",
+        "شغل قوة النابض عند انتقال الكتلة من $x_i$ إلى $x_f$ هو $W_s = \\frac{1}{2}kx_i^2 - \\frac{1}{2}kx_f^2$.",
+        "شغل قوة خارجية $F_{\\text{app}}$ لشد أو ضغط النابض ببطء يساوي سالب شغل النابض: $W_{\\text{app}} = \\frac{1}{2}kx_f^2 - \\frac{1}{2}kx_i^2$.",
+        "بسبب التربيع $x^2$، مضاعفة مسافة الضغط أو الاستطالة تضاعف الشغل المطلوب أربع مرات."
+      ],
+      "terms": [
+        { "symbol": "k", "ar": "ثابت النابض (الصلابة)", "en": "Spring (force) constant", "unit": "N/m" },
+        { "symbol": "F_s", "ar": "قوة الاسترجاع للنابض", "en": "Spring restoring force", "unit": "N" },
+        { "symbol": "W_s", "ar": "شغل قوة النابض", "en": "Work done by spring", "unit": "J" }
+      ],
+      "formula": "F_s = -kx,\\qquad W_s = \\frac{1}{2}kx_i^2 - \\frac{1}{2}kx_f^2",
+      "figure": "/figures/lessons/ch7/ch7_s5_spring.webp",
+      "miniExample": {
+        "problemAr": "يُعلَّق جسم كتلته $0.55\\text{ kg}$ بنابض رأسي فيستطيل مسافة $2.0\\text{ cm}$ عند الاتزان. احسب ثابت النابض والشغل الذي يبذله النابض خلال هذه الاستطالة.",
+        "stepsAr": [
+          "عند الاتزان: $kd = mg \\implies k = \\dfrac{(0.55)(9.80)}{0.020} = 2.7\\times 10^2\\text{ N/m}$.",
+          "شغل النابض من $x_i = 0$ إلى $x_f = 0.020\\text{ m}$: $W_s = -\\frac{1}{2}kd^2 = -\\frac{1}{2}(270)(0.020)^2 = -5.4\\times 10^{-2}\\text{ J}$."
+        ],
+        "answerAr": "$k = 2.7\\times 10^2\\text{ N/m},\\quad W_s = -5.4\\times 10^{-2}\\text{ J}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_7_5",
+          "label": "Quick Quiz 7.5",
+          "inCoordinatorSlides": true,
+          "stem": "A dart is loaded into a spring-loaded toy dart gun by pushing the spring in by a distance $d$. For the next loading, the spring is compressed a distance $2d$. How much work is required to load the second dart compared to that required to load the first?",
+          "options": [
+            { "key": "A", "text": "four times as much" },
+            { "key": "B", "text": "two times as much" },
+            { "key": "C", "text": "the same" },
+            { "key": "D", "text": "half as much" },
+            { "key": "E", "text": "one-fourth as much." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "لأن الشغل اللازم لضغط النابض يتناسب طردياً مع مربع مسافة الضغط ($W_{\\text{app}} = \\frac{1}{2}kx^2$)، فإن مضاعفة الإزاحة إلى $2d$ تزيد الشغل المطلوب إلى $(2)^2 = 4$ أضعاف."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_46-2_q12", "mid2_46-1_q12"]
+    },
+    {
+      "id": "ch7_s6",
+      "order": 6,
+      "section": "7.5",
+      "skillId": "S7.3",
+      "titleAr": "الطاقة الحركية ونظرية الشغل والطاقة",
+      "titleEn": "Kinetic Energy and the Work–Kinetic Energy Theorem",
+      "pointsAr": [
+        "الطاقة الحركية لجسم كتلته $m$ وسرعته $v$ هي كمية قياسية موجبة دائماً: $K = \\frac{1}{2}mv^2$.",
+        "تنص نظرية الشغل–الطاقة الحركية على أن الشغل الكلي يساوي التغير في الطاقة الحركية: $\\sum W = K_f - K_i = \\Delta K$.",
+        "إذا كان $\\sum W > 0$ تزداد السرعة، وإذا كان $\\sum W < 0$ تتناقص السرعة، وتربط النظرية الشغل بمقدار السرعة لا باتجاهها."
+      ],
+      "terms": [
+        { "symbol": "K", "ar": "الطاقة الحركية", "en": "Kinetic energy", "unit": "J" },
+        { "symbol": "\\sum W", "ar": "الشغل الكلي (المحصل)", "en": "Net work", "unit": "J" },
+        { "symbol": "\\Delta K", "ar": "التغير في الطاقة الحركية", "en": "Change in kinetic energy", "unit": "J" }
+      ],
+      "formula": "K = \\frac{1}{2}mv^2,\\qquad \\sum W = K_f - K_i = \\Delta K",
+      "miniExample": {
+        "problemAr": "تُسحب كتلة $m = 6.0\\text{ kg}$ من السكون على سطح أفقي أملس بقوة أفقية ثابتة $F = 12\\text{ N}$ لمسافة $\\Delta x = 3.0\\text{ m}$. احسب سرعتها النهائية.",
+        "stepsAr": [
+          "الشغل الكلي: $W = F\\Delta x = (12)(3.0) = 36\\text{ J}$.",
+          "بما أن $K_i = 0$ نطبق $W = \\frac{1}{2}mv_f^2 \\implies v_f = \\sqrt{\\dfrac{2W}{m}} = \\sqrt{\\dfrac{2(36)}{6.0}} = 3.5\\text{ m/s}$."
+        ],
+        "answerAr": "$v_f = 3.5\\text{ m/s}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_7_6",
+          "label": "Quick Quiz 7.6",
+          "inCoordinatorSlides": false,
+          "stem": "A dart is loaded into a spring-loaded toy dart gun by pushing the spring in by a distance $d$. For the next loading, the spring is compressed a distance $2d$. How much faster does the second dart leave the gun compared to the first?",
+          "options": [
+            { "key": "A", "text": "four times as fast" },
+            { "key": "B", "text": "two times as fast" },
+            { "key": "C", "text": "the same" },
+            { "key": "D", "text": "half as fast" },
+            { "key": "E", "text": "one-fourth as fast." }
+          ],
+          "correctOption": "B",
+          "explanationAr": "لأن شغل النابض يتناسب مع مربع الضغط ($\\frac{1}{2}kx^2$) والطاقة الحركية تتناسب مع مربع السرعة ($\\frac{1}{2}mv^2$)، فإن $v \\propto x$؛ وبذلك تؤدي مضاعفة الضغط إلى مضاعفة السرعة مرتين."
+        }
+      ],
+      "linkedQuestionIds": ["final_47-2-final-103_q11", "mid2_46-2_q11"]
+    },
+    {
+      "id": "ch7_s7",
+      "order": 7,
+      "section": "7.6",
+      "skillId": "S7.3",
+      "titleAr": "الأنظمة غير المعزولة وانتقال الطاقة",
+      "titleEn": "Nonisolated Systems and Energy Transfer",
+      "pointsAr": [
+        "النظام غير المعزول يتبادل الطاقة مع محيطه الخارجي، بينما لا توجد تفاعلات عبر حدود النظام المعزول.",
+        "آليات نقل الطاقة عبر الحدود تشمل: الشغل، الموجات الميكانيكية (الصوت)، الحرارة، انتقال المادة، النقل الكهربائي، والإشعاع الكهرومغناطيسي.",
+        "مبدأ حفظ الطاقة العام: التغير الكلي في طاقة النظام يساوي مجموع الطاقة المنقولة عبر حدوده: $\\Delta E_{\\text{system}} = \\sum T$."
+      ],
+      "terms": [
+        { "symbol": "\\Delta E_{\\text{system}}", "ar": "التغير في طاقة النظام الكلية", "en": "Total energy change", "unit": "J" },
+        { "symbol": "E_{\\text{int}}", "ar": "الطاقة الداخلية (الحرارية)", "en": "Internal energy", "unit": "J" }
+      ],
+      "formula": "\\Delta E_{\\text{system}} = \\sum T",
+      "quickChecks": [
+        {
+          "id": "qq_7_7",
+          "label": "Quick Quiz 7.7",
+          "inCoordinatorSlides": false,
+          "stem": "By what transfer mechanisms does energy enter and leave (a) your television set; (b) your gasoline-powered lawn mower; (c) your hand-cranked pencil sharpener?",
+          "options": [
+            { "key": "A", "text": "(a) Enters by electrical transmission & electromagnetic radiation; (b) enters by matter transfer (gasoline); (c) enters by work." },
+            { "key": "B", "text": "(a) Enters by heat only; (b) enters by work only; (c) enters by electrical transmission." },
+            { "key": "C", "text": "(a) Enters by matter transfer; (b) enters by electromagnetic radiation; (c) enters by heat." },
+            { "key": "D", "text": "(a) Enters by mechanical waves; (b) enters by electrical transmission; (c) enters by electromagnetic radiation." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "حسب الكتاب المقرر: (a) يدخل التلفاز نقل كهربائي وإشعاع كهرومغناطيسي (الإشارة)، وتخرج منه حرارة وموجات ميكانيكية (صوت) وإشعاع كهرومغناطيسي (ضوء الشاشة). (b) تدخل جزازة العشب طاقة عبر انتقال المادة (البنزين)، وتخرج بشغل وصوت وحرارة. (c) تدخل البراية اليدوية طاقة بالشغل من اليد، وتخرج بشغل على القلم وصوت."
+        },
+        {
+          "id": "qq_7_8",
+          "label": "Quick Quiz 7.8",
+          "inCoordinatorSlides": false,
+          "stem": "Consider a block sliding over a horizontal surface with friction. Ignore any sound the sliding might make. If we consider the system to be the block, this system is",
+          "options": [
+            { "key": "A", "text": "isolated" },
+            { "key": "B", "text": "nonisolated" },
+            { "key": "C", "text": "impossible to determine." }
+          ],
+          "correctOption": "B",
+          "explanationAr": "إذا كان النظام هو الكتلة وحدها، فإن قوة الاحتكاك الصادرة من السطح تمثل تفاعلاً خارجياً مع البيئة المحيطة، لذا فالنظام غير معزول (nonisolated)."
+        },
+        {
+          "id": "qq_7_9",
+          "label": "Quick Quiz 7.9",
+          "inCoordinatorSlides": false,
+          "stem": "If we consider the system in Quick Quiz 7.8 to be the surface, this system is",
+          "options": [
+            { "key": "A", "text": "isolated" },
+            { "key": "B", "text": "nonisolated" },
+            { "key": "C", "text": "impossible to determine." }
+          ],
+          "correctOption": "B",
+          "explanationAr": "إذا كان النظام هو السطح وحده، فإن قوة الاحتكاك من الكتلة تمثل تفاعلاً مع محيط السطح، لذا فالنظام غير معزول (nonisolated)."
+        },
+        {
+          "id": "qq_7_10",
+          "label": "Quick Quiz 7.10",
+          "inCoordinatorSlides": false,
+          "stem": "If we consider the system in Quick Quiz 7.8 to be the block and the surface, this system is",
+          "options": [
+            { "key": "A", "text": "isolated" },
+            { "key": "B", "text": "nonisolated" },
+            { "key": "C", "text": "impossible to determine." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "عندما يضم النظام الكتلة والسطح معاً، تصبح قوة الاحتكاك قوة داخلية لا تمثل تفاعلاً مع المحيط الخارجي، فيكون النظام معزولاً (isolated)."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_45-2_q11", "final_43-1_q16"]
+    },
+    {
+      "id": "ch7_s8",
+      "order": 8,
+      "section": "7.7",
+      "skillId": "S7.3",
+      "titleAr": "حالات تتضمن الاحتكاك الحركي",
+      "titleEn": "Situations Involving Kinetic Friction",
+      "pointsAr": [
+        "يؤدي الاحتكاك الحركي $f_k$ إلى تحويل الطاقة الحركية إلى طاقة داخلية $E_{\\text{int}}$ (ارتفاع درجة حرارة السطحين).",
+        "النقص في الطاقة الحركية بسبب الاحتكاك على مسافة $d$ يساوي $\\Delta K_{\\text{friction}} = -f_k d$.",
+        "مع وجود قوى أخرى تؤثر على الجسم نكتب: $K_f = K_i - f_k d + \\sum W_{\\text{other}}$."
+      ],
+      "terms": [
+        { "symbol": "f_k", "ar": "قوة الاحتكاك الحركي", "en": "Kinetic friction force", "unit": "N" },
+        { "symbol": "d", "ar": "المسافة المقطوعة مع الاحتكاك", "en": "Sliding distance", "unit": "m" }
+      ],
+      "formula": "\\Delta K = -f_k d + \\sum W_{\\text{other}}",
+      "miniExample": {
+        "problemAr": "في مثال الكتلة $m = 6.0\\text{ kg}$ المسحوبة من السكون بقوة أفقية $12\\text{ N}$ لمسافة $3.0\\text{ m}$، أوجد سرعتها النهائية إذا كان $\\mu_k = 0.15$.",
+        "stepsAr": [
+          "قوة الاحتكاك: $f_k = \\mu_k mg = (0.15)(6.0)(9.80) = 8.82\\text{ N}$.",
+          "$\\Delta K = W_{\\text{app}} - f_k d = (12)(3.0) - (8.82)(3.0) = 36 - 26.5 = 9.5\\text{ J}$.",
+          "$v_f = \\sqrt{\\dfrac{2(9.5)}{6.0}} = 1.8\\text{ m/s}$."
+        ],
+        "answerAr": "$v_f = 1.8\\text{ m/s}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_7_11",
+          "label": "Quick Quiz 7.11",
+          "inCoordinatorSlides": false,
+          "stem": "You are traveling along a freeway at $65\\text{ mi/h}$. Your car has kinetic energy. You suddenly skid to a stop because of congestion in traffic. Where is the kinetic energy that your car once had?",
+          "options": [
+            { "key": "A", "text": "All of it is in internal energy in the road." },
+            { "key": "B", "text": "All of it is in internal energy in the tires." },
+            { "key": "C", "text": "Some of it has transformed to internal energy and some of it transferred away by mechanical waves." },
+            { "key": "D", "text": "All of it is transferred away from your car by various mechanisms." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "ترتفع حرارة المكابح والطريق والإطارات فيتحول جزء من الطاقة الحركية إلى طاقة داخلية، كما أن صوت الانزلاق يمثل طاقة تنتقل بعيداً عبر موجات ميكانيكية."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_46-1_q9", "mid2_45-1_q10"]
+    },
+    {
+      "id": "ch7_s9",
+      "order": 9,
+      "section": "7.8",
+      "skillId": "S7.4",
+      "titleAr": "القدرة المتوسطة واللحظية",
+      "titleEn": "Average and Instantaneous Power",
+      "pointsAr": [
+        "القدرة هي المعدل الزمني لنقل الطاقة أو بذل الشغل، وهي كمية قياسية.",
+        "القدرة المتوسطة: $\\overline{\\mathcal{P}} = \\dfrac{W}{\\Delta t}$، أما القدرة اللحظية لقوة تؤثر على جسم سرعته $\\vec{v}$ فهي $\\mathcal{P} = \\vec{F}\\cdot\\vec{v}$.",
+        "بصورة عامة لأي نوع من انتقال الطاقة تُعرَّف القدرة اللحظية بالصيغة $\\mathcal{P} = \\dfrac{dE}{dt}$."
+      ],
+      "terms": [
+        { "symbol": "\\mathcal{P}", "ar": "القدرة الميكانيكية", "en": "Power", "unit": "W" },
+        { "symbol": "\\Delta t", "ar": "الفترة الزمنية", "en": "Time interval", "unit": "s" },
+        { "symbol": "\\vec{v}", "ar": "السرعة المتجهة اللحظية", "en": "Instantaneous velocity", "unit": "m/s" }
+      ],
+      "formula": "\\overline{\\mathcal{P}} = \\frac{W}{\\Delta t},\\qquad \\mathcal{P} = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v}",
+      "miniExample": {
+        "problemAr": "يرفع محرك كتلة مقدارها $100\\text{ kg}$ رأسياً إلى أعلى بسرعة ثابتة $v = 3.00\\text{ m/s}$. احسب القدرة التي يبذلها المحرك.",
+        "stepsAr": [
+          "بما أن السرعة ثابتة فإن قوة الرفع تساوي الوزن: $F = mg = (100)(9.80) = 980\\text{ N}$.",
+          "القدرة اللحظية: $\\mathcal{P} = Fv = (980\\text{ N})(3.00\\text{ m/s}) = 2.94\\times 10^3\\text{ W}$."
+        ],
+        "answerAr": "$\\mathcal{P} = 2.94\\text{ kW}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_7_12",
+          "label": "Quick Quiz 7.12",
+          "inCoordinatorSlides": false,
+          "stem": "An older model car accelerates from rest to speed $v$ in $10$ seconds. A newer, more powerful sports car accelerates from rest to $2v$ in the same time period. What is the ratio of the power of the newer car to that of the older car?",
+          "options": [
+            { "key": "A", "text": "$0.25$" },
+            { "key": "B", "text": "$0.5$" },
+            { "key": "C", "text": "$1$" },
+            { "key": "D", "text": "$2$" },
+            { "key": "E", "text": "$4$" }
+          ],
+          "correctOption": "E",
+          "explanationAr": "لأن السرعة تضاعفت إلى $2v$ فإن الطاقة الحركية المكتسبة ($\\frac{1}{2}mv^2$) تضاعفت أربع مرات خلال نفس الزمن $\\Delta t$، وبالتالي تكون نسبة القدرة $\\mathcal{P}_{\\text{new}}/\\mathcal{P}_{\\text{old}} = 4$."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_47-2-mid2-103_q8", "mid2_45-2_q15"]
+    },
+    {
+      "id": "ch7_s10",
+      "order": 10,
+      "section": "7.8",
+      "skillId": "S7.4",
+      "titleAr": "وحدات القدرة وتطبيقات المصعد",
+      "titleEn": "Power Units and Elevator Applications",
+      "pointsAr": [
+        "وحدة القدرة في النظام الدولي هي الواط: $1\\text{ W} = 1\\text{ J/s} = 1\\text{ kg}\\cdot\\text{m}^2/\\text{s}^3$، والحصان الميكانيكي: $1\\text{ hp} = 746\\text{ W}$.",
+        "الكيلوواط-ساعة ($\\text{kWh}$) هي وحدة طاقة لا قدرة: $1\\text{ kWh} = 3.60\\times 10^6\\text{ J}$.",
+        "في مسائل المصعد: نجد قوة الشد $T$ أولاً من قانون نيوتن الثاني ($T = M(g+a) + f$) ثم نحسب القدرة: $\\mathcal{P} = Tv$."
+      ],
+      "terms": [
+        { "symbol": "\\text{W}", "ar": "الواط (وحدة القدرة)", "en": "Watt", "unit": "J/s" },
+        { "symbol": "\\text{hp}", "ar": "الحصان الميكانيكي", "en": "Horsepower", "unit": "746 W" },
+        { "symbol": "\\text{kWh}", "ar": "الكيلوواط-ساعة (وحدة طاقة)", "en": "Kilowatt-hour", "unit": "3.60×10⁶ J" }
+      ],
+      "formula": "1\\text{ hp} = 746\\text{ W},\\qquad 1\\text{ kWh} = 3.60\\times 10^6\\text{ J},\\qquad \\mathcal{P} = Tv",
+      "miniExample": {
+        "problemAr": "مصعد كتلته الكلية مع الركاب $M = 1800\\text{ kg}$ يتحرك لأعلى بسرعة ثابتة $v = 3.00\\text{ m/s}$ ضد قوة احتكاك $f = 4000\\text{ N}$. احسب القدرة اللازمة من المحرك.",
+        "stepsAr": [
+          "السرعة ثابتة إذن $a = 0$ ومنه $T = Mg + f = (1800)(9.80) + 4000 = 2.16\\times 10^4\\text{ N}$.",
+          "القدرة: $\\mathcal{P} = Tv = (2.16\\times 10^4)(3.00) = 6.48\\times 10^4\\text{ W}$."
+        ],
+        "answerAr": "$\\mathcal{P} = 6.48\\times 10^4\\text{ W}$"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["final_47-2-final-103_q16", "mid2_47-1_q10"]
+    }
+  ]
+}

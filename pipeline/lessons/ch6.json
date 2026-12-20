@@ -1,0 +1,318 @@
+{
+  "chapterId": "ch6",
+  "titleAr": "الحركة الدائرية وتطبيقات قوانين نيوتن",
+  "titleEn": "Circular Motion and Other Applications of Newton's Laws",
+  "sections": "6.1",
+  "sourceSlides": "CH6_MA_v2.pdf",
+  "steps": [
+    {
+      "id": "ch6_s1",
+      "order": 1,
+      "section": "6.1",
+      "skillId": "S6.1",
+      "titleAr": "القوة المسببة للتسارع المركزي",
+      "titleEn": "Force Causing Centripetal Acceleration",
+      "pointsAr": [
+        "الجسم المتحرك بسرعة ثابتة $v$ في مسار دائري نصف قطره $r$ يمتلك تسارعاً مركزياً $a_c = \\frac{v^2}{r}$ يتجه دائماً نحو مركز الدائرة ويكون عمودياً على السرعة.",
+        "بتطبيق قانون نيوتن الثاني باتجاه المركز نحصل على: $\\sum F = m a_c = m\\frac{v^2}{r}$.",
+        "القوة المركزية ليست نوعاً جديداً من القوى، بل هي دَور تؤديه قوى مألوفة (كالشد أو الاحتكاك أو العمودية أو الجاذبية).",
+        "إذا انقطع الخيط أو اختفت القوة المركزية ينطلق الجسم في خط مستقيم مماسي للمسار الدائري عند نقطة الانقطاع."
+      ],
+      "terms": [
+        {
+          "symbol": "a_c",
+          "ar": "التسارع المركزي",
+          "en": "Centripetal acceleration",
+          "unit": "m/s²"
+        },
+        {
+          "symbol": "r",
+          "ar": "نصف قطر المسار الدائري",
+          "en": "Radius of circle",
+          "unit": "m"
+        }
+      ],
+      "formula": "\\sum F = m a_c = m\\frac{v^2}{r}",
+      "figure": "/figures/lessons/ch6/ch6_s1_circle.webp",
+      "quickChecks": [
+        {
+          "id": "qq_6_1",
+          "label": "Quick Quiz 6.1",
+          "inCoordinatorSlides": true,
+          "stem": "You are riding on a Ferris wheel (Fig. 6.3) that is rotating with constant speed. The car in which you are riding always maintains its correct upward orientation—it does not invert. What is the direction of your centripetal acceleration when you are at the top of the wheel? (a) upward (b) downward (c) impossible to determine. What is the direction of your centripetal acceleration when you are at the bottom of the wheel? (d) upward (e) downward (f) impossible to determine.",
+          "figure": "/figures/lessons/ch6/qq_6_1.webp",
+          "options": [
+            {
+              "key": "A",
+              "text": "Top: upward (a); Bottom: upward (d)"
+            },
+            {
+              "key": "B",
+              "text": "Top: downward (b); Bottom: upward (d)"
+            },
+            {
+              "key": "C",
+              "text": "Top: upward (a); Bottom: downward (e)"
+            },
+            {
+              "key": "D",
+              "text": "Top: downward (b); Bottom: downward (e)"
+            },
+            {
+              "key": "E",
+              "text": "Impossible to determine (c, f)"
+            }
+          ],
+          "correctOption": "B",
+          "explanationAr": "يتجه التسارع المركزي دائماً نحو مركز المسار الدائري؛ فعند أعلى نقطة يكون المركز للأسفل (b)، وعند أخفض نقطة يكون المركز للأعلى (d)."
+        },
+        {
+          "id": "qq_6_2",
+          "label": "Quick Quiz 6.2",
+          "inCoordinatorSlides": true,
+          "stem": "You are riding on the Ferris wheel of Quick Quiz 6.1. What is the direction of the normal force exerted by the seat on you when you are at the top of the wheel? (a) upward (b) downward (c) impossible to determine. What is the direction of the normal force exerted by the seat on you when you are at the bottom of the wheel? (d) upward (e) downward (f) impossible to determine.",
+          "figure": "/figures/lessons/ch6/qq_6_1.webp",
+          "options": [
+            {
+              "key": "A",
+              "text": "Top: upward (a); Bottom: upward (d)"
+            },
+            {
+              "key": "B",
+              "text": "Top: downward (b); Bottom: upward (d)"
+            },
+            {
+              "key": "C",
+              "text": "Top: upward (a); Bottom: downward (e)"
+            },
+            {
+              "key": "D",
+              "text": "Top: downward (b); Bottom: downward (e)"
+            },
+            {
+              "key": "E",
+              "text": "Impossible to determine (c, f)"
+            }
+          ],
+          "correctOption": "A",
+          "explanationAr": "القوة العمودية تكون دائماً عمودية على السطح المؤثر بها. وبما أن العربة تحافظ على وضعها المستقيم للأعلى عند جميع نقاط الدوران، فإن المقعد يدفعك للأعلى في كلٍ من القمة (a) والقاع (d)."
+        }
+      ],
+      "linkedQuestionIds": [
+        "mid2_46-2_q7",
+        "mid2_47-1_q6"
+      ]
+    },
+    {
+      "id": "ch6_s2",
+      "order": 2,
+      "section": "6.1",
+      "skillId": "S6.1",
+      "titleAr": "كرة تدور أفقياً بخيط مشدود",
+      "titleEn": "Horizontal String-Tethered Circular Motion",
+      "pointsAr": [
+        "عند تدوير كرة كتلتها $m$ أفقياً بخيط طوله $r$، فإن قوة الشد $T$ هي التي توفر القوة المركزية: $T = m\\frac{v^2}{r}$.",
+        "أقصى سرعة آمنة قبل انقطاع الخيط تتحقق عند أقصى شد يتحمله: $v_{\\max} = \\sqrt{\\frac{T_{\\max} r}{m}}$.",
+        "عند ثبات السرعة $v$، كلما زاد نصف القطر $r$ قلّ الشد المطلوب ($T \\propto 1/r$) فأصبح الخيط أقل عرضة للانقطاع."
+      ],
+      "terms": [
+        {
+          "symbol": "T_{\\max}",
+          "ar": "أقصى شد يتحمله الخيط",
+          "en": "Maximum cord tension",
+          "unit": "N"
+        },
+        {
+          "symbol": "v_{\\max}",
+          "ar": "السرعة القصوى",
+          "en": "Maximum speed",
+          "unit": "m/s"
+        }
+      ],
+      "formula": "T = m\\frac{v^2}{r},\\qquad v_{\\max} = \\sqrt{\\frac{T_{\\max}\\,r}{m}}",
+      "miniExample": {
+        "problemAr": "كرة كتلتها $0.500\\,\\text{kg}$ مربوطة بخيط طوله $1.50\\,\\text{m}$ يدور أفقياً. إذا كان أقصى شد يتحمله الخيط $50.0\\,\\text{N}$، ما أقصى سرعة للكرة قبل انقطاعه؟",
+        "stepsAr": [
+          "نعوّض في علاقة السرعة القصوى: $v_{\\max} = \\sqrt{\\frac{T_{\\max} r}{m}}$.",
+          "$v_{\\max} = \\sqrt{\\frac{(50.0)(1.50)}{0.500}} = \\sqrt{150} = 12.2\\,\\text{m/s}$."
+        ],
+        "answerAr": "$v_{\\max} = 12.2\\,\\text{m/s}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid2_47-2-mid2-103_q4",
+        "mid2_46-2_q8"
+      ]
+    },
+    {
+      "id": "ch6_s3",
+      "order": 3,
+      "section": "6.1",
+      "skillId": "S6.1",
+      "titleAr": "البندول المخروطي",
+      "titleEn": "The Conical Pendulum",
+      "pointsAr": [
+        "يتحرك جسم البندول المخروطي في مسار دائري أفقي نصف قطره $r = L\\sin\\theta$ بينما يصنع الخيط زاوية $\\theta$ مع الرأسي.",
+        "في الاتجاه الرأسي (اتزان): $T\\cos\\theta = mg$.",
+        "في الاتجاه الأفقي (نحو المركز): $T\\sin\\theta = m\\frac{v^2}{r}$.",
+        "بقسمة المعادلتين نُزيل $T$ و$m$ فنحصل على $\\tan\\theta = \\frac{v^2}{rg}$، وبالتالي السرعة $v = \\sqrt{rg\\tan\\theta} = \\sqrt{Lg\\sin\\theta\\tan\\theta}$ لا تعتمد على الكتلة."
+      ],
+      "terms": [
+        {
+          "symbol": "L",
+          "ar": "طول خيط البندول",
+          "en": "String length",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\theta",
+          "ar": "زاوية ميل الخيط مع الرأسي",
+          "en": "Angle with vertical",
+          "unit": "°"
+        }
+      ],
+      "formula": "\\tan\\theta = \\frac{v^2}{r g},\\qquad v = \\sqrt{L g \\sin\\theta \\tan\\theta}",
+      "figure": "/figures/lessons/ch6/ch6_s3_conical.webp",
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid2_47-2-mid2-103_q3"
+      ]
+    },
+    {
+      "id": "ch6_s4",
+      "order": 4,
+      "section": "6.1",
+      "skillId": "S6.1",
+      "titleAr": "المنعطفات الأفقية والاحتكاك السكوني",
+      "titleEn": "Flat Curves and Static Friction",
+      "pointsAr": [
+        "في المنعطف الأفقي المستوي، توفر قوة الاحتكاك السكوني بين الإطارات والطريق القوة المركزية: $f_s = m\\frac{v^2}{r}$.",
+        "الاحتكاك سكوني وليس حركياً لأن الإطارات لا تنزلق جانبياً نحو الخارج ما دامت السيارة ملتزمة بالمسار.",
+        "عند وشك الانزلاق يكون $f_{s,\\max} = \\mu_s n = \\mu_s mg$، فنحصل على أقصى سرعة آمنة $v_{\\max} = \\sqrt{\\mu_s g r}$.",
+        "تختصر الكتلة $m$؛ لذلك لا تعتمد السرعة القصوى الآمنة على كتلة المركبة."
+      ],
+      "terms": [
+        {
+          "symbol": "\\mu_s",
+          "ar": "معامل الاحتكاك السكوني",
+          "en": "Static friction coefficient",
+          "unit": "—"
+        },
+        {
+          "symbol": "v_{\\max}",
+          "ar": "أقصى سرعة دون انزلاق",
+          "en": "Max safe curve speed",
+          "unit": "m/s"
+        }
+      ],
+      "formula": "f_s = m\\frac{v^2}{r},\\qquad v_{\\max} = \\sqrt{\\mu_s g r}",
+      "figure": "/figures/lessons/ch6/ch6_s4_flat_curve.webp",
+      "miniExample": {
+        "problemAr": "سيارة كتلتها $1500\\,\\text{kg}$ تدخل منعطفاً أفقياً نصف قطره $35.0\\,\\text{m}$ ومعامل الاحتكاك السكوني $\\mu_s = 0.500$. ما أقصى سرعة لتجاوز المنعطف بأمان؟",
+        "stepsAr": [
+          "نطبق $v_{\\max} = \\sqrt{\\mu_s g r}$ مباشرة دون الحاجة للكتلة.",
+          "$v_{\\max} = \\sqrt{(0.500)(9.80)(35.0)} = 13.1\\,\\text{m/s}$."
+        ],
+        "answerAr": "$v_{\\max} = 13.1\\,\\text{m/s}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid2_46-2_q9",
+        "mid2_47-1_q5"
+      ]
+    },
+    {
+      "id": "ch6_s5",
+      "order": 5,
+      "section": "6.1",
+      "skillId": "S6.1",
+      "titleAr": "المنعطف المائل الأملس",
+      "titleEn": "The Banked Exit Ramp",
+      "pointsAr": [
+        "يُمال الطريق بزاوية $\\theta$ نحو داخل المنعطف بحيث تتجاوز السيارة المنعطف بسرعة التصميم دون الاعتماد على الاحتكاك.",
+        "المركبة الأفقية للقوة العمودية توفر القوة المركزية: $n\\sin\\theta = m\\frac{v^2}{r}$.",
+        "والمركبة الرأسية توازن الوزن: $n\\cos\\theta = mg$.",
+        "بقسمة المعادلتين نجد زاوية الميل المثالية: $\\tan\\theta = \\frac{v^2}{rg}$ وهي مستقلة عن كتلة السيارة."
+      ],
+      "terms": [
+        {
+          "symbol": "\\theta",
+          "ar": "زاوية ميل الطريق",
+          "en": "Banking angle",
+          "unit": "°"
+        },
+        {
+          "symbol": "n\\sin\\theta",
+          "ar": "المركبة المركزية للعمودية",
+          "en": "Radial normal component",
+          "unit": "N"
+        }
+      ],
+      "formula": "n\\sin\\theta = m\\frac{v^2}{r},\\quad n\\cos\\theta = mg \\implies \\tan\\theta = \\frac{v^2}{r g}",
+      "figure": "/figures/lessons/ch6/ch6_s5_banked.webp",
+      "miniExample": {
+        "problemAr": "ما زاوية الميل المثالية لمنعطف أملس نصف قطره $50.0\\,\\text{m}$ مصمم لسرعة $13.4\\,\\text{m/s}$؟",
+        "stepsAr": [
+          "$\\tan\\theta = \\frac{v^2}{rg} = \\frac{(13.4)^2}{(50.0)(9.80)} = 0.366$.",
+          "$\\theta = \\tan^{-1}(0.366) \\approx 20.1^\\circ$."
+        ],
+        "answerAr": "$\\theta = 20.1^\\circ$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid2_47-2-mid2-103_q2",
+        "final_47-1_q10"
+      ]
+    },
+    {
+      "id": "ch6_s6",
+      "order": 6,
+      "section": "6.1",
+      "skillId": "S6.2",
+      "titleAr": "الحركة الدائرية الرأسية بسرعة ثابتة",
+      "titleEn": "Vertical Circular Motion (Loop-the-Loop)",
+      "pointsAr": [
+        "في مسار دائري رأسي بسرعة ثابتة (مثل مناورة الطائرة في مثال 6.6)، يتجه الوزن $mg$ دائماً للأسفل بينما يتجه المركز للأعلى عند القاع وللأسفل عند القمة.",
+        "عند أخفض نقطة (القاع): $n_{\\text{bot}} - mg = m\\frac{v^2}{r} \\implies n_{\\text{bot}} = mg\\left(1 + \\frac{v^2}{rg}\\right)$ ويشعر الطيار بأنه أثقل.",
+        "عند أعلى نقطة داخل الحلقة (القمة): $n_{\\text{top}} + mg = m\\frac{v^2}{r} \\implies n_{\\text{top}} = mg\\left(\\frac{v^2}{rg} - 1\\right)$ ويشعر بأنه أخف.",
+        "أدنى سرعة لحفظ المسار الدائري عند القمة (انعدام الضغط أو الشد) هي $v_{\\min} = \\sqrt{gr}$."
+      ],
+      "terms": [
+        {
+          "symbol": "n_{\\text{bot}}",
+          "ar": "القوة العمودية عند القاع",
+          "en": "Normal force at bottom",
+          "unit": "N"
+        },
+        {
+          "symbol": "n_{\\text{top}}",
+          "ar": "القوة العمودية عند القمة",
+          "en": "Normal force at top",
+          "unit": "N"
+        },
+        {
+          "symbol": "v_{\\min}",
+          "ar": "أدنى سرعة عند القمة",
+          "en": "Minimum top speed",
+          "unit": "m/s"
+        }
+      ],
+      "formula": "n_{\\text{bot}} - mg = m\\frac{v^2}{r},\\qquad n_{\\text{top}} + mg = m\\frac{v^2}{r},\\qquad v_{\\min} = \\sqrt{g r}",
+      "figure": "/figures/lessons/ch6/ch6_s6_loop.webp",
+      "miniExample": {
+        "problemAr": "ينفّذ طيار حلقة رأسية نصف قطرها $2.70\\,\\text{km}$ بسرعة ثابتة $225\\,\\text{m/s}$. أوجد قوة المقعد عليه عند القاع والقمة بدلالة وزنه $mg$.",
+        "stepsAr": [
+          "نحسب النسبة: $\\frac{v^2}{rg} = \\frac{(225)^2}{(2.70 \\times 10^3)(9.80)} = 1.913$.",
+          "عند القاع: $n_{\\text{bot}} = mg(1 + 1.913) = 2.91\\,mg$.",
+          "عند القمة: $n_{\\text{top}} = mg(1.913 - 1) = 0.913\\,mg$."
+        ],
+        "answerAr": "$n_{\\text{bot}} = 2.91\\,mg,\\quad n_{\\text{top}} = 0.913\\,mg$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "final_43-2_q16",
+        "final_43-1_q14"
+      ]
+    }
+  ]
+}

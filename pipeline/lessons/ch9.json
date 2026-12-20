@@ -1,0 +1,531 @@
+{
+  "chapterId": "ch9",
+  "titleAr": "كمية الحركة والتصادمات",
+  "titleEn": "Linear Momentum and Collisions",
+  "sections": "9.1–9.4",
+  "sourceSlides": "CH9_MA_v2.pdf",
+  "steps": [
+    {
+      "id": "ch9_s1",
+      "order": 1,
+      "section": "9.1",
+      "skillId": "S9.1",
+      "titleAr": "كمية الحركة الخطية وعلاقتها بالطاقة الحركية",
+      "titleEn": "Linear Momentum and Kinetic Energy",
+      "pointsAr": [
+        "كمية الحركة الخطية (الزخم) هي حاصل ضرب الكتلة في السرعة المتجهة: $\\vec{p} = m\\vec{v}$، وهي كمية متجهة في نفس اتجاه $\\vec{v}$ ووحدتها $\\text{kg}\\cdot\\text{m/s}$.",
+        "في الفضاء ثلاثي الأبعاد تُحلَّل إلى ثلاث مركبات مستقلة: $p_x = mv_x$ و$p_y = mv_y$ و$p_z = mv_z$.",
+        "ترتبط الطاقة الحركية بمقدار الزخم بالعلاقة $K = \\frac{p^2}{2m}$، أي أن $p = \\sqrt{2mK}$؛ لذلك عند تساوي $K$ يملك الجسم الأكبر كتلة زخماً أكبر."
+      ],
+      "terms": [
+        {
+          "symbol": "\\vec{p}",
+          "ar": "كمية الحركة الخطية (الزخم)",
+          "en": "Linear momentum",
+          "unit": "kg·m/s"
+        },
+        {
+          "symbol": "m",
+          "ar": "الكتلة",
+          "en": "Mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "\\vec{v}",
+          "ar": "السرعة المتجهة",
+          "en": "Velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "K",
+          "ar": "الطاقة الحركية",
+          "en": "Kinetic energy",
+          "unit": "J"
+        }
+      ],
+      "formula": "\\vec{p} = m\\vec{v}, \\qquad K = \\frac{p^2}{2m}",
+      "miniExample": {
+        "problemAr": "جسم كتلته $3.0\\text{ kg}$ يتحرك بسرعة $(3.0\\hat{i} - 4.0\\hat{j})\\text{ m/s}$. احسب مقدار كمية حركته وطاقته الحركية.",
+        "stepsAr": [
+          "متجه الزخم: $\\vec{p} = m\\vec{v} = 3.0(3.0\\hat{i} - 4.0\\hat{j}) = (9.0\\hat{i} - 12.0\\hat{j})\\text{ kg}\\cdot\\text{m/s}$.",
+          "مقدار الزخم: $p = \\sqrt{9.0^2 + (-12.0)^2} = \\sqrt{225} = 15\\text{ kg}\\cdot\\text{m/s}$.",
+          "الطاقة الحركية: $K = \\frac{p^2}{2m} = \\frac{15^2}{2(3.0)} = 37.5\\text{ J}$."
+        ],
+        "answerAr": "$p = 15\\text{ kg}\\cdot\\text{m/s},\\quad K = 37.5\\text{ J}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_9_1",
+          "label": "Quick Quiz 9.1",
+          "inCoordinatorSlides": true,
+          "stem": "Two objects have equal kinetic energies. How do the magnitudes of their momenta compare?",
+          "options": [
+            { "key": "A", "text": "$p_1 < p_2$" },
+            { "key": "B", "text": "$p_1 = p_2$" },
+            { "key": "C", "text": "$p_1 > p_2$" },
+            { "key": "D", "text": "Not enough information to tell." }
+          ],
+          "correctOption": "D",
+          "explanationAr": "لأن $p = \\sqrt{2mK}$، فتساوي الطاقة الحركية $K_1 = K_2$ وحده لا يكفي لمقارنة الزخمين ما لم نعرف كتلتي الجسمين أو سرعتيهما؛ فمثلاً جسم كتلته $1\\text{ kg}$ بسرعة $2\\text{ m/s}$ وجسم كتلته $4\\text{ kg}$ بسرعة $1\\text{ m/s}$ لهما نفس $K = 2\\text{ J}$ لكن زخمين مختلفين ($2$ و$4\\text{ kg}\\cdot\\text{m/s}$)."
+        },
+        {
+          "id": "qq_9_2",
+          "label": "Quick Quiz 9.2",
+          "inCoordinatorSlides": true,
+          "stem": "Your physical education teacher throws a baseball to you at a certain speed, and you catch it. The teacher is next going to throw you a medicine ball whose mass is ten times the mass of the baseball. You can have the medicine ball thrown with (a) the same speed as the baseball, (b) the same momentum, or (c) the same kinetic energy. Rank these choices from easiest to hardest to catch.",
+          "options": [
+            { "key": "A", "text": "(b), (c), (a)" },
+            { "key": "B", "text": "(a), (c), (b)" },
+            { "key": "C", "text": "(c), (b), (a)" },
+            { "key": "D", "text": "(a), (b), (c)" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "كلما قلت سرعة الكرة كان الإمساك بها أسهل. بما أن كتلة الكرة الطبية $10m$: عند نفس الزخم (b) تكون سرعتها $v/10$، وعند نفس الطاقة الحركية (c) تكون سرعتها $v/\\sqrt{10} \\approx 0.32v$، وعند نفس السرعة (a) تكون سرعتها $v$؛ لذا الترتيب من الأسهل للأصعب: **(b), (c), (a)**."
+        }
+      ],
+      "linkedQuestionIds": [
+        "final_47-2-final-103_q17",
+        "final_46-1_q17"
+      ]
+    },
+    {
+      "id": "ch9_s2",
+      "order": 2,
+      "section": "9.1",
+      "skillId": "S9.1",
+      "titleAr": "قانون نيوتن الثاني وحفظ كمية الحركة",
+      "titleEn": "Newton's Second Law and Conservation of Momentum",
+      "pointsAr": [
+        "الصيغة العامة لقانون نيوتن الثاني هي $\\sum\\vec{F} = \\frac{d\\vec{p}}{dt}$، وتساوي المعدل الزمني لتغير كمية الحركة.",
+        "في النظام المعزول (لا تؤثر عليه قوى خارجية محصلة) تكون القوى الداخلية أزواج فعل ورد فعل ($\\vec{F}_{12} = -\\vec{F}_{21}$)، لذا يظل الزخم الكلي ثابتاً: $\\vec{p}_{\\text{tot}} = \\vec{p}_1 + \\vec{p}_2 = \\text{const}$.",
+        "يُحفظ الزخم في كل محور على حدة: $p_{ix} = p_{fx}$، $p_{iy} = p_{fy}$، $p_{iz} = p_{fz}$، حتى لو تغير زخم كل جسم بمفرده."
+      ],
+      "terms": [
+        {
+          "symbol": "\\sum \\vec{F}",
+          "ar": "محصلة القوى الخارجية",
+          "en": "Net external force",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\vec{p}_{\\text{tot}}",
+          "ar": "الزخم الكلي للنظام",
+          "en": "Total system momentum",
+          "unit": "kg·m/s"
+        }
+      ],
+      "formula": "\\sum \\vec{F} = \\frac{d\\vec{p}}{dt}, \\qquad \\vec{p}_{1i} + \\vec{p}_{2i} = \\vec{p}_{1f} + \\vec{p}_{2f}",
+      "miniExample": {
+        "problemAr": "صبي كتلته $50\\text{ kg}$ يقف على جليد أملس ويدفع كرة كتلتها $2.0\\text{ kg}$ أفقياً بسرعة $+10\\text{ m/s}$. ما مقدار التغير في زخم كل منهما؟",
+        "stepsAr": [
+          "النظام (الصبي + الكرة) معزول أفقياً، وزخمه الابتدائي صفر.",
+          "تغير زخم الكرة: $\\Delta p_{\\text{ball}} = (2.0)(10) - 0 = +20\\text{ kg}\\cdot\\text{m/s}$.",
+          "من حفظ الزخم $\\Delta p_{\\text{boy}} = -\\Delta p_{\\text{ball}} = -20\\text{ kg}\\cdot\\text{m/s}$."
+        ],
+        "answerAr": "$\\Delta p_{\\text{ball}} = +20\\text{ kg}\\cdot\\text{m/s},\\quad \\Delta p_{\\text{boy}} = -20\\text{ kg}\\cdot\\text{m/s}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_9_3",
+          "label": "Quick Quiz 9.3",
+          "inCoordinatorSlides": false,
+          "stem": "A ball is released and falls toward the ground with no air resistance. The isolated system for which momentum is conserved is:",
+          "options": [
+            { "key": "A", "text": "the ball" },
+            { "key": "B", "text": "the Earth" },
+            { "key": "C", "text": "the ball and the Earth" },
+            { "key": "D", "text": "impossible to determine" }
+          ],
+          "correctOption": "C",
+          "explanationAr": "الكرة والأرض تتبادلان قوة الجاذبية، لذا لا يُعد أيٌّ منهما منفرداً نظاماً معزولاً. يجب ضم الكرة والأرض معاً ليصبح التجاذب قوة داخلية ويُحفظ الزخم الكلي للنظام."
+        },
+        {
+          "id": "qq_9_4",
+          "label": "Quick Quiz 9.4",
+          "inCoordinatorSlides": false,
+          "stem": "A car and a large truck traveling at the same speed make a head-on collision and stick together. Which vehicle experiences the larger change in the magnitude of momentum?",
+          "options": [
+            { "key": "A", "text": "the car" },
+            { "key": "B", "text": "the truck" },
+            { "key": "C", "text": "The change in the magnitude of momentum is the same for both." },
+            { "key": "D", "text": "impossible to determine" }
+          ],
+          "correctOption": "C",
+          "explanationAr": "من حفظ الزخم للنظام المعزول $\\Delta \\vec{p}_1 + \\Delta \\vec{p}_2 = 0$ أي $\\Delta \\vec{p}_1 = -\\Delta \\vec{p}_2$؛ لذلك يتساوى **مقدار التغير في الزخم** للسيارة والشاحنة (رغم أن التغير في السرعة أكبر بكثير للسيارة)."
+        }
+      ],
+      "linkedQuestionIds": [
+        "final_47-1_q17",
+        "final_45-1_q20"
+      ]
+    },
+    {
+      "id": "ch9_s3",
+      "order": 3,
+      "section": "9.2",
+      "skillId": "S9.1",
+      "titleAr": "الدفع ونظرية الدفع والزخم ومنحنى القوة والزمن",
+      "titleEn": "Impulse, Impulse–Momentum Theorem, and F–t Curve",
+      "pointsAr": [
+        "الدفع $\\vec{I}$ كمية متجهة تساوي التغير في الزخم: $\\vec{I} = \\Delta\\vec{p} = \\vec{p}_f - \\vec{p}_i = \\int_{t_i}^{t_f} \\vec{F}\\,dt$، ووحدته $\\text{N}\\cdot\\text{s}$.",
+        "هندسياً، يساوي مقدار الدفع **المساحة المحصورة تحت منحنى $(F\\text{-}t)$**، ويساوي $\\bar{\\vec{F}}\\Delta t$ حيث $\\bar{\\vec{F}}$ متوسط القوة خلال زمن التصادم $\\Delta t$.",
+        "عند الارتداد يجب الانتباه لإشارة السرعتين المتعاكستين: $\\Delta p = m(v_f - v_i)$، كما أن زيادة زمن التلامس $\\Delta t$ (كالوسادة الهوائية) تقلل متوسط القوة المؤثرة."
+      ],
+      "terms": [
+        {
+          "symbol": "\\vec{I}",
+          "ar": "الدفع",
+          "en": "Impulse",
+          "unit": "N·s"
+        },
+        {
+          "symbol": "\\bar{\\vec{F}}",
+          "ar": "متوسط القوة",
+          "en": "Time-averaged force",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\Delta t",
+          "ar": "زمن التلامس",
+          "en": "Contact time interval",
+          "unit": "s"
+        }
+      ],
+      "formula": "\\vec{I} = \\Delta\\vec{p} = \\int_{t_i}^{t_f} \\vec{F}\\,dt = \\bar{\\vec{F}}\\Delta t",
+      "figure": "/figures/lessons/ch9/ch9_s3_fig.webp",
+      "miniExample": {
+        "problemAr": "كرة كتلتها $0.50\\text{ kg}$ تصطدم بجدار أفقياً بسرعة $v_i = -12\\text{ m/s}$ وترتد بسرعة $v_f = +8.0\\text{ m/s}$ خلال زمن $0.020\\text{ s}$. احسب الدفع ومتوسط القوة.",
+        "stepsAr": [
+          "الدفع: $I = m(v_f - v_i) = 0.50\\,[8.0 - (-12)] = +10\\text{ N}\\cdot\\text{s}$.",
+          "متوسط القوة: $\\bar{F} = \\frac{I}{\\Delta t} = \\frac{10}{0.020} = +500\\text{ N}$."
+        ],
+        "answerAr": "$I = 10\\text{ N}\\cdot\\text{s},\\quad \\bar{F} = 500\\text{ N}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_9_5",
+          "label": "Quick Quiz 9.5",
+          "inCoordinatorSlides": true,
+          "stem": "Two objects are at rest on a frictionless surface. Object 1 has a greater mass than object 2 ($m_1 > m_2$). When a constant force is applied to object 1, it accelerates through a distance $d$. The force is removed from object 1 and applied to object 2 through the same distance $d$. At the end of distance $d$, which two statements among (a) $p_1 < p_2$, (b) $p_1 = p_2$, (c) $p_1 > p_2$, (d) $K_1 < K_2$, (e) $K_1 = K_2$, (f) $K_1 > K_2$ are true?",
+          "options": [
+            { "key": "A", "text": "(a) and (d): $p_1 < p_2$ and $K_1 < K_2$" },
+            { "key": "B", "text": "(b) and (e): $p_1 = p_2$ and $K_1 = K_2$" },
+            { "key": "C", "text": "(c) and (e): $p_1 > p_2$ and $K_1 = K_2$" },
+            { "key": "D", "text": "(c) and (f): $p_1 > p_2$ and $K_1 > K_2$" }
+          ],
+          "correctOption": "C",
+          "explanationAr": "نفس القوة $F$ ونفس الإزاحة $d$ تعني نفس الشغل $W = Fd$، وبالتالي $K_1 = K_2$ (e). وبما أن $m_1 > m_2$ فإن تسارع الجسم 1 أصغر، فيستغرق زمناً أطول $\\Delta t_1 > \\Delta t_2$، فيكون دفعه $I = F\\Delta t$ وزخمه أكبر: $p_1 > p_2$ (c)."
+        },
+        {
+          "id": "qq_9_6",
+          "label": "Quick Quiz 9.6",
+          "inCoordinatorSlides": true,
+          "stem": "Two objects are at rest on a frictionless surface. Object 1 has a greater mass than object 2 ($m_1 > m_2$). When a force is applied to object 1, it accelerates for a time interval $\\Delta t$. The force is removed from object 1 and applied to object 2 for the same time interval $\\Delta t$. Afterward, which two statements among (a) $p_1 < p_2$, (b) $p_1 = p_2$, (c) $p_1 > p_2$, (d) $K_1 < K_2$, (e) $K_1 = K_2$, (f) $K_1 > K_2$ are true?",
+          "options": [
+            { "key": "A", "text": "(b) and (d): $p_1 = p_2$ and $K_1 < K_2$" },
+            { "key": "B", "text": "(b) and (f): $p_1 = p_2$ and $K_1 > K_2$" },
+            { "key": "C", "text": "(a) and (d): $p_1 < p_2$ and $K_1 < K_2$" },
+            { "key": "D", "text": "(c) and (e): $p_1 > p_2$ and $K_1 = K_2$" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "نفس القوة ونفس الزمن $\\Delta t$ يعنيان نفس الدفع $I = F\\Delta t$، لذا $p_1 = p_2$ (b). وبما أن $K = \\frac{p^2}{2m}$ و$m_2 < m_1$ فإن الجسم الأصغر كتلة يكتسب طاقة حركية أكبر: $K_2 > K_1$ أي $K_1 < K_2$ (d)."
+        },
+        {
+          "id": "qq_9_7",
+          "label": "Quick Quiz 9.7",
+          "inCoordinatorSlides": false,
+          "stem": "Rank an automobile dashboard, seatbelt, and airbag in terms of (a) the impulse and (b) the average force they deliver to a front-seat passenger during a collision, from greatest to least.",
+          "options": [
+            { "key": "A", "text": "(a) All three are the same; (b) dashboard, seatbelt, airbag" },
+            { "key": "B", "text": "(a) Dashboard, seatbelt, airbag; (b) all three are the same" },
+            { "key": "C", "text": "(a) All three are the same; (b) airbag, seatbelt, dashboard" },
+            { "key": "D", "text": "(a) Airbag, seatbelt, dashboard; (b) dashboard, seatbelt, airbag" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "في الحالات الثلاث يتوقف الراكب من نفس السرعة الابتدائية إلى الصفر، لذا الدفع $I = \\Delta p$ متساوٍ للجميع. لكن لوحة القيادة توقف الراكب في أقصر زمن $\\Delta t$ فتنتج أكبر متوسط قوة، يليها حزام الأمان، ثم الوسادة الهوائية التي تطيل الزمن وتقلل القوة."
+        }
+      ],
+      "linkedQuestionIds": [
+        "final_47-1_q18",
+        "final_46-1_q19"
+      ]
+    },
+    {
+      "id": "ch9_s4",
+      "order": 4,
+      "section": "9.1",
+      "skillId": "S9.2",
+      "titleAr": "تطبيقات حفظ الزخم: الارتداد والانفجار",
+      "titleEn": "Recoil and Explosions from Rest",
+      "pointsAr": [
+        "عندما يبدأ النظام المعزول من السكون (كرامي السهم أو مدفع يطلق قذيفة أو نابض مضغوط بين كتلتين) يكون الزخم الابتدائي صفراً: $m_1\\vec{v}_{1f} + m_2\\vec{v}_{2f} = 0$.",
+        "يتحرك الجسمان في اتجاهين متعاكسين بسرعة تتناسب عكسياً مع الكتلة: $\\vec{v}_{1f} = -\\frac{m_2}{m_1}\\vec{v}_{2f}$.",
+        "إذا أُطلقت القذيفة بزاوية $\\theta$ مع الأفقي نطبق حفظ الزخم أفقياً فقط: $m_1 v_{1f} + m_2 v_{2f}\\cos\\theta = 0$."
+      ],
+      "terms": [
+        {
+          "symbol": "\\vec{v}_{1f}",
+          "ar": "سرعة الارتداد للجسم الأول",
+          "en": "Recoil velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "\\theta",
+          "ar": "زاوية الإطلاق مع الأفقي",
+          "en": "Launch angle",
+          "unit": "deg"
+        }
+      ],
+      "formula": "m_1\\vec{v}_{1f} + m_2\\vec{v}_{2f} = 0 \\implies \\vec{v}_{1f} = -\\frac{m_2}{m_1}\\vec{v}_{2f}",
+      "miniExample": {
+        "problemAr": "رامٍ كتلته $60\\text{ kg}$ يقف ساكناً على جليد أملس ويطلق سهماً كتلته $0.50\\text{ kg}$ أفقياً بسرعة $+50\\text{ m/s}$ (مثال 9.1). احسب سرعة ارتداده.",
+        "stepsAr": [
+          "الزخم الأفقي محفوظ: $m_1 v_{1f} + m_2 v_{2f} = 0$.",
+          "التعويض: $v_{1f} = -\\frac{m_2}{m_1}v_{2f} = -\\frac{0.50}{60}(50) = -0.42\\text{ m/s}$."
+        ],
+        "answerAr": "$v_{1f} = -0.42\\text{ m/s}$ (إلى اليسار)"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "final_47-2-final-103_q19",
+        "final_46-1_q18"
+      ]
+    },
+    {
+      "id": "ch9_s5",
+      "order": 5,
+      "section": "9.3",
+      "skillId": "S9.2",
+      "titleAr": "التصادم غير المرن والتصادم غير المرن التام",
+      "titleEn": "Inelastic and Perfectly Inelastic Collisions",
+      "pointsAr": [
+        "يُحفظ الزخم الكلي في **جميع** أنواع التصادمات المعزولة، بينما **لا** تُحفظ الطاقة الحركية في التصادم غير المرن.",
+        "في التصادم غير المرن التام يلتصق الجسمان بعد التصادم ويتحركان معاً بسرعة مشتركة: $v_f = \\frac{m_1 v_{1i} + m_2 v_{2i}}{m_1 + m_2}$.",
+        "انتبه للإشارات: اجعل السرعة لليمين موجبة ولليسار سالبة، ثم احسب فقد الطاقة الحركية من $\\Delta K = K_f - K_i$."
+      ],
+      "terms": [
+        {
+          "symbol": "v_f",
+          "ar": "السرعة المشتركة بعد الالتحام",
+          "en": "Common final velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "\\Delta K",
+          "ar": "التغير في الطاقة الحركية",
+          "en": "Change in kinetic energy",
+          "unit": "J"
+        }
+      ],
+      "formula": "m_1 v_{1i} + m_2 v_{2i} = (m_1 + m_2)v_f",
+      "figure": "/figures/lessons/ch9/ch9_s5_fig.webp",
+      "miniExample": {
+        "problemAr": "جسم كتلته $6.0\\text{ kg}$ يتحرك بسرعة $+5.0\\text{ m/s}$ يصطدم ويلتصق بجسم ساكن كتلته $2.0\\text{ kg}$. ما السرعة المشتركة بعد التصادم؟",
+        "stepsAr": [
+          "من حفظ الزخم: $m_1 v_{1i} + m_2 v_{2i} = (m_1 + m_2)v_f$.",
+          "التعويض: $(6.0)(5.0) + 0 = (6.0 + 2.0)v_f \\implies v_f = \\frac{30}{8.0} = 3.75\\text{ m/s}$."
+        ],
+        "answerAr": "$v_f = 3.75\\text{ m/s}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_9_8",
+          "label": "Quick Quiz 9.8",
+          "inCoordinatorSlides": false,
+          "stem": "In a perfectly inelastic one-dimensional collision between two objects, what condition alone is necessary so that all of the original kinetic energy of the system is gone after the collision?",
+          "options": [
+            { "key": "A", "text": "The objects must have momenta with the same magnitude but opposite directions." },
+            { "key": "B", "text": "The objects must have the same mass." },
+            { "key": "C", "text": "The objects must have the same velocity." },
+            { "key": "D", "text": "The objects must have the same speed, with velocity vectors in opposite directions." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "كي تفنى الطاقة الحركية كاملة يجب أن يسكن الجسمان بعد التصادم ($v_f = 0$)، أي يكون الزخم النهائي صفراً، وهذا يقتضي أن يكون الزخم الابتدائي صفراً: زخمان متساويان مقداراً ومتعاكسان اتجاهاً ($\\vec{p}_{1i} = -\\vec{p}_{2i}$)."
+        }
+      ],
+      "linkedQuestionIds": [
+        "final_47-2-final-103_q21",
+        "final_47-1_q20"
+      ]
+    },
+    {
+      "id": "ch9_s6",
+      "order": 6,
+      "section": "9.3",
+      "skillId": "S9.3",
+      "titleAr": "التصادم المرن في بُعد واحد",
+      "titleEn": "Elastic Collisions in One Dimension",
+      "pointsAr": [
+        "في التصادم المرن المعزول يُحفظ كلٌّ من الزخم الكلي والطاقة الحركية الكلية قبل التصادم وبعده.",
+        "بدمج معادلتي حفظ الزخم وحفظ الطاقة الحركية في بُعد واحد نحصل على علاقة السرعة النسبية: $v_{1i} - v_{2i} = -(v_{1f} - v_{2f})$.",
+        "تذكر: هذه العلاقة المختصرة صالحة **فقط** للتصادم المرن أحادي البعد، ولا يجوز استخدامها في التصادم غير المرن أو ثنائي البعد."
+      ],
+      "terms": [
+        {
+          "symbol": "v_{1i} - v_{2i}",
+          "ar": "السرعة النسبية قبل التصادم",
+          "en": "Initial relative velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "v_{1f} - v_{2f}",
+          "ar": "السرعة النسبية بعد التصادم",
+          "en": "Final relative velocity",
+          "unit": "m/s"
+        }
+      ],
+      "formula": "m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}, \\qquad v_{1i} - v_{2i} = -(v_{1f} - v_{2f})",
+      "figure": "/figures/lessons/ch9/ch9_s6_fig.webp",
+      "miniExample": {
+        "problemAr": "كرة كتلتها $1.0\\text{ kg}$ تتحرك بسرعة $+4.0\\text{ m/s}$ تصطدم مرناً وجهاً لوجه بكرة ساكنة كتلتها $3.0\\text{ kg}$. احسب السرعتين بعد التصادم.",
+        "stepsAr": [
+          "حفظ الزخم: $4.0 = v_{1f} + 3v_{2f}$.",
+          "السرعة النسبية: $4.0 - 0 = v_{2f} - v_{1f} \\implies v_{1f} = v_{2f} - 4.0$.",
+          "بالتعويض: $4.0 = 4v_{2f} - 4.0 \\implies v_{2f} = +2.0\\text{ m/s}$، ومنها $v_{1f} = -2.0\\text{ m/s}$."
+        ],
+        "answerAr": "$v_{1f} = -2.0\\text{ m/s},\\quad v_{2f} = +2.0\\text{ m/s}$"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "final_43-2_q26",
+        "final_42-1_q25"
+      ]
+    },
+    {
+      "id": "ch9_s7",
+      "order": 7,
+      "section": "9.3",
+      "skillId": "S9.3",
+      "titleAr": "الحالات الخاصة للتصادم المرن في بُعد واحد",
+      "titleEn": "Special Cases of 1D Elastic Collisions",
+      "pointsAr": [
+        "عندما يكون الجسم الثاني ساكناً ($v_{2i} = 0$) تُعطى السرعتان النهائيتان بـ $v_{1f} = \\frac{m_1 - m_2}{m_1 + m_2}v_{1i}$ و$v_{2f} = \\frac{2m_1}{m_1 + m_2}v_{1i}$.",
+        "إذا تساوت الكتلتان ($m_1 = m_2$) يتبادل الجسمان سرعتيهما ($v_{1f} = v_{2i}$ و$v_{2f} = v_{1i}$)، وإذا كان الثاني ساكناً يتوقف الأول.",
+        "إذا كان $m_1 \\gg m_2$ ($v_{2i}=0$) يستمر الثقيل بسرعة $v_{1i}$ وينطلق الخفيف بسرعة $2v_{1i}$؛ وإذا كان $m_1 \\ll m_2$ يرتد الخفيف بسرعة $-v_{1i}$ ويبقى الثقيل شبه ساكن."
+      ],
+      "terms": [
+        {
+          "symbol": "v_{1f}",
+          "ar": "سرعة الجسم الأول بعد التصادم",
+          "en": "Final velocity of object 1",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "v_{2f}",
+          "ar": "سرعة الجسم الثاني بعد التصادم",
+          "en": "Final velocity of object 2",
+          "unit": "m/s"
+        }
+      ],
+      "formula": "v_{1f} = \\frac{m_1 - m_2}{m_1 + m_2}v_{1i}, \\qquad v_{2f} = \\frac{2m_1}{m_1 + m_2}v_{1i} \\quad (v_{2i}=0)",
+      "miniExample": {
+        "problemAr": "كرة ثقيلة جداً تصطدم مرناً وجهاً لوجه بكرة تنس ساكنة بسرعة $+6.0\\text{ m/s}$. قدّر سرعتي الكرتين بعد التصادم.",
+        "stepsAr": [
+          "بما أن $m_1 \\gg m_2$ و$v_{2i} = 0$: $\\frac{m_1 - m_2}{m_1 + m_2} \\approx 1$ و$\\frac{2m_1}{m_1 + m_2} \\approx 2$.",
+          "لذلك: $v_{1f} \\approx +6.0\\text{ m/s}$ و$v_{2f} \\approx +12\\text{ m/s}$."
+        ],
+        "answerAr": "$v_{1f} \\approx 6.0\\text{ m/s},\\quad v_{2f} \\approx 12\\text{ m/s}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_9_9",
+          "label": "Quick Quiz 9.9",
+          "inCoordinatorSlides": false,
+          "stem": "A table-tennis ball is thrown at a stationary bowling ball. The table-tennis ball makes a one-dimensional elastic collision and bounces back along the same line. After the collision, compared to the bowling ball, the table-tennis ball has:",
+          "options": [
+            { "key": "A", "text": "a larger magnitude of momentum and more kinetic energy" },
+            { "key": "B", "text": "a smaller magnitude of momentum and more kinetic energy" },
+            { "key": "C", "text": "a larger magnitude of momentum and less kinetic energy" },
+            { "key": "D", "text": "a smaller magnitude of momentum and less kinetic energy" },
+            { "key": "E", "text": "the same magnitude of momentum and the same kinetic energy" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "لأن كرة التنس ترتد بنفس سرعتها تقريباً ($p_{Tf} \\approx -p_{Ti}$)، فإن حفظ الزخم يعطي $p_B = p_{Ti} - p_{Tf} \\approx 2p_{Ti}$، أي أن مقدار زخم كرة التنس **أصغر** من زخم كرة البولينج. لكن من $K = \\frac{p^2}{2m}$ ولأن كتلة كرة البولينج أكبر بكثير، تبقى الطاقة الحركية لكرة التنس **أكبر**."
+        }
+      ],
+      "linkedQuestionIds": [
+        "final_42-1_q25"
+      ]
+    },
+    {
+      "id": "ch9_s8",
+      "order": 8,
+      "section": "9.4",
+      "skillId": "S9.4",
+      "titleAr": "التصادمات في بُعدين (التحليل المركبي)",
+      "titleEn": "Two-Dimensional Collisions",
+      "pointsAr": [
+        "في التصادم ثنائي البعد يُحفظ الزخم الكلي على المحور السيني وعلى المحور الصادي بشكل مستقل.",
+        "لتصادم جسم متحرك على محور $x$ بآخر ساكن بزاويتي تشتت $\\theta$ و$\\phi$: $m_1 v_{1i} = m_1 v_{1f}\\cos\\theta + m_2 v_{2f}\\cos\\phi$ و$0 = m_1 v_{1f}\\sin\\theta - m_2 v_{2f}\\sin\\phi$.",
+        "إذا كان التصادم غير مرن تاماً (التحام) نجمع المركبتين: $v_f = \\frac{\\sqrt{p_x^2 + p_y^2}}{m_1 + m_2}$ وتُحدد الزاوية من $\\tan\\theta = \\frac{p_y}{p_x}$."
+      ],
+      "terms": [
+        {
+          "symbol": "p_{ix},\\ p_{fx}",
+          "ar": "الزخم الكلي على محور x",
+          "en": "Total x-momentum",
+          "unit": "kg·m/s"
+        },
+        {
+          "symbol": "p_{iy},\\ p_{fy}",
+          "ar": "الزخم الكلي على محور y",
+          "en": "Total y-momentum",
+          "unit": "kg·m/s"
+        }
+      ],
+      "formula": "\\sum p_{ix} = \\sum p_{fx}, \\qquad \\sum p_{iy} = \\sum p_{fy}",
+      "figure": "/figures/lessons/ch9/ch9_s8_fig.webp",
+      "miniExample": {
+        "problemAr": "سيارة كتلتها $1500\\text{ kg}$ تتجه شرقاً بسرعة $25\\text{ m/s}$ وتصطدم وتلتحم بشاحنة كتلتها $2500\\text{ kg}$ تتجه شمالاً بسرعة $20\\text{ m/s}$ (مثال 9.10). احسب اتجاه السرعة المشتركة ومقدارها.",
+        "stepsAr": [
+          "المركبة السينية: $p_x = (1500)(25) = 3.75 \\times 10^4\\text{ kg}\\cdot\\text{m/s}$.",
+          "المركبة الصادية: $p_y = (2500)(20) = 5.00 \\times 10^4\\text{ kg}\\cdot\\text{m/s}$.",
+          "الاتجاه: $\\tan\\theta = \\frac{5.00}{3.75} = 1.33 \\implies \\theta = 53.1^\\circ$ شمال الشرق.",
+          "المقدار: $v_f = \\frac{p_y}{4000\\sin 53.1^\\circ} = 15.6\\text{ m/s}$."
+        ],
+        "answerAr": "$v_f = 15.6\\text{ m/s}$ بزاوية $53.1^\\circ$ شمال الشرق"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "final_46-1_q20",
+        "final_45-1_q22"
+      ]
+    },
+    {
+      "id": "ch9_s9",
+      "order": 9,
+      "section": "9.4",
+      "skillId": "S9.4",
+      "titleAr": "التصادم المرن المائل لكتلتين متساويتين",
+      "titleEn": "Glancing Elastic Collision of Equal Masses",
+      "pointsAr": [
+        "عندما يصطدم جسم بآخر مساوٍ له في الكتلة ($m_1 = m_2$) وساكن ($v_{2i} = 0$) تصادماً مرناً مائلاً، يتبقى من حفظ الزخم: $\\vec{v}_{1i} = \\vec{v}_{1f} + \\vec{v}_{2f}$.",
+        "ومن حفظ الطاقة الحركية: $v_{1i}^2 = v_{1f}^2 + v_{2f}^2$، وبالمقارنة مع مربع المتجهين نجد $\\vec{v}_{1f}\\cdot\\vec{v}_{2f} = 0$.",
+        "النتيجة الذهبية في الاختبارات: يتحرك الجسمان بعد التصادم في اتجاهين متعامدين تماماً، أي $\\theta + \\phi = 90^\\circ$."
+      ],
+      "terms": [
+        {
+          "symbol": "\\theta + \\phi",
+          "ar": "الزاوية بين السرعتين النهائيتين",
+          "en": "Angle between final velocities",
+          "unit": "deg"
+        }
+      ],
+      "formula": "v_{1i}^2 = v_{1f}^2 + v_{2f}^2 \\implies \\theta + \\phi = 90^\\circ \\quad (m_1 = m_2,\\ v_{2i}=0)",
+      "miniExample": {
+        "problemAr": "كرة بلياردو متحركة تصطدم مرناً ومائلاً بأخرى ساكنة مطابقة لها؛ إذا انحرفت الكرة الهدف بزاوية $35^\\circ$ مع المسار الأصلي، ما زاوية انحراف الكرة الضاربة؟",
+        "stepsAr": [
+          "الكتلتان متساويتان والتصادم مرن والهدف ساكن.",
+          "إذن مجموع الزاويتين يساوي $90^\\circ$: $\\theta + 35^\\circ = 90^\\circ$.",
+          "ومنه: $\\theta = 55^\\circ$."
+        ],
+        "answerAr": "$\\theta = 55^\\circ$"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "final_47-1_q21",
+        "final_42-1_q27"
+      ]
+    }
+  ]
+}

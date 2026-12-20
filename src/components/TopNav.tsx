@@ -16,6 +16,7 @@ interface TopNavProps {
 
 const TABS: Array<{ id: NavTab; label: string }> = [
   { id: 'roadmap', label: 'الخريطة' },
+  { id: 'learn', label: 'التعلم' },
   { id: 'plan', label: 'الخطة' },
   { id: 'practice', label: 'التدريب' },
   { id: 'exams', label: 'الاختبارات' },
@@ -172,8 +173,8 @@ export const TopNav: React.FC<TopNavProps> = ({
         </div>
       </div>
 
-      {/* Mobile navigation row — all 5 terse 1-word tabs fit cleanly on 390px */}
-      <nav className="sm:hidden grid grid-cols-5 border-t border-slate-200 dark:border-slate-800">
+      {/* Mobile navigation row — all 6 terse 1-word tabs fit cleanly on 390px */}
+      <nav className="sm:hidden grid grid-cols-6 border-t border-slate-200 dark:border-slate-800">
         {TABS.map((t) => {
           const active = activeTab === t.id;
           return (
@@ -182,7 +183,7 @@ export const TopNav: React.FC<TopNavProps> = ({
               type="button"
               data-nav-tab={t.id}
               onClick={() => onTabChange(t.id)}
-              className={`py-2.5 text-[11px] text-center border-b-2 cursor-pointer whitespace-nowrap ${
+              className={`py-2.5 px-0.5 text-[11px] text-center border-b-2 cursor-pointer whitespace-nowrap truncate ${
                 active
                   ? 'border-blue-700 dark:border-blue-400 text-blue-700 dark:text-blue-400 font-bold'
                   : 'border-transparent text-slate-600 dark:text-slate-400 font-medium'

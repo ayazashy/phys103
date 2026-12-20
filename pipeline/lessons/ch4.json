@@ -1,0 +1,461 @@
+{
+  "chapterId": "ch4",
+  "titleAr": "الحركة في بُعدين",
+  "titleEn": "Motion in Two Dimensions",
+  "sections": "4.1–4.5",
+  "sourceSlides": "CH4_MA_v3.pdf",
+  "steps": [
+    {
+      "id": "ch4_s1",
+      "order": 1,
+      "section": "4.1",
+      "skillId": "S4.1",
+      "titleAr": "متجه الموضع والإزاحة والسرعة في بُعدين",
+      "titleEn": "Position, Displacement, and Velocity Vectors",
+      "pointsAr": [
+        "نصف موضع الجسيم في المستوى بمتجه الموضع $\\vec{r} = x\\hat{i} + y\\hat{j}$، والإزاحة هي التغير $\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i$.",
+        "السرعة المتوسطة متجه يوازي الإزاحة: $\\bar{\\vec{v}} = \\frac{\\Delta\\vec{r}}{\\Delta t}$.",
+        "السرعة اللحظية هي مشتقة متجه الموضع بالنسبة للزمن $\\vec{v} = \\frac{d\\vec{r}}{dt}$، وتكون دائماً مماسةً لمسار الجسيم.",
+        "مقدار السرعة اللحظية $v = |\\vec{v}|$ هو الانطلاق (كمية قياسية موجبة)."
+      ],
+      "terms": [
+        { "symbol": "\\vec{r}", "ar": "متجه الموضع", "en": "Position vector", "unit": "m" },
+        { "symbol": "\\Delta\\vec{r}", "ar": "متجه الإزاحة", "en": "Displacement vector", "unit": "m" },
+        { "symbol": "\\vec{v}", "ar": "السرعة اللحظية المتجهة", "en": "Instantaneous velocity", "unit": "m/s" }
+      ],
+      "formula": "\\Delta\\vec{r} = \\vec{r}_f - \\vec{r}_i,\\qquad \\bar{\\vec{v}} = \\frac{\\Delta\\vec{r}}{\\Delta t},\\qquad \\vec{v} = \\frac{d\\vec{r}}{dt}",
+      "miniExample": {
+        "problemAr": "يتحرك جسيم بحيث يُعطى موضعه بالعلاقة $\\vec{r}(t) = (3t\\hat{i} + 2t^2\\hat{j})\\,\\text{m}$. أوجد متجه السرعة اللحظية ومقدارها عند $t = 1.0\\,\\text{s}$.",
+        "stepsAr": [
+          "نشتق متجه الموضع بالنسبة للزمن: $\\vec{v}(t) = \\frac{d\\vec{r}}{dt} = (3\\hat{i} + 4t\\hat{j})\\,\\text{m/s}$.",
+          "نعوّض $t = 1.0\\,\\text{s}$: $\\vec{v}(1.0) = (3\\hat{i} + 4\\hat{j})\\,\\text{m/s}$.",
+          "نحسب الانطلاق: $v = \\sqrt{3^2 + 4^2} = 5.0\\,\\text{m/s}$."
+        ],
+        "answerAr": "$\\vec{v} = (3\\hat{i} + 4\\hat{j})\\,\\text{m/s}$، والانطلاق $5.0\\,\\text{m/s}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_47-1_q11", "final_47-2-final-103_q6"]
+    },
+    {
+      "id": "ch4_s2",
+      "order": 2,
+      "section": "4.1",
+      "skillId": "S4.1",
+      "titleAr": "متجه التسارع وأسباب حدوثه",
+      "titleEn": "Acceleration Vector and Causes of Acceleration",
+      "pointsAr": [
+        "التسارع المتوسط هو $\\bar{\\vec{a}} = \\frac{\\Delta\\vec{v}}{\\Delta t} = \\frac{\\vec{v}_f - \\vec{v}_i}{t_f - t_i}$، واتجاهه دائماً باتجاه $\\Delta\\vec{v}$.",
+        "التسارع اللحظي هو مشتقة السرعة المتجهة: $\\vec{a} = \\lim_{\\Delta t \\to 0}\\frac{\\Delta\\vec{v}}{\\Delta t} = \\frac{d\\vec{v}}{dt}$.",
+        "يتسارع الجسم إذا تغيّر: (1) مقدار سرعته (الانطلاق)، أو (2) اتجاه سرعته كما في المسارات المنحنية، أو (3) الاثنان معاً.",
+        "لذلك لا يُعدّ الجسم متسارعاً فقط عندما تكون سرعته المتجهة (مقداراً واتجاهاً) ثابتة."
+      ],
+      "terms": [
+        { "symbol": "\\Delta\\vec{v}", "ar": "التغير في السرعة المتجهة", "en": "Change in velocity", "unit": "m/s" },
+        { "symbol": "\\vec{a}", "ar": "التسارع اللحظي", "en": "Instantaneous acceleration", "unit": "m/s^2" }
+      ],
+      "formula": "\\bar{\\vec{a}} = \\frac{\\vec{v}_f - \\vec{v}_i}{\\Delta t},\\qquad \\vec{a} = \\lim_{\\Delta t \\to 0}\\frac{\\Delta\\vec{v}}{\\Delta t} = \\frac{d\\vec{v}}{dt}",
+      "figure": "/figures/lessons/ch4/ch4_s2_fig.webp",
+      "miniExample": {
+        "problemAr": "تتحرك سيارة بسرعة $20\\,\\text{m/s}$ شرقاً، وبعد $4.0\\,\\text{s}$ تصبح سرعتها $20\\,\\text{m/s}$ شمالاً. أوجد مقدار التسارع المتوسط.",
+        "stepsAr": [
+          "نكتب $\\vec{v}_i = 20\\hat{i}$ و$\\vec{v}_f = 20\\hat{j}$ بوحدة $\\text{m/s}$.",
+          "نحسب $\\Delta\\vec{v} = \\vec{v}_f - \\vec{v}_i = (-20\\hat{i} + 20\\hat{j})\\,\\text{m/s}$، ومقداره $\\sqrt{20^2 + 20^2} = 28.3\\,\\text{m/s}$.",
+          "نقسم على الزمن: $\\bar{a} = \\frac{28.3}{4.0} = 7.1\\,\\text{m/s}^2$ (باتجاه الشمال الغربي)."
+        ],
+        "answerAr": "$\\bar{a} = 7.1\\,\\text{m/s}^2$ بزاوية $135^\\circ$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_4_1",
+          "label": "Quick Quiz 4.1",
+          "inCoordinatorSlides": true,
+          "stem": "Which of the following cannot possibly be accelerating?",
+          "options": [
+            { "key": "A", "text": "An object moving with a constant speed" },
+            { "key": "B", "text": "An object moving with a constant velocity" },
+            { "key": "C", "text": "An object moving along a curve" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "الجسم ذو السرعة المتجهة الثابتة له $\\Delta\\vec{v} = 0$ وبالتالي تسارعه $\\vec{a} = \\Delta\\vec{v}/\\Delta t = 0$. أما ثبات الانطلاق أو الحركة على منحنى فقد يصاحبهما تغير في الاتجاه فيحدث تسارع."
+        },
+        {
+          "id": "qq_4_2",
+          "label": "Quick Quiz 4.2",
+          "inCoordinatorSlides": true,
+          "stem": "Consider the following controls in an automobile: gas pedal, brake, steering wheel. The controls in this list that cause an acceleration of the car are:",
+          "options": [
+            { "key": "A", "text": "all three controls" },
+            { "key": "B", "text": "the gas pedal and the brake" },
+            { "key": "C", "text": "only the brake" },
+            { "key": "D", "text": "only the gas pedal" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "يحدث التسارع عند أي تغير في متجه السرعة. دواسة الوقود تزيد الانطلاق، والفرامل تنقصه، والمقود يغيّر اتجاه السرعة؛ لذا فجميع الأدوات الثلاث تُسبّب تسارعاً."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_45-2_q12", "mid1_45-1_q11"]
+    },
+    {
+      "id": "ch4_s3",
+      "order": 3,
+      "section": "4.2",
+      "skillId": "S4.1",
+      "titleAr": "الحركة في بُعدين بتسارع ثابت",
+      "titleEn": "2D Motion with Constant Acceleration",
+      "pointsAr": [
+        "عندما يكون التسارع $\\vec{a}$ ثابتاً مقداراً واتجاهاً، تُفصَل الحركة إلى حركتين مستقلتين على محوري $x$ و$y$.",
+        "معادلتا السرعة: $v_{xf} = v_{xi} + a_x t$ و$v_{yf} = v_{yi} + a_y t$، وبصيغة متجهة: $\\vec{v}_f = \\vec{v}_i + \\vec{a}t$.",
+        "معادلتا الموضع: $x_f = x_i + v_{xi}t + \\frac{1}{2}a_x t^2$ و$y_f = y_i + v_{yi}t + \\frac{1}{2}a_y t^2$.",
+        "الزمن $t$ هو المتغير المشترك الوحيد الذي يربط بين الحركة الأفقية والحركة الرأسية."
+      ],
+      "terms": [
+        { "symbol": "\\vec{v}_i", "ar": "السرعة الابتدائية", "en": "Initial velocity", "unit": "m/s" },
+        { "symbol": "\\vec{a}", "ar": "التسارع الثابت", "en": "Constant acceleration", "unit": "m/s^2" }
+      ],
+      "formula": "\\vec{v}_f = \\vec{v}_i + \\vec{a}t,\\qquad \\vec{r}_f = \\vec{r}_i + \\vec{v}_i t + \\frac{1}{2}\\vec{a}t^2",
+      "miniExample": {
+        "problemAr": "يبدأ جسيم من الأصل بسرعة $\\vec{v}_i = (20\\hat{i} - 15\\hat{j})\\,\\text{m/s}$ وتسارع ثابت $\\vec{a} = 4.0\\hat{i}\\,\\text{m/s}^2$. أوجد سرعته وانطلاقه وزاويته عند $t = 5.0\\,\\text{s}$ (مثال 4.1).",
+        "stepsAr": [
+          "المركبة الأفقية: $v_{xf} = 20 + (4.0)(5.0) = 40\\,\\text{m/s}$، والرأسية ثابتة لأن $a_y = 0$: $v_{yf} = -15\\,\\text{m/s}$.",
+          "الانطلاق: $v_f = \\sqrt{40^2 + (-15)^2} = \\sqrt{1825} = 43\\,\\text{m/s}$.",
+          "الاتجاه: $\\theta = \\tan^{-1}\\!\\left(\\frac{-15}{40}\\right) = -21^\\circ$ (أسفل محور $+x$)."
+        ],
+        "answerAr": "$\\vec{v}_f = (40\\hat{i} - 15\\hat{j})\\,\\text{m/s}$، $v_f = 43\\,\\text{m/s}$، $\\theta = -21^\\circ$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_47-2-mid1_q9", "final_47-1_q4"]
+    },
+    {
+      "id": "ch4_s4",
+      "order": 4,
+      "section": "4.3",
+      "skillId": "S4.2",
+      "titleAr": "حركة المقذوفات واستقلالية المركبتين",
+      "titleEn": "Projectile Motion and Independence of Components",
+      "pointsAr": [
+        "نفرض أن تسارع الجاذبية $g$ ثابت ويتجه للأسفل ($a_y = -g$)، وأن مقاومة الهواء مهملة ($a_x = 0$).",
+        "مسار المقذوف قطع مكافئ (parabola)، وتُحلَّل سرعته الابتدائية إلى $v_{xi} = v_i\\cos\\theta_i$ و$v_{yi} = v_i\\sin\\theta_i$.",
+        "حركة المقذوف هي تراكب حركتين مستقلتين: سرعة ثابتة أفقياً ($v_x = v_{xi}$) وسقوط حر رأسياً.",
+        "عند أعلى نقطة يكون $v_y = 0$ فقط، بينما يبقى التسارع $\\vec{a} = \\vec{g}$ للأسفل ولا يساوي صفراً أبداً."
+      ],
+      "terms": [
+        { "symbol": "v_{xi}", "ar": "المركبة الأفقية الابتدائية للسرعة", "en": "Initial horizontal velocity", "unit": "m/s" },
+        { "symbol": "v_{yi}", "ar": "المركبة الرأسية الابتدائية للسرعة", "en": "Initial vertical velocity", "unit": "m/s" },
+        { "symbol": "g", "ar": "تسارع السقوط الحر", "en": "Gravitational acceleration", "unit": "m/s^2" }
+      ],
+      "formula": "x = (v_i\\cos\\theta_i)t,\\qquad y = (v_i\\sin\\theta_i)t - \\frac{1}{2}gt^2",
+      "figure": "/figures/lessons/ch4/ch4_s4_fig.webp",
+      "miniExample": {
+        "problemAr": "قُذفت كرة بمركبتي سرعة ابتدائيتين $v_{xi} = 20\\,\\text{m/s}$ و$v_{yi} = 40\\,\\text{m/s}$. قدّر زمن التحليق الكلي والمدى الأفقي باستخدام $g \\approx 10\\,\\text{m/s}^2$ (مثال 4.2).",
+        "stepsAr": [
+          "المركبة الرأسية تتناقص بـ $10\\,\\text{m/s}$ كل ثانية، فتصل إلى الصفر بعد $4\\,\\text{s}$ صعوداً، ثم $4\\,\\text{s}$ هبوطاً: $t_{\\text{total}} \\approx 8\\,\\text{s}$.",
+          "المركبة الأفقية ثابتة ($20\\,\\text{m/s}$): $R = v_{xi} t_{\\text{total}} = 20 \\times 8 = 160\\,\\text{m}$."
+        ],
+        "answerAr": "زمن التحليق $\\approx 8\\,\\text{s}$ والمدى الأفقي $\\approx 160\\,\\text{m}$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_4_3",
+          "label": "Quick Quiz 4.3",
+          "inCoordinatorSlides": true,
+          "stem": "Suppose you are running at constant velocity and you wish to throw a ball such that you will catch it as it comes back down. In what direction should you throw the ball relative to you?",
+          "options": [
+            { "key": "A", "text": "straight up" },
+            { "key": "B", "text": "at an angle to the ground that depends on your running speed" },
+            { "key": "C", "text": "in the forward direction" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "يجب رمي الكرة رأسياً إلى الأعلى مباشرةً بالنسبة لك؛ لأن الكرة تمتلك أصلاً نفس مركبة سرعتك الأفقية الثابتة، فتسقط في يدك أثناء جريك."
+        },
+        {
+          "id": "qq_4_4",
+          "label": "Quick Quiz 4.4",
+          "inCoordinatorSlides": true,
+          "stem": "As a projectile thrown upward moves in its parabolic path (such as in Figure 4.8), at what point along its path are the velocity and acceleration vectors for the projectile perpendicular to each other?",
+          "figure": "/figures/lessons/ch4/qq_4_4.webp",
+          "options": [
+            { "key": "A", "text": "nowhere" },
+            { "key": "B", "text": "the highest point" },
+            { "key": "C", "text": "the launch point" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "عند نقطة واحدة فقط هي أقصى ارتفاع تكون السرعة أفقية تماماً ($v_y = 0$) بينما تسارع الجاذبية متجه للأسفل، فيكون المتجهان متعامدين."
+        },
+        {
+          "id": "qq_4_5",
+          "label": "Quick Quiz 4.5",
+          "inCoordinatorSlides": true,
+          "stem": "As the projectile in Quick Quiz 4.4 moves along its path, at what point are the velocity and acceleration vectors for the projectile parallel to each other?",
+          "figure": "/figures/lessons/ch4/qq_4_4.webp",
+          "options": [
+            { "key": "A", "text": "nowhere" },
+            { "key": "B", "text": "the highest point" },
+            { "key": "C", "text": "the launch point" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "يتجه التسارع دائماً رأسياً للأسفل، بينما لا تكون سرعة المقذوف في المسار المكافئ رأسية تماماً في أي نقطة (لأن $v_x \\neq 0$ دائماً)، لذا لا يتوازيان أبداً."
+        }
+      ],
+      "linkedQuestionIds": ["final_47-1_q6", "mid1_47-2-mid1_q10"]
+    },
+    {
+      "id": "ch4_s5",
+      "order": 5,
+      "section": "4.3",
+      "skillId": "S4.2",
+      "titleAr": "أقصى ارتفاع والمدى الأفقي للمقذوف المتماثل",
+      "titleEn": "Maximum Height and Horizontal Range",
+      "pointsAr": [
+        "للمقذوف الذي ينطلق ويعود إلى نفس المستوى الرأسي، يكون زمن الوصول للقمة $t_A = \\frac{v_i\\sin\\theta_i}{g}$ والزمن الكلي $t_B = 2t_A$.",
+        "أقصى ارتفاع يصل إليه المقذوف: $h = \\frac{v_i^2\\sin^2\\theta_i}{2g}$.",
+        "المدى الأفقي: $R = \\frac{v_i^2\\sin 2\\theta_i}{g}$، ويكون أكبر ما يمكن ($R_{\\max} = v_i^2/g$) عند الزاوية $\\theta_i = 45^\\circ$.",
+        "الزاويتان المتتامتان (مثل $30^\\circ$ و$60^\\circ$ أو $15^\\circ$ و$75^\\circ$) تعطي نفس المدى، لكن الزاوية الأكبر تعطي ارتفاعاً وزمن تحليق أطول."
+      ],
+      "terms": [
+        { "symbol": "h", "ar": "أقصى ارتفاع", "en": "Maximum height", "unit": "m" },
+        { "symbol": "R", "ar": "المدى الأفقي", "en": "Horizontal range", "unit": "m" }
+      ],
+      "formula": "h = \\frac{v_i^2\\sin^2\\theta_i}{2g},\\qquad R = \\frac{v_i^2\\sin 2\\theta_i}{g},\\qquad R_{\\max} = \\frac{v_i^2}{g}\\;(\\theta_i = 45^\\circ)",
+      "figure": "/figures/lessons/ch4/ch4_s5_fig.webp",
+      "miniExample": {
+        "problemAr": "يقفز لاعب وثب طويل بسرعة ابتدائية $11.0\\,\\text{m/s}$ وبزاوية $20.0^\\circ$ فوق الأفقي. أوجد المدى الأفقي وأقصى ارتفاع (مثال 4.3).",
+        "stepsAr": [
+          "المدى الأفقي: $R = \\frac{(11.0)^2\\sin(40.0^\\circ)}{9.80} = 7.94\\,\\text{m}$.",
+          "زمن القمة: $t_A = \\frac{11.0\\sin 20.0^\\circ}{9.80} = 0.384\\,\\text{s}$.",
+          "أقصى ارتفاع: $h = \\frac{(11.0\\sin 20.0^\\circ)^2}{2(9.80)} = 0.722\\,\\text{m}$."
+        ],
+        "answerAr": "$R = 7.94\\,\\text{m}$ و$h = 0.722\\,\\text{m}$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_4_6",
+          "label": "Quick Quiz 4.6",
+          "inCoordinatorSlides": true,
+          "stem": "Rank the launch angles for the five paths in Figure 4.11 with respect to time of flight, from the shortest time of flight to the longest.",
+          "figure": "/figures/lessons/ch4/qq_4_6.webp",
+          "options": [
+            { "key": "A", "text": "$15^\\circ,\\; 30^\\circ,\\; 45^\\circ,\\; 60^\\circ,\\; 75^\\circ$" },
+            { "key": "B", "text": "$75^\\circ,\\; 60^\\circ,\\; 45^\\circ,\\; 30^\\circ,\\; 15^\\circ$" },
+            { "key": "C", "text": "$15^\\circ = 75^\\circ,\\; 30^\\circ = 60^\\circ,\\; 45^\\circ$" },
+            { "key": "D", "text": "$45^\\circ,\\; 30^\\circ = 60^\\circ,\\; 15^\\circ = 75^\\circ$" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "يعتمد زمن التحليق على المركبة الرأسية $t = 2v_i\\sin\\theta_i / g$؛ فكلما زادت زاوية الإطلاق زاد أقصى ارتفاع وطال زمن التحليق: $15^\\circ < 30^\\circ < 45^\\circ < 60^\\circ < 75^\\circ$."
+        }
+      ],
+      "linkedQuestionIds": ["final_47-2-final-103_q4", "final_47-1_q5"]
+    },
+    {
+      "id": "ch4_s6",
+      "order": 6,
+      "section": "4.3",
+      "skillId": "S4.2",
+      "titleAr": "المقذوفات غير المتماثلة والأفقية",
+      "titleEn": "Non-Symmetric and Horizontal Projectiles",
+      "pointsAr": [
+        "لا تُطبَّق معادلة المدى $R = v_i^2\\sin 2\\theta_i / g$ إذا اختلف مستوى الإطلاق عن مستوى الهبوط؛ نعود دائماً لمعادلتي $x$ و$y$ العامتين.",
+        "في الإطلاق الأفقي من ارتفاع $H$ تكون $v_{yi} = 0$ و$y_f = -H$، فيُحسب الزمن مباشرة من $H = \\frac{1}{2}gt^2$.",
+        "إذا قُذف جسم لأعلى بزاوية من سطح مبنى، نضع الأصل عند نقطة الإطلاق فيكون موقع الأرض سالباً ($y_f = -H$).",
+        "الانطلاق النهائي عند الاصطدام هو مقدار المتجه: $v_f = \\sqrt{v_{xf}^2 + v_{yf}^2}$."
+      ],
+      "terms": [
+        { "symbol": "y_f", "ar": "الموضع الرأسي النهائي", "en": "Final vertical position", "unit": "m" },
+        { "symbol": "v_f", "ar": "الانطلاق النهائي عند الاصطدام", "en": "Final speed at impact", "unit": "m/s" }
+      ],
+      "formula": "y_f = y_i + (v_i\\sin\\theta_i)t - \\frac{1}{2}gt^2,\\qquad v_f = \\sqrt{v_{xf}^2 + v_{yf}^2}",
+      "miniExample": {
+        "problemAr": "قُذف حجر من سطح مبنى ارتفاعه $45.0\\,\\text{m}$ بسرعة $20.0\\,\\text{m/s}$ وبزاوية $30.0^\\circ$ فوق الأفقي. أوجد زمن وصوله للأرض وسرعته (مقداراً) لحظة الاصطدام (مثال 4.5).",
+        "stepsAr": [
+          "المركبتان الابتدائيتان: $v_{xi} = 20.0\\cos 30.0^\\circ = 17.3\\,\\text{m/s}$، و$v_{yi} = 20.0\\sin 30.0^\\circ = 10.0\\,\\text{m/s}$.",
+          "من معادلة $y$: $-45.0 = 10.0t - 4.90t^2$، وبحل المعادلة التربيعية نأخذ الجذر الموجب $t = 4.22\\,\\text{s}$.",
+          "المركبة الرأسية عند الهبوط: $v_{yf} = 10.0 - 9.80(4.22) = -31.4\\,\\text{m/s}$، فيكون $v_f = \\sqrt{(17.3)^2 + (-31.4)^2} = 35.9\\,\\text{m/s}$."
+        ],
+        "answerAr": "$t = 4.22\\,\\text{s}$، والانطلاق النهائي $v_f = 35.9\\,\\text{m/s}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_47-2-mid1_q12", "mid1_47-1_q13"]
+    },
+    {
+      "id": "ch4_s7",
+      "order": 7,
+      "section": "4.4",
+      "skillId": "S4.3",
+      "titleAr": "الحركة الدائرية المنتظمة والتسارع المركزي",
+      "titleEn": "Uniform Circular Motion and Centripetal Acceleration",
+      "pointsAr": [
+        "عندما يتحرك جسيم في دائرة بانطلاق ثابت $v$، فإنه يتسارع لأن اتجاه متجه السرعة يتغير باستمرار.",
+        "متجه السرعة يكون دائماً مماساً للمسار الدائري، بينما يكون متجه التسارع عمودياً عليه وموجهاً نحو المركز.",
+        "يُسمّى هذا التسارع بالتسارع المركزي ومقداره ثابت: $a_c = \\frac{v^2}{r}$.",
+        "انتبه: متجه التسارع المركزي ليس متجهاً ثابتاً؛ لأن اتجاهه يتغير باستمرار ليبقى متجهاً نحو المركز."
+      ],
+      "terms": [
+        { "symbol": "a_c", "ar": "التسارع المركزي", "en": "Centripetal acceleration", "unit": "m/s^2" },
+        { "symbol": "r", "ar": "نصف قطر المسار الدائري", "en": "Radius of circular path", "unit": "m" }
+      ],
+      "formula": "a_c = \\frac{v^2}{r}",
+      "figure": "/figures/lessons/ch4/ch4_s7_fig.webp",
+      "miniExample": {
+        "problemAr": "تتحرك سيارة في منعطف دائري نصف قطره $0.25\\,\\text{km}$ ($250\\,\\text{m}$) بانطلاق ثابت $20\\,\\text{m/s}$. احسب مقدار تسارعها المركزي وحدد اتجاهه.",
+        "stepsAr": [
+          "نحوّل نصف القطر للمتر: $r = 250\\,\\text{m}$.",
+          "نطبق القانون: $a_c = \\frac{v^2}{r} = \\frac{(20)^2}{250} = 1.6\\,\\text{m/s}^2$.",
+          "الاتجاه يكون دائماً عمودياً على السرعة ونحو مركز الدائرة."
+        ],
+        "answerAr": "$a_c = 1.6\\,\\text{m/s}^2$ نحو مركز الدائرة."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_4_7",
+          "label": "Quick Quiz 4.7",
+          "inCoordinatorSlides": true,
+          "stem": "Which of the following correctly describes the centripetal acceleration vector for a particle moving in a circular path?",
+          "options": [
+            { "key": "A", "text": "constant and always perpendicular to the velocity vector for the particle" },
+            { "key": "B", "text": "constant and always parallel to the velocity vector for the particle" },
+            { "key": "C", "text": "of constant magnitude and always perpendicular to the velocity vector for the particle" },
+            { "key": "D", "text": "of constant magnitude and always parallel to the velocity vector for the particle" }
+          ],
+          "correctOption": "C",
+          "explanationAr": "لا يمكن أن يكون المتجه ثابتاً لأن اتجاهه يتغير باستمرار نحو المركز؛ لذا فإن مقداره ثابت ويكون دائماً عمودياً على متجه السرعة (الخيار C)."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_47-2-mid2-103_q1", "final_45-1_q4"]
+    },
+    {
+      "id": "ch4_s8",
+      "order": 8,
+      "section": "4.4",
+      "skillId": "S4.3",
+      "titleAr": "الزمن الدوري والتردد في الحركة الدائرية",
+      "titleEn": "Period, Frequency, and Orbital Speed",
+      "pointsAr": [
+        "الزمن الدوري $T$ هو الزمن اللازم لإتمام دورة كاملة واحدة حول الدائرة (بمحيط $2\\pi r$).",
+        "يرتبط الانطلاق بالزمن الدوري والتردد $f = 1/T$ بالعلاقة: $v = \\frac{2\\pi r}{T} = 2\\pi r f$.",
+        "بالتعويض في قانون التسارع المركزي نحصل على الصيغة المفيدة: $a_c = \\frac{4\\pi^2 r}{T^2}$.",
+        "التناسب مع مربع السرعة ($a_c \\propto v^2$) يعني أن مضاعفة الانطلاق تضاعف التسارع المركزي أربع مرات."
+      ],
+      "terms": [
+        { "symbol": "T", "ar": "الزمن الدوري", "en": "Period", "unit": "s" },
+        { "symbol": "f", "ar": "التردد", "en": "Frequency", "unit": "Hz" }
+      ],
+      "formula": "T = \\frac{2\\pi r}{v},\\qquad v = 2\\pi r f,\\qquad a_c = \\frac{4\\pi^2 r}{T^2}",
+      "miniExample": {
+        "problemAr": "احسب التسارع المركزي للأرض في مدارها شبه الدائري حول الشمس إذا كان $r = 1.496 \\times 10^{11}\\,\\text{m}$ والزمن الدوري سنة واحدة ($3.156 \\times 10^7\\,\\text{s}$) (مثال 4.8).",
+        "stepsAr": [
+          "نطبق صيغة الزمن الدوري: $a_c = \\frac{4\\pi^2 r}{T^2}$.",
+          "نعوّض: $a_c = \\frac{4\\pi^2 (1.496 \\times 10^{11})}{(3.156 \\times 10^7)^2} = 5.93 \\times 10^{-3}\\,\\text{m/s}^2$."
+        ],
+        "answerAr": "$a_c = 5.93 \\times 10^{-3}\\,\\text{m/s}^2$ نحو الشمس."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_4_8",
+          "label": "Quick Quiz 4.8",
+          "inCoordinatorSlides": true,
+          "stem": "A particle moves in a circular path of radius $r$ with speed $v$. It then increases its speed to $2v$ while traveling along the same circular path. The centripetal acceleration of the particle has changed by a factor of:",
+          "options": [
+            { "key": "A", "text": "$0.25$" },
+            { "key": "B", "text": "$0.5$" },
+            { "key": "C", "text": "$2$" },
+            { "key": "D", "text": "$4$" },
+            { "key": "E", "text": "impossible to determine" }
+          ],
+          "correctOption": "D",
+          "explanationAr": "بما أن التسارع المركزي يتناسب طردياً مع مربع الانطلاق ($a_c = v^2/r$)، فإن مضاعفة الانطلاق إلى $2v$ مع ثبات $r$ تجعل التسارع المركزي يزداد بمعامل $(2)^2 = 4$."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_47-1_q15", "mid1_46-2_q14"]
+    },
+    {
+      "id": "ch4_s9",
+      "order": 9,
+      "section": "4.5",
+      "skillId": "S4.4",
+      "titleAr": "التسارع المماسي والتسارع القطري",
+      "titleEn": "Tangential and Radial Acceleration",
+      "pointsAr": [
+        "في مسار منحني يتغيّر فيه مقدار السرعة واتجاهها معاً، يُحلَّل التسارع الكلي إلى مركبتين متعامدتين: $\\vec{a} = \\vec{a}_r + \\vec{a}_t$.",
+        "التسارع المماسي $a_t = \\frac{d|\\vec{v}|}{dt}$ يوازي السرعة وينشأ عن تغيّر مقدار السرعة (الانطلاق).",
+        "التسارع القطري (المركزي) $a_r = -a_c = -\\frac{v^2}{r}$ يتجه نحو مركز الانحناء وينشأ عن تغيّر اتجاه السرعة.",
+        "باستخدام متجهي الوحدة $\\hat{r}$ (خارجياً) و$\\hat{\\theta}$ (مماسياً): $\\vec{a} = \\frac{d|\\vec{v}|}{dt}\\hat{\\theta} - \\frac{v^2}{r}\\hat{r}$، والمقدار $a = \\sqrt{a_r^2 + a_t^2}$."
+      ],
+      "terms": [
+        { "symbol": "a_t", "ar": "التسارع المماسي", "en": "Tangential acceleration", "unit": "m/s^2" },
+        { "symbol": "a_r", "ar": "التسارع القطري", "en": "Radial acceleration", "unit": "m/s^2" },
+        { "symbol": "\\hat{r}, \\hat{\\theta}", "ar": "متجها الوحدة القطبيان", "en": "Radial and tangential unit vectors", "unit": "-" }
+      ],
+      "formula": "\\vec{a} = \\vec{a}_r + \\vec{a}_t = \\frac{d|\\vec{v}|}{dt}\\hat{\\theta} - \\frac{v^2}{r}\\hat{r},\\qquad a = \\sqrt{a_r^2 + a_t^2}",
+      "figure": "/figures/lessons/ch4/ch4_s9_fig.webp",
+      "miniExample": {
+        "problemAr": "تتسارع سيارة مماسياً بانتظام بمقدار $a_t = 0.300\\,\\text{m/s}^2$ فوق قمة هضبة دائرية نصف قطرها $500\\,\\text{m}$. لحظة القمة كانت سرعتها $6.00\\,\\text{m/s}$ أفقياً. أوجد مقدار واتجاه التسارع الكلي (مثال 4.9).",
+        "stepsAr": [
+          "نحسب التسارع القطري نحو المركز (للأسفل): $a_r = -\\frac{v^2}{r} = -\\frac{(6.00)^2}{500} = -0.0720\\,\\text{m/s}^2$.",
+          "مقدار التسارع الكلي: $a = \\sqrt{(-0.0720)^2 + (0.300)^2} = 0.309\\,\\text{m/s}^2$.",
+          "الاتجاه: $\\phi = \\tan^{-1}\\!\\left(\\frac{-0.0720}{0.300}\\right) = -13.5^\\circ$ أسفل الأفقي."
+        ],
+        "answerAr": "$a = 0.309\\,\\text{m/s}^2$ بزاوية $-13.5^\\circ$ مع الأفقي."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_4_9",
+          "label": "Quick Quiz 4.9",
+          "inCoordinatorSlides": true,
+          "stem": "A particle moves along a path and its speed increases with time. In which of the following cases are its acceleration and velocity vectors parallel?",
+          "options": [
+            { "key": "A", "text": "the path is circular" },
+            { "key": "B", "text": "the path is straight" },
+            { "key": "C", "text": "the path is a parabola" },
+            { "key": "D", "text": "never" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "لتوازي التسارع مع السرعة يجب أن ينعدم التسارع القطري ($a_r = 0$)، أي لا يتغير اتجاه السرعة. لذا يجب أن يكون المسار مستقيماً (the path is straight)."
+        },
+        {
+          "id": "qq_4_10",
+          "label": "Quick Quiz 4.10",
+          "inCoordinatorSlides": true,
+          "stem": "A particle moves along a path and its speed increases with time. In which of the following cases are its acceleration and velocity vectors perpendicular everywhere along the path?",
+          "options": [
+            { "key": "A", "text": "the path is circular" },
+            { "key": "B", "text": "the path is straight" },
+            { "key": "C", "text": "the path is a parabola" },
+            { "key": "D", "text": "never" }
+          ],
+          "correctOption": "D",
+          "explanationAr": "بما أن الانطلاق يزداد فلا بد من وجود تسارع مماسي ($a_t \\neq 0$) يوازي السرعة، لذا لا يمكن أن يكون التسارع عمودياً على السرعة أبداً (never)؛ فالتعامد يتطلب ثبات الانطلاق."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_47-1_q14", "mid1_46-2_q15"]
+    },
+    {
+      "id": "ch4_s10",
+      "order": 10,
+      "section": "4.5",
+      "skillId": "S4.4",
+      "titleAr": "الحالات الخاصة للتسارع في المسارات المنحنية والمستقيمة",
+      "titleEn": "Special Cases of Acceleration Along Paths",
+      "pointsAr": [
+        "حركة دائرية منتظمة: الانطلاق ثابت لذا $a_t = 0$ و$\\vec{a} = \\vec{a}_r$ (التسارع عمودي على السرعة دائماً).",
+        "حركة في خط مستقيم: الاتجاه ثابت لذا $a_r = 0$ و$\\vec{a} = \\vec{a}_t$ (التسارع موازٍ للسرعة).",
+        "حركة منحنية مع تزايد الانطلاق: $a_r \\neq 0$ و$a_t > 0$، والزاوية بين $\\vec{a}$ و$\\vec{v}$ حادة ($< 90^\\circ$).",
+        "حركة منحنية مع تناقص الانطلاق: $a_r \\neq 0$ و$a_t < 0$، والزاوية بين $\\vec{a}$ و$\\vec{v}$ منفرجة ($> 90^\\circ$)."
+      ],
+      "terms": [
+        { "symbol": "a_t = 0", "ar": "حالة ثبات الانطلاق", "en": "Constant speed condition", "unit": "m/s^2" },
+        { "symbol": "a_r = 0", "ar": "حالة المسار المستقيم", "en": "Straight path condition", "unit": "m/s^2" }
+      ],
+      "formula": "a_t = 0 \\Rightarrow \\vec{a} \\perp \\vec{v},\\qquad a_r = 0 \\Rightarrow \\vec{a} \\parallel \\vec{v}",
+      "miniExample": {
+        "problemAr": "يتحرك جسيم في دائرة نصف قطرها $2.0\\,\\text{m}$ فيزداد انطلاقه بمعدل ثابت $4.4\\,\\text{m/s}^2$. عند لحظة معينة كان تسارعه الكلي $5.0\\,\\text{m/s}^2$. احسب انطلاقه في تلك اللحظة.",
+        "stepsAr": [
+          "نعلم أن $a_t = 4.4\\,\\text{m/s}^2$ و$a = 5.0\\,\\text{m/s}^2$.",
+          "نحسب التسارع القطري: $|a_r| = \\sqrt{a^2 - a_t^2} = \\sqrt{25.0 - 19.36} = \\sqrt{5.64} = 2.37\\,\\text{m/s}^2$.",
+          "من $|a_r| = v^2/r$: $v = \\sqrt{2.37 \\times 2.0} = 2.18\\,\\text{m/s}$."
+        ],
+        "answerAr": "$v \\approx 2.2\\,\\text{m/s}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_46-1_q14", "mid1_45-1_q14"]
+    }
+  ]
+}

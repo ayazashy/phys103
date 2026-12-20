@@ -1,7 +1,7 @@
 export type ScopeId = 'mid1' | 'mid2' | 'final';
 export type ScopeFilter = 'all' | ScopeId;
 export type OptionKey = 'A' | 'B' | 'C' | 'D' | 'E';
-export type NavTab = 'roadmap' | 'plan' | 'practice' | 'exams' | 'formulas';
+export type NavTab = 'roadmap' | 'learn' | 'plan' | 'practice' | 'exams' | 'formulas';
 export type ThemeMode = 'light' | 'dark';
 export type DashboardTargetMode = 'all' | 'mid1' | 'mid2' | 'final' | 'last_x';
 export type LearnerGoalTarget = 'all' | 'mid1' | 'mid2' | 'final';
@@ -267,6 +267,85 @@ export interface CustomSkillList {
   completedSkillIds: string[];
 }
 
+export interface LessonTerm {
+  symbol: string;
+  ar: string;
+  en: string;
+  unit?: string;
+}
+
+export interface LessonMiniExample {
+  problemAr: string;
+  stepsAr: string[];
+  answerAr: string;
+}
+
+export interface QuickCheckOption {
+  key: string;
+  text: string;
+  figure?: string;
+}
+
+export interface QuickCheckItem {
+  id: string;
+  label: string;
+  inCoordinatorSlides: boolean;
+  stem: string;
+  figure?: string;
+  options: QuickCheckOption[];
+  correctOption: string;
+  explanationAr: string;
+}
+
+export interface LessonStep {
+  id: string;
+  order: number;
+  section: string;
+  skillId: string;
+  titleAr: string;
+  titleEn: string;
+  pointsAr: string[];
+  terms: LessonTerm[];
+  formula?: string;
+  figure?: string;
+  miniExample?: LessonMiniExample;
+  quickChecks: QuickCheckItem[];
+  linkedQuestionIds: string[];
+}
+
+export interface ChapterLesson {
+  chapterId: string;
+  titleAr: string;
+  titleEn: string;
+  sections: string;
+  sourceSlides: string;
+  steps: LessonStep[];
+}
+
+export interface LessonsDataset {
+  meta: {
+    totalChapters: number;
+    totalSteps: number;
+    totalQuickChecks: number;
+    coordinatorQuickChecks: number;
+  };
+  chapters: ChapterLesson[];
+}
+
+export interface QuickCheckAnswerEntry {
+  selected: string;
+  correct: boolean;
+  attempts: number;
+  updatedAt: string;
+}
+
+export interface LessonProgressState {
+  completedSteps: Record<string, boolean>;
+  quickCheckAnswers: Record<string, QuickCheckAnswerEntry>;
+  lastChapterId: string | null;
+  lastStepByChapter: Record<string, number>;
+}
+
 export interface ProgressState {
   version: 1;
   theme: ThemeMode;
@@ -284,6 +363,7 @@ export interface ProgressState {
   skillNotes?: Record<string, string>;
   questionNotes?: Record<string, string>;
   dailyActivity?: Record<string, number>;
+  lessonProgress?: LessonProgressState;
   studyPlan?: {
     autoPlan: AutoStudyPlan | null;
     customLists: CustomSkillList[];

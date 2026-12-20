@@ -16,6 +16,7 @@ interface PlanViewProps {
   onSetSkillNote: (skillId: string, note: string) => void;
   onSetQuestionNote: (qId: string, note: string) => void;
   onOpenSkill: (skillId: string, opts?: OpenPracticeOptions) => void;
+  onOpenLesson: (chapterId: string, skillId?: string | null) => void;
   onOpenQuestion: (questionId: string) => void;
 }
 
@@ -53,6 +54,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
   onSetSkillNote,
   onSetQuestionNote,
   onOpenSkill,
+  onOpenLesson,
   onOpenQuestion,
 }) => {
   const [subTab, setSubTab] = useState<'daily' | 'checklist' | 'notes'>('daily');
@@ -382,6 +384,13 @@ export const PlanView: React.FC<PlanViewProps> = ({
                             </span>
                             <button
                               type="button"
+                              onClick={() => onOpenLesson(sk.chapterId, sk.id)}
+                              className="px-2 py-0.5 rounded border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 text-[11px] font-bold hover:border-blue-700 cursor-pointer"
+                            >
+                              الدرس
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => onOpenSkill(sk.id, { openFoundation: true })}
                               className={`px-2 py-0.5 rounded border text-[11px] font-bold cursor-pointer ${
                                 isRead
@@ -509,6 +518,13 @@ export const PlanView: React.FC<PlanViewProps> = ({
                     <span dir="ltr" className="font-mono text-[11px] text-slate-600 dark:text-slate-400 tabular-nums w-12 text-center">
                       {ok}/{tot}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenLesson(sk.chapterId, sk.id)}
+                      className="px-2 py-1 rounded border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 text-[11px] font-bold hover:border-blue-700 cursor-pointer"
+                    >
+                      الدرس
+                    </button>
                     <button
                       type="button"
                       onClick={() => onOpenSkill(sk.id, { openFoundation: true })}

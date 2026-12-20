@@ -8,8 +8,10 @@ import type {
   ExamAttemptRecord,
   LearnerGoalTarget,
   LearnerProfile,
+  LessonProgressState,
   OptionKey,
   ProgressState,
+  QuickCheckAnswerEntry,
   ScopeId,
   SkillStudyStatus,
   ThemeMode,
@@ -26,6 +28,13 @@ const DEFAULT_PROFILE: LearnerProfile = {
   examDate: '',
   dailyGoal: 15,
   onboarded: false,
+};
+
+const DEFAULT_LESSON_PROGRESS: LessonProgressState = {
+  completedSteps: {},
+  quickCheckAnswers: {},
+  lastChapterId: null,
+  lastStepByChapter: {},
 };
 
 const DEFAULT_STATE: ProgressState = {
@@ -45,6 +54,7 @@ const DEFAULT_STATE: ProgressState = {
   skillNotes: {},
   questionNotes: {},
   dailyActivity: {},
+  lessonProgress: DEFAULT_LESSON_PROGRESS,
   studyPlan: {
     autoPlan: null,
     customLists: [],
@@ -78,6 +88,44 @@ function sanitizeProfile(raw: unknown): LearnerProfile {
         ? Math.min(100, Math.round(p.dailyGoal))
         : 15,
     onboarded: Boolean(p.onboarded),
+  };
+}
+
+function sanitizeLessonProgress(raw: unknown): LessonProgressState {
+  if (!raw || typeof raw !== 'object') return DEFAULT_LESSON_PROGRESS;
+  const lp = raw as Partial<LessonProgressState>;
+  const completedSteps: Record<string, boolean> = {};
+  if (lp.completedSteps && typeof lp.completedSteps === 'object') {
+    for (const [k, v] of Object.entries(lp.completedSteps)) {
+      if (v === true) completedSteps[k] = true;
+    }
+  }
+  const quickCheckAnswers: Record<string, QuickCheckAnswerEntry> = {};
+  if (lp.quickCheckAnswers && typeof lp.quickCheckAnswers === 'object') {
+    for (const [k, v] of Object.entries(lp.quickCheckAnswers)) {
+      if (v && typeof v === 'object' && typeof v.selected === 'string') {
+        quickCheckAnswers[k] = {
+          selected: v.selected,
+          correct: Boolean(v.correct),
+          attempts: typeof v.attempts === 'number' && v.attempts >= 1 ? Math.round(v.attempts) : 1,
+          updatedAt: typeof v.updatedAt === 'string' ? v.updatedAt : '',
+        };
+      }
+    }
+  }
+  const lastStepByChapter: Record<string, number> = {};
+  if (lp.lastStepByChapter && typeof lp.lastStepByChapter === 'object') {
+    for (const [k, v] of Object.entries(lp.lastStepByChapter)) {
+      if (typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+        lastStepByChapter[k] = Math.floor(v);
+      }
+    }
+  }
+  return {
+    completedSteps,
+    quickCheckAnswers,
+    lastChapterId: typeof lp.lastChapterId === 'string' ? lp.lastChapterId : null,
+    lastStepByChapter,
   };
 }
 
@@ -133,6 +181,7 @@ function readInitialState(): ProgressState {
         parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
       dailyActivity:
         parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+      lessonProgress: sanitizeLessonProgress(parsed.lessonProgress),
       studyPlan: sanitizeStudyPlan(parsed.studyPlan),
     };
   } catch {
@@ -407,6 +456,82 @@ export function useProgress() {
     });
   }, []);
 
+  const markLessonStepDone = useCallback((stepId: string) => {
+    if (!stepId) return;
+    setState((prev) => {
+      const lp = prev.lessonProgress ?? DEFAULT_LESSON_PROGRESS;
+      if (lp.completedSteps[stepId]) return prev;
+      return {
+        ...prev,
+        lessonProgress: {
+          ...lp,
+          completedSteps: { ...lp.completedSteps, [stepId]: true },
+        },
+      };
+    });
+  }, []);
+
+  const recordQuickCheckAnswer = useCallback((qqId: string, selected: string, correct: boolean) => {
+    const now = new Date().toISOString();
+    const today = todayLocalIso();
+    setState((prev) => {
+      const lp = prev.lessonProgress ?? DEFAULT_LESSON_PROGRESS;
+      const old = lp.quickCheckAnswers[qqId];
+      const entry: QuickCheckAnswerEntry = {
+        selected,
+        correct,
+        attempts: (old?.attempts ?? 0) + 1,
+        updatedAt: now,
+      };
+      const prevDaily = prev.dailyActivity ?? {};
+      const nextDaily = old
+        ? prevDaily
+        : { ...prevDaily, [today]: (prevDaily[today] ?? 0) + 1 };
+      return {
+        ...prev,
+        dailyActivity: nextDaily,
+        lessonProgress: {
+          ...lp,
+          quickCheckAnswers: { ...lp.quickCheckAnswers, [qqId]: entry },
+        },
+      };
+    });
+  }, []);
+
+  const clearQuickCheckAnswer = useCallback((qqId: string) => {
+    setState((prev) => {
+      const lp = prev.lessonProgress ?? DEFAULT_LESSON_PROGRESS;
+      if (!lp.quickCheckAnswers[qqId]) return prev;
+      const nextAnswers = { ...lp.quickCheckAnswers };
+      delete nextAnswers[qqId];
+      return {
+        ...prev,
+        lessonProgress: {
+          ...lp,
+          quickCheckAnswers: nextAnswers,
+        },
+      };
+    });
+  }, []);
+
+  const setLessonCursor = useCallback((chapterId: string, stepIndex: number) => {
+    const cleanIdx = Math.max(0, Math.floor(stepIndex));
+    setState((prev) => {
+      const lp = prev.lessonProgress ?? DEFAULT_LESSON_PROGRESS;
+      if (lp.lastChapterId === chapterId && lp.lastStepByChapter[chapterId] === cleanIdx) {
+        return prev;
+      }
+      return {
+        ...prev,
+        lessonProgress: {
+          ...lp,
+          lastChapterId: chapterId,
+          lastStepByChapter: { ...lp.lastStepByChapter, [chapterId]: cleanIdx },
+        },
+      };
+    });
+  }, []);
+
   const recordExamAttempt = useCallback((attempt: ExamAttemptRecord) => {
     setState((prev) => ({
       ...prev,
@@ -452,9 +577,12 @@ export function useProgress() {
               parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
             dailyActivity:
               parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+            lessonProgress: sanitizeLessonProgress(parsed.lessonProgress),
             studyPlan: sanitizeStudyPlan(parsed.studyPlan),
           };
         }
+        const prevLp = prev.lessonProgress ?? DEFAULT_LESSON_PROGRESS;
+        const incomingLp = parsed.lessonProgress ? sanitizeLessonProgress(parsed.lessonProgress) : null;
         return {
           ...prev,
           profile: parsed.profile ? sanitizeProfile(parsed.profile) : prev.profile,
@@ -469,6 +597,14 @@ export function useProgress() {
           skillNotes: { ...(prev.skillNotes || {}), ...(parsed.skillNotes || {}) },
           questionNotes: { ...(prev.questionNotes || {}), ...(parsed.questionNotes || {}) },
           dailyActivity: { ...(prev.dailyActivity || {}), ...(parsed.dailyActivity || {}) },
+          lessonProgress: incomingLp
+            ? {
+                completedSteps: { ...prevLp.completedSteps, ...incomingLp.completedSteps },
+                quickCheckAnswers: { ...prevLp.quickCheckAnswers, ...incomingLp.quickCheckAnswers },
+                lastChapterId: incomingLp.lastChapterId ?? prevLp.lastChapterId,
+                lastStepByChapter: { ...prevLp.lastStepByChapter, ...incomingLp.lastStepByChapter },
+              }
+            : prevLp,
           studyPlan: parsed.studyPlan ? sanitizeStudyPlan(parsed.studyPlan) : prev.studyPlan,
           examHistory: [...(parsed.examHistory || []), ...prev.examHistory].slice(0, 30),
         };
@@ -507,6 +643,10 @@ export function useProgress() {
     toggleCustomListSkill,
     deleteCustomList,
     toggleBookmark,
+    markLessonStepDone,
+    recordQuickCheckAnswer,
+    clearQuickCheckAnswer,
+    setLessonCursor,
     recordExamAttempt,
     exportProgressJson,
     importProgressJson,

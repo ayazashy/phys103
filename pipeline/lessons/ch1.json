@@ -1,0 +1,190 @@
+{
+  "chapterId": "ch1",
+  "titleAr": "القياس والوحدات",
+  "titleEn": "Physics and Measurement",
+  "sections": "1.1, 1.4, 1.5",
+  "sourceSlides": "CH1_MA.pdf",
+  "steps": [
+    {
+      "id": "ch1_s1",
+      "order": 1,
+      "section": "1.1",
+      "skillId": "S1.1",
+      "titleAr": "الكميات الأساسية والنظام الدولي للوحدات",
+      "titleEn": "Base Quantities & SI Standards",
+      "pointsAr": [
+        "في الميكانيكا توجد ثلاث كميات أساسية فقط: الطول ($L$)، الكتلة ($M$)، والزمن ($T$).",
+        "كل كمية ميكانيكية أخرى (مثل السرعة والتسارع والقوة والطاقة) تُشتق بدلالة هذه الكميات الثلاث.",
+        "النظام الدولي ($\\text{SI}$) يعتمد المتر ($\\text{m}$) للطول، والكيلوجرام ($\\text{kg}$) للكتلة، والثانية ($\\text{s}$) للزمن.",
+        "بقية وحدات $\\text{SI}$ الأساسية هي: الكلفن ($\\text{K}$) للحرارة، الأمبير ($\\text{A}$) للتيار، الكانديلا ($\\text{cd}$) لشدة الإضاءة، والمول ($\\text{mol}$) لكمية المادة."
+      ],
+      "terms": [
+        { "symbol": "L", "ar": "بُعد الطول", "en": "Length dimension", "unit": "m" },
+        { "symbol": "M", "ar": "بُعد الكتلة", "en": "Mass dimension", "unit": "kg" },
+        { "symbol": "T", "ar": "بُعد الزمن", "en": "Time dimension", "unit": "s" }
+      ],
+      "formula": "[v] = \\frac{L}{T},\\qquad [a] = \\frac{L}{T^2},\\qquad [F] = M L T^{-2}",
+      "miniExample": {
+        "problemAr": "ما أبعاد الكمية الفيزيائية الكثافة $\\rho = \\frac{m}{V}$ وما وحدتها في النظام الدولي؟",
+        "stepsAr": [
+          "بُعد الكتلة هو $[m] = M$، وبُعد الحجم هو $[V] = L^3$.",
+          "إذن $[\\rho] = \\frac{M}{L^3} = M L^{-3}$.",
+          "الوحدة القياسية في النظام الدولي: $\\text{kg/m}^3$."
+        ],
+        "answerAr": "$M L^{-3}$ ووحدتها $\\text{kg/m}^3$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_43-1_q1"]
+    },
+    {
+      "id": "ch1_s2",
+      "order": 2,
+      "section": "1.1",
+      "skillId": "S1.1",
+      "titleAr": "بادئات قوى العشرة",
+      "titleEn": "Prefixes for Powers of Ten",
+      "pointsAr": [
+        "تُستخدم البادئات مع وحدات $\\text{SI}$ لتمثيل القيم الصغيرة جداً أو الكبيرة جداً كقوى للعدد $10$.",
+        "أكثر البادئات تكراراً في فيز 103: نانو ($\\text{n}=10^{-9}$)، مايكرو ($\\mu=10^{-6}$)، ملي ($\\text{m}=10^{-3}$)، سنتي ($\\text{c}=10^{-2}$).",
+        "للمقادير الكبيرة: كيلو ($\\text{k}=10^{3}$)، ميجا ($\\text{M}=10^{6}$)، وجيجا ($\\text{G}=10^{9}$).",
+        "احذر من التباس الأحرف: $m$ الصغيرة تعني ملي ($10^{-3}$)، بينما $M$ الكبيرة تعني ميجا ($10^{6}$)."
+      ],
+      "terms": [
+        { "symbol": "\\text{m}", "ar": "ملي", "en": "milli", "unit": "10^-3" },
+        { "symbol": "\\mu", "ar": "مايكرو", "en": "micro", "unit": "10^-6" },
+        { "symbol": "\\text{k}", "ar": "كيلو", "en": "kilo", "unit": "10^3" },
+        { "symbol": "\\text{M}", "ar": "ميجا", "en": "mega", "unit": "10^6" }
+      ],
+      "formula": "1\\ \\text{mm} = 10^{-3}\\ \\text{m},\\quad 1\\ \\text{cm} = 10^{-2}\\ \\text{m},\\quad 1\\ \\text{km} = 10^{3}\\ \\text{m}",
+      "figure": "/figures/lessons/ch1/ch1_s2_prefixes.webp",
+      "miniExample": {
+        "problemAr": "اكتب القيمة $5.0\\ \\text{ms}$ بوحدة الثانية ($\\text{s}$)، والقيمة $2.0\\ \\text{cm}$ بوحدة المتر ($\\text{m}$).",
+        "stepsAr": [
+          "نعوّض مكان البادئة ملي بالمعامل $10^{-3}$: $5.0\\ \\text{ms} = 5.0 \\times 10^{-3}\\ \\text{s}$.",
+          "نعوّض مكان البادئة سنتي بالمعامل $10^{-2}$: $2.0\\ \\text{cm} = 2.0 \\times 10^{-2}\\ \\text{m} = 0.020\\ \\text{m}$."
+        ],
+        "answerAr": "$5.0 \\times 10^{-3}\\ \\text{s}$ و $0.020\\ \\text{m}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": []
+    },
+    {
+      "id": "ch1_s3",
+      "order": 3,
+      "section": "1.4",
+      "skillId": "S1.1",
+      "titleAr": "التحليل البعدي والتحقق من صحة المعادلات",
+      "titleEn": "Dimensional Analysis & Checking Equations",
+      "pointsAr": [
+        "البُعد يصف الطبيعة الفيزيائية للكمية بصرف النظر عن الوحدة المستخدمة (متر أو قدم كلاهما طول $L$).",
+        "تُعامل الأبعاد جبرياً: لا يجوز جمع أو طرح كميتين إلا إذا كانت لهما نفس الأبعاد تماماً.",
+        "لكي تكون المعادلة صحيحة بُعدياً يجب أن تتساوى أبعاد الطرف الأيسر مع أبعاد كل حد في الطرف الأيمن.",
+        "الصحة البُعدية شرط ضروري لكنه غير كافٍ، لأن التحليل البعدي لا يكشف الثوابت العددية مثل $\\frac{1}{2}$ أو $\\pi$."
+      ],
+      "terms": [
+        { "symbol": "[x]", "ar": "أبعاد الموقع", "en": "Dimension of position", "unit": "L" },
+        { "symbol": "[v]", "ar": "أبعاد السرعة", "en": "Dimension of speed", "unit": "L/T" },
+        { "symbol": "[a]", "ar": "أبعاد التسارع", "en": "Dimension of acceleration", "unit": "L/T^2" }
+      ],
+      "formula": "x = \\frac{1}{2}at^2 \\implies L = \\frac{L}{T^2} \\cdot T^2 = L",
+      "figure": "/figures/lessons/ch1/ch1_s3_dimensions.webp",
+      "miniExample": {
+        "problemAr": "تحقق هل المعادلة $v = a t$ صحيحة بُعدياً أم لا (حيث $v$ سرعة، $a$ تسارع، $t$ زمن).",
+        "stepsAr": [
+          "الطرف الأيسر: $[v] = \\frac{L}{T}$.",
+          "الطرف الأيمن: $[at] = \\frac{L}{T^2} \\cdot T = \\frac{L}{T}$.",
+          "الطرفان متطابقان بُعدياً، إذن المعادلة صحيحة بُعدياً."
+        ],
+        "answerAr": "نعم، المعادلة $v = at$ صحيحة بُعدياً."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_1_2",
+          "label": "Quick Quiz 1.2",
+          "inCoordinatorSlides": true,
+          "stem": "True or False: Dimensional analysis can give you the numerical value of constants of proportionality that may appear in an algebraic expression.",
+          "options": [
+            { "key": "A", "text": "True" },
+            { "key": "B", "text": "False" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "خطأ (False). التحليل البعدي يحدد وحدات وأبعاد ثابت التناسب لكنه لا يعطي قيمته العددية (مثل العامل $\\frac{1}{2}$ في $x = \\frac{1}{2}at^2$)؛ لإيجاد القيمة العددية نحتاج تجربة أو برهاناً هندسياً أو رياضياً."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_47-1_q1", "mid1_47-2-mid1_q1"]
+    },
+    {
+      "id": "ch1_s4",
+      "order": 4,
+      "section": "1.4",
+      "skillId": "S1.1",
+      "titleAr": "استنتاج علاقات القوى بالتحليل البعدي",
+      "titleEn": "Deriving Power Laws via Dimensional Analysis",
+      "pointsAr": [
+        "إذا علمنا أن كمية تعتمد على متغيرات أخرى، نكتبها على صورة قوة بأسس مجهولة مثل $a = k r^n v^m$.",
+        "نستبدل كل كمية بأبعادها ($L, M, T$) ثم نساوي أسس كل بُعد في الطرفين.",
+        "حل المعادلات الخطية للأسس يعطينا الصيغة الصحيحة للمتغيرات دون تحديد الثابت العددي $k$."
+      ],
+      "terms": [
+        { "symbol": "k", "ar": "ثابت تناسب بلا أبعاد", "en": "Dimensionless constant", "unit": "-" },
+        { "symbol": "n, m", "ar": "الأسس المجهولة", "en": "Exponents", "unit": "-" }
+      ],
+      "formula": "a = k r^n v^m \\implies L T^{-2} = L^{n+m} T^{-m}",
+      "miniExample": {
+        "problemAr": "أوجد $n$ و $m$ في العلاقة $a = k r^n v^m$ لجسم يتحرك بسرعة ثابتة $v$ في دائرة نصف قطرها $r$.",
+        "stepsAr": [
+          "بُعد الطرف الأيسر $L^1 T^{-2}$ وبُعد الطرف الأيمن $L^{n+m} T^{-m}$.",
+          "بمساواة أس $T$: $-m = -2 \\implies m = 2$.",
+          "بمساواة أس $L$: $n + m = 1 \\implies n = 1 - 2 = -1$."
+        ],
+        "answerAr": "$n = -1,\\ m = 2$، إذن $a = k \\frac{v^2}{r}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_45-2_q1", "mid1_46-1_q1"]
+    },
+    {
+      "id": "ch1_s5",
+      "order": 5,
+      "section": "1.5",
+      "skillId": "S1.2",
+      "titleAr": "تحويل الوحدات",
+      "titleEn": "Conversion of Units",
+      "pointsAr": [
+        "نُعامل الوحدات ككميات جبرية قابلة للاختصار بالضرب في معامل تحويل قيمته تساوي $1$.",
+        "ضع الوحدة التي تريد إلغاءها في المقام، والوحدة المطلوبة في البسط لتبقى في الناتج النهائي.",
+        "تحويلات طول شائعة: $1\\ \\text{mi} = 1609\\ \\text{m} = 1.609\\ \\text{km}$، $1\\ \\text{in} = 2.54\\ \\text{cm}$، $1\\ \\text{ft} = 0.3048\\ \\text{m}$.",
+        "للتحويل السريع للسرعة: $1\\ \\text{km/h} = \\frac{1000}{3600}\\ \\text{m/s} = \\frac{5}{18}\\ \\text{m/s}$."
+      ],
+      "terms": [
+        { "symbol": "1\\ \\text{mi}", "ar": "ميل", "en": "Mile", "unit": "1609 m" },
+        { "symbol": "1\\ \\text{in}", "ar": "بوصة", "en": "Inch", "unit": "2.54 cm" },
+        { "symbol": "1\\ \\text{ft}", "ar": "قدم", "en": "Foot", "unit": "0.3048 m" }
+      ],
+      "formula": "15.0\\ \\text{in} = (15.0\\ \\text{in})\\left(\\frac{2.54\\ \\text{cm}}{1\\ \\text{in}}\\right) = 38.1\\ \\text{cm}",
+      "miniExample": {
+        "problemAr": "حوّل سرعة سيارة تبلغ $38.0\\ \\text{m/s}$ إلى وحدة $\\text{mi/h}$ ثم إلى $\\text{km/h}$.",
+        "stepsAr": [
+          "للتحويل إلى $\\text{mi/h}$: $38.0\\ \\frac{\\text{m}}{\\text{s}} \\times \\frac{1\\ \\text{mi}}{1609\\ \\text{m}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} = 85.0\\ \\text{mi/h}$.",
+          "للتحويل إلى $\\text{km/h}$: $85.0\\ \\text{mi/h} \\times 1.609\\ \\frac{\\text{km}}{\\text{mi}} = 137\\ \\text{km/h}$."
+        ],
+        "answerAr": "$85.0\\ \\text{mi/h}$ أو $137\\ \\text{km/h}$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_1_3",
+          "label": "Quick Quiz 1.3",
+          "inCoordinatorSlides": true,
+          "stem": "The distance between two cities is $100\\text{ mi}$. The number of kilometers between the two cities is:",
+          "options": [
+            { "key": "A", "text": "smaller than $100$" },
+            { "key": "B", "text": "larger than $100$" },
+            { "key": "C", "text": "equal to $100$" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "أكبر من $100$. لأن الكيلومتر أصغر من الميل ($1\\ \\text{mi} = 1.609\\ \\text{km}$)، لذلك نحتاج عدداً أكبر من الكيلومترات لتمثيل نفس المسافة: $100\\ \\text{mi} = 160.9\\ \\text{km}$."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_40-1_q11"]
+    }
+  ]
+}

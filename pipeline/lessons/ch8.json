@@ -1,0 +1,393 @@
+{
+  "chapterId": "ch8",
+  "titleAr": "طاقة الوضع وحفظ الطاقة",
+  "titleEn": "Potential Energy and Conservation of Energy",
+  "sections": "8.1–8.5",
+  "sourceSlides": "CH8_MA_v1.pdf",
+  "steps": [
+    {
+      "id": "ch8_s1",
+      "order": 1,
+      "section": "8.1",
+      "skillId": "S8.1",
+      "titleAr": "طاقة الوضع الجاذبية والمرجع الصفري",
+      "titleEn": "Gravitational Potential Energy and Reference Level",
+      "pointsAr": [
+        "طاقة الوضع طاقة مختزنة تعتمد على موقع أو ترتيب مكونات النظام (مثل الجسم والأرض معاً).",
+        "عند رفع جسم ببطء من $y_a$ إلى $y_b$ يكون الشغل الخارجي $W_{\\text{app}} = mg(y_b - y_a) = \\Delta U_g$، حيث $U_g = mgy$.",
+        "تعتمد إشارة $U_g$ على مستوى الإسناد الصفري ($y = 0$)؛ قد تكون موجبة أو سالبة أو صفراً، بينما الفارق $\\Delta U_g$ مستقل عن المرجع."
+      ],
+      "terms": [
+        { "symbol": "U_g", "ar": "طاقة الوضع الجاذبية", "en": "Gravitational potential energy", "unit": "J" },
+        { "symbol": "y", "ar": "الارتفاع عن مستوى المرجع", "en": "Height above reference", "unit": "m" },
+        { "symbol": "\\Delta U_g", "ar": "التغير في طاقة الوضع", "en": "Change in potential energy", "unit": "J" }
+      ],
+      "formula": "U_g = mgy,\\qquad W_g = -\\Delta U_g = mg(y_i - y_f)",
+      "figure": "/figures/lessons/ch8/ch8_s1_grav_pe.webp",
+      "miniExample": {
+        "problemAr": "يسقط جسم كتلته $7.0\\text{ kg}$ من ارتفاع $y_i = 0.50\\text{ m}$ إلى $y_f = 0.030\\text{ m}$ فوق الأرض. احسب الشغل الذي تبذله الجاذبية.",
+        "stepsAr": [
+          "$U_i = mgy_i = (7.0)(9.80)(0.50) = 34.3\\text{ J}$.",
+          "$U_f = mgy_f = (7.0)(9.80)(0.030) = 2.06\\text{ J}$.",
+          "$W_g = -\\Delta U_g = U_i - U_f = 34.3 - 2.06 = 32.2\\text{ J}$."
+        ],
+        "answerAr": "$W_g = 32.2\\text{ J}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_8_1",
+          "label": "Quick Quiz 8.1",
+          "inCoordinatorSlides": false,
+          "stem": "Choose the correct answer. The gravitational potential energy of a system",
+          "options": [
+            { "key": "A", "text": "is always positive" },
+            { "key": "B", "text": "is always negative" },
+            { "key": "C", "text": "can be negative or positive." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "تعتمد إشارة طاقة الوضع الجاذبية على اختيارنا للمرجع الصفري ($y=0$)؛ إذا كان الجسم أعلى من المرجع تكون موجبة، وإذا كان أدنى منه تكون سالبة."
+        },
+        {
+          "id": "qq_8_2",
+          "label": "Quick Quiz 8.2",
+          "inCoordinatorSlides": false,
+          "stem": "An object falls off a table to the floor. We wish to analyze the situation in terms of kinetic and potential energy. In discussing the kinetic energy of the system, we",
+          "options": [
+            { "key": "A", "text": "must include the kinetic energy of both the object and the Earth" },
+            { "key": "B", "text": "can ignore the kinetic energy of the Earth because it is not part of the system" },
+            { "key": "C", "text": "can ignore the kinetic energy of the Earth because the Earth is so massive compared to the object." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "يمكننا إهمال الطاقة الحركية للأرض لأن كتلة الأرض هائلة جداً مقارنة بكتلة الجسم، فتكون سرعتها وطاقتها الحركية قريبة من الصفر عملياً."
+        },
+        {
+          "id": "qq_8_3",
+          "label": "Quick Quiz 8.3",
+          "inCoordinatorSlides": false,
+          "stem": "An object falls off a table to the floor. We wish to analyze the situation in terms of kinetic and potential energy. In discussing the potential energy of the system, we identify the system as",
+          "options": [
+            { "key": "A", "text": "both the object and the Earth" },
+            { "key": "B", "text": "only the object" },
+            { "key": "C", "text": "only the Earth." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "طاقة الوضع الجاذبية ناتجة عن تفاعل بين جسمين، لذا يجب أن يضم النظام الجسم والأرض معاً عند الحديث عن طاقة الوضع الجاذبية."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_47-2-mid2-103_q12", "final_45-1_q14"]
+    },
+    {
+      "id": "ch8_s2",
+      "order": 2,
+      "section": "8.2",
+      "skillId": "S8.1",
+      "titleAr": "حفظ الطاقة الميكانيكية في النظام المعزول",
+      "titleEn": "Conservation of Mechanical Energy",
+      "pointsAr": [
+        "الطاقة الميكانيكية الكلية هي مجموع الطاقة الحركية وطاقات الوضع: $E_{\\text{mech}} = K + U$.",
+        "في نظام معزول تؤثر فيه قوى محافظة فقط (بدون احتكاك)، تكون الطاقة الميكانيكية محفوظة: $\\Delta K + \\Delta U = 0$.",
+        "بصيغة تطبيقية مباشرة: $K_i + U_i = K_f + U_f$، وتُعد أسرع طريقة لإيجاد السرعات أو الارتفاعات."
+      ],
+      "terms": [
+        { "symbol": "E_{\\text{mech}}", "ar": "الطاقة الميكانيكية الكلية", "en": "Total mechanical energy", "unit": "J" },
+        { "symbol": "K_i + U_i", "ar": "الطاقة الميكانيكية الابتدائية", "en": "Initial mechanical energy", "unit": "J" }
+      ],
+      "formula": "E_{\\text{mech}} = K + U,\\qquad K_f + U_f = K_i + U_i",
+      "miniExample": {
+        "problemAr": "تُسقط كرة كتلتها $m$ من السكون من ارتفاع $h = 20.0\\text{ m}$ مع إهمال مقاومة الهواء. أوجد سرعتها عند ارتفاع $y = 5.0\\text{ m}$ فوق الأرض.",
+        "stepsAr": [
+          "بتطبيق حفظ الطاقة الميكانيكية: $0 + mgh = \\frac{1}{2}mv_f^2 + mgy$.",
+          "$v_f = \\sqrt{2g(h - y)} = \\sqrt{2(9.80)(20.0 - 5.0)} = \\sqrt{294} = 17.1\\text{ m/s}$."
+        ],
+        "answerAr": "$v_f = 17.1\\text{ m/s}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_8_4",
+          "label": "Quick Quiz 8.4",
+          "inCoordinatorSlides": true,
+          "stem": "In an isolated system, which of the following is a correct statement of the quantity that is conserved?",
+          "options": [
+            { "key": "A", "text": "kinetic energy" },
+            { "key": "B", "text": "potential energy" },
+            { "key": "C", "text": "kinetic energy plus potential energy" },
+            { "key": "D", "text": "both kinetic energy and potential energy." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "الكمية المحفوظة (عند وجود قوى محافظة فقط) هي مجموع الطاقتين الحركية والوضع (الطاقة الميكانيكية الكلية $K + U$)؛ أما كل واحدة منفردة فيمكن أن تتغير."
+        },
+        {
+          "id": "qq_8_5",
+          "label": "Quick Quiz 8.5",
+          "inCoordinatorSlides": false,
+          "stem": "A rock of mass $m$ is dropped to the ground from a height $h$. A second rock, with mass $2m$, is dropped from the same height. When the second rock strikes the ground, its kinetic energy is",
+          "options": [
+            { "key": "A", "text": "twice that of the first rock" },
+            { "key": "B", "text": "four times that of the first rock" },
+            { "key": "C", "text": "the same as that of the first rock" },
+            { "key": "D", "text": "half as much as that of the first rock" },
+            { "key": "E", "text": "impossible to determine." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "تمتلك الصخرة الثانية ($2m$) ضعف طاقة الوضع الابتدائية ($2mgh$)، وبحفظ الطاقة الميكانيكية تتحول كلها إلى ضعف الطاقة الحركية عند ملامسة الأرض."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_47-2-mid2-103_q11", "final_45-1_q15"]
+    },
+    {
+      "id": "ch8_s3",
+      "order": 3,
+      "section": "8.2",
+      "skillId": "S8.1",
+      "titleAr": "استقلال السرعة النهائية عن اتجاه القذف والبندول",
+      "titleEn": "Direction-Independent Speed and Pendulum Motion",
+      "pointsAr": [
+        "لأن الطاقة الحركية والوضع كميات قياسية، فإن السرعة النهائية تعتمد على مقدار السرعة الابتدائية والتغير الرأسي فقط، لا على زاوية القذف.",
+        "في البندول البسيط (بطول $L$ وإزاحة زاوية $\\theta_A$)، فرق الارتفاع عن أدنى نقطة هو $h = L(1 - \\cos\\theta_A)$.",
+        "بتطبيق حفظ الطاقة عند أدنى نقطة (B): $v_B = \\sqrt{2gL(1 - \\cos\\theta_A)}$، وتُستخدم معادلة الحركة الدائرية لحساب الشد في الخيط."
+      ],
+      "terms": [
+        { "symbol": "L", "ar": "طول خيط البندول", "en": "Pendulum length", "unit": "m" },
+        { "symbol": "\\theta_A", "ar": "زاوية الإطلاق الابتدائية", "en": "Release angle", "unit": "deg" },
+        { "symbol": "T_B", "ar": "قوة الشد في أدنى نقطة", "en": "Tension at lowest point", "unit": "N" }
+      ],
+      "formula": "v_B = \\sqrt{2gL(1 - \\cos\\theta_A)},\\qquad T_B = mg(3 - 2\\cos\\theta_A)",
+      "miniExample": {
+        "problemAr": "كرة بندول كتلتها $0.60\\text{ kg}$ معلّقة بخيط طوله $L = 2.0\\text{ m}$، تُطلق من السكون عند زاوية $\\theta_A = 60^\\circ$ مع الرأسي. احسب سرعتها عند أدنى نقطة.",
+        "stepsAr": [
+          "الارتفاع فوق أدنى نقطة: $h = L(1 - \\cos 60^\\circ) = 2.0(1 - 0.50) = 1.0\\text{ m}$.",
+          "$v_B = \\sqrt{2gh} = \\sqrt{2(9.80)(1.0)} = 4.43\\text{ m/s}$."
+        ],
+        "answerAr": "$v_B = 4.43\\text{ m/s}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_8_6",
+          "label": "Quick Quiz 8.6",
+          "inCoordinatorSlides": true,
+          "stem": "Three identical balls are thrown from the top of a building, all with the same initial speed. The first is thrown horizontally, the second at some angle above the horizontal, and the third at some angle below the horizontal, as shown in Figure 8.3. Neglecting air resistance, rank the speeds of the balls at the instant each hits the ground.",
+          "figure": "/figures/lessons/ch8/qq_8_6.webp",
+          "options": [
+            { "key": "A", "text": "$v_1 = v_2 = v_3$" },
+            { "key": "B", "text": "$v_3 > v_1 > v_2$" },
+            { "key": "C", "text": "$v_2 > v_1 > v_3$" },
+            { "key": "D", "text": "$v_1 > v_2 = v_3$" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "تبدأ الكرات الثلاث بنفس الطاقة الحركية الابتدائية وتمر بنفس التغير في طاقة الوضع الجاذبية ($mgh$). ولأن الطاقة كمية قياسية لا تعتمد على اتجاه السرعة الابتدائية، تصل جميعها إلى الأرض بنفس مقدار السرعة ($v_1 = v_2 = v_3$)."
+        }
+      ],
+      "linkedQuestionIds": ["final_47-2-final-103_q14", "mid2_47-2-mid2-103_q10"]
+    },
+    {
+      "id": "ch8_s4",
+      "order": 4,
+      "section": "8.2",
+      "skillId": "S8.1",
+      "titleAr": "طاقة الوضع المرونية في النابض",
+      "titleEn": "Elastic Potential Energy",
+      "pointsAr": [
+        "طاقة الوضع المرونية المختزنة في نابض مشدود أو مضغوط بمقدار $x$ عن الاتزان هي $U_s = \\frac{1}{2}kx^2$.",
+        "تساوي صفراً عند موضع الاتزان ($x=0$) وتكون موجبة دائماً عند أي انضغاط أو استطالة ($x \\ne 0$).",
+        "في نظام معزول أملس يضم جاذبية ونابضاً نحفظ جميع الصور: $K_i + U_{gi} + U_{si} = K_f + U_{gf} + U_{sf}$."
+      ],
+      "terms": [
+        { "symbol": "U_s", "ar": "طاقة الوضع المرونية", "en": "Elastic potential energy", "unit": "J" },
+        { "symbol": "x", "ar": "الانضغاط أو الاستطالة عن الاتزان", "en": "Displacement from equilibrium", "unit": "m" }
+      ],
+      "formula": "U_s = \\frac{1}{2}kx^2,\\qquad K_i + mgy_i + \\frac{1}{2}kx_i^2 = K_f + mgy_f + \\frac{1}{2}kx_f^2",
+      "figure": "/figures/lessons/ch8/ch8_s4_spring_pe.webp",
+      "miniExample": {
+        "problemAr": "ينضغط نابض رأسي بمقدار $x = 0.120\\text{ m}$ ليطلق قذيفة كتلتها $m = 0.0350\\text{ kg}$ إلى أقصى ارتفاع $h = 20.0\\text{ m}$ فوق موضعها الابتدائي. احسب ثابت النابض $k$.",
+        "stepsAr": [
+          "بحفظ الطاقة بين نقطة الإطلاق (A) وأقصى ارتفاع (C): $\\frac{1}{2}kx^2 = mgh$.",
+          "$k = \\dfrac{2mgh}{x^2} = \\dfrac{2(0.0350)(9.80)(20.0)}{(0.120)^2} = 953\\text{ N/m}$."
+        ],
+        "answerAr": "$k = 953\\text{ N/m}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_8_7",
+          "label": "Quick Quiz 8.7",
+          "inCoordinatorSlides": true,
+          "stem": "A ball is connected to a light spring suspended vertically, as shown in Figure 8.5. When displaced downward from its equilibrium position and released, the ball oscillates up and down. In the system of the ball, the spring, and the Earth, what forms of energy are there during the motion?",
+          "figure": "/figures/lessons/ch8/qq_8_7.webp",
+          "options": [
+            { "key": "A", "text": "kinetic and elastic potential" },
+            { "key": "B", "text": "kinetic and gravitational potential" },
+            { "key": "C", "text": "kinetic, elastic potential, and gravitational potential" },
+            { "key": "D", "text": "elastic potential and gravitational potential." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "لأن النظام يشمل الكرة والنابض والأرض معاً، فإنه يضم ثلاث صور من الطاقة خلال التذبذب: طاقة حركية، وطاقة وضع مرونية، وطاقة وضع جاذبية."
+        },
+        {
+          "id": "qq_8_8",
+          "label": "Quick Quiz 8.8",
+          "inCoordinatorSlides": true,
+          "stem": "Consider the situation in Quick Quiz 8.7 once again. In the system of the ball and the spring, what forms of energy are there during the motion?",
+          "figure": "/figures/lessons/ch8/qq_8_7.webp",
+          "options": [
+            { "key": "A", "text": "kinetic and elastic potential" },
+            { "key": "B", "text": "kinetic and gravitational potential" },
+            { "key": "C", "text": "kinetic, elastic potential, and gravitational potential" },
+            { "key": "D", "text": "elastic potential and gravitational potential." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "بما أن الأرض غير مشمولة في هذا النظام، فلا توجد طاقة وضع جاذبية تابعة للنظام، فتبقى فقط الطاقة الحركية وطاقة الوضع المرونية."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_47-1_q12", "mid2_45-1_q12"]
+    },
+    {
+      "id": "ch8_s5",
+      "order": 5,
+      "section": "8.3",
+      "skillId": "S8.2",
+      "titleAr": "القوى المحافظة والقوى غير المحافظة",
+      "titleEn": "Conservative and Nonconservative Forces",
+      "pointsAr": [
+        "القوة المحافظة (كالجاذبية والنابض): شغلها بين نقطتين لا يعتمد على المسار، وشغلها حول أي مسار مغلق يساوي صفراً.",
+        "يُربط شغل القوة المحافظة مباشرة بالتغير في طاقة الوضع: $W_c = U_i - U_f = -\\Delta U$.",
+        "القوة غير المحافظة (كالاحتكاك الحركي): يعتمد شغلها على طول المسار وتغيّر الطاقة الميكانيكية للنظام ($\\Delta E_{\\text{mech}} \\ne 0$)."
+      ],
+      "terms": [
+        { "symbol": "W_c", "ar": "شغل القوة المحافظة", "en": "Work by conservative force", "unit": "J" },
+        { "symbol": "W_{\\text{nc}}", "ar": "شغل القوى غير المحافظة", "en": "Work by nonconservative force", "unit": "J" }
+      ],
+      "formula": "W_c = U_i - U_f = -\\Delta U,\\qquad \\oint \\vec{F}_c\\cdot d\\vec{r} = 0",
+      "figure": "/figures/lessons/ch8/ch8_s6_path_indep.webp",
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid2_47-2-mid2-103_q13", "final_46-1_q12"]
+    },
+    {
+      "id": "ch8_s6",
+      "order": 6,
+      "section": "8.4",
+      "skillId": "S8.2",
+      "titleAr": "تغيّر الطاقة الميكانيكية بسبب الاحتكاك",
+      "titleEn": "Changes in Mechanical Energy for Nonconservative Forces",
+      "pointsAr": [
+        "عند وجود احتكاك حركي داخل النظام ينخفض مجموع الطاقة الميكانيكية بمقدار الشغل المبدّد حرارياً: $\\Delta E_{\\text{mech}} = -f_k d$.",
+        "بالتفصيل: $(K_f + U_f) - (K_i + U_i) = -f_k d$، حيث $d$ هي المسافة الكلية على الجزء الخشن.",
+        "على مستوى أفقي $f_k = \\mu_k mg$، وعلى مستوى مائل بزاوية $\\theta$ تكون $f_k = \\mu_k mg\\cos\\theta$."
+      ],
+      "terms": [
+        { "symbol": "\\Delta E_{\\text{mech}}", "ar": "التغير في الطاقة الميكانيكية", "en": "Change in mechanical energy", "unit": "J" },
+        { "symbol": "\\mu_k", "ar": "معامل الاحتكاك الحركي", "en": "Coefficient of kinetic friction", "unit": "—" }
+      ],
+      "formula": "\\Delta E_{\\text{mech}} = \\Delta K + \\Delta U = -f_k d",
+      "miniExample": {
+        "problemAr": "صندوق كتلته $3.00\\text{ kg}$ ينزلق من السكون من أعلى منحدر طوله $d = 1.00\\text{ m}$ وارتفاعه $0.500\\text{ m}$ تحت تأثير احتكاك ثابت $f_k = 5.00\\text{ N}$. احسب سرعته أسفل المنحدر.",
+        "stepsAr": [
+          "$E_i = mgy_i = (3.00)(9.80)(0.500) = 14.7\\text{ J}$، و $E_f = \\frac{1}{2}mv_f^2$.",
+          "$\\Delta E_{\\text{mech}} = E_f - E_i = -f_k d = -(5.00)(1.00) = -5.00\\text{ J}$.",
+          "$\\frac{1}{2}(3.00)v_f^2 = 14.7 - 5.00 = 9.70\\text{ J} \\implies v_f = 2.54\\text{ m/s}$."
+        ],
+        "answerAr": "$v_f = 2.54\\text{ m/s}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_8_9",
+          "label": "Quick Quiz 8.9",
+          "inCoordinatorSlides": true,
+          "stem": "A block of mass $m$ is projected across a horizontal surface with an initial speed $v$. It slides until it stops due to the friction force between the block and the surface. The same block is now projected across the horizontal surface with an initial speed $2v$. When the block has come to rest, how does the distance from the projection point compare to that in the first case?",
+          "options": [
+            { "key": "A", "text": "It is the same." },
+            { "key": "B", "text": "It is twice as large." },
+            { "key": "C", "text": "It is four times as large." },
+            { "key": "D", "text": "The relationship cannot be determined." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "مضاعفة السرعة الابتدائية إلى $2v$ تعني زيادة الطاقة الحركية أربع مرات ($K \\propto v^2$)؛ ولأن قوة الاحتكاك ثابتة ($f_k d = K_i$)، فإنها تحتاج إلى مسافة أكبر أربع مرات لإيقاف الكتلة."
+        },
+        {
+          "id": "qq_8_10",
+          "label": "Quick Quiz 8.10",
+          "inCoordinatorSlides": true,
+          "stem": "A block of mass $m$ is projected across a horizontal surface with an initial speed $v$. It slides until it stops due to the friction force between the block and the surface. The surface is now tilted at $30^\\circ$, and the block is projected up the surface with the same initial speed $v$. Assume that the friction force remains the same as when the block was sliding on the horizontal surface. When the block comes to rest momentarily, how does the decrease in mechanical energy of the block–surface–Earth system compare to that when the block slid over the horizontal surface?",
+          "options": [
+            { "key": "A", "text": "It is the same." },
+            { "key": "B", "text": "It is larger." },
+            { "key": "C", "text": "It is smaller." },
+            { "key": "D", "text": "The relationship cannot be determined." }
+          ],
+          "correctOption": "C",
+          "explanationAr": "النقص في الطاقة الميكانيكية يساوي $f_k d$. وعلى السطح المائل للأعلى توجد مركبة من الوزن تعاكس الحركة إضافةً للاحتكاك، فتتوقف الكتلة بعد مسافة $d$ أصغر، وبالتالي يكون النقص في الطاقة الميكانيكية أصغر."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_47-2-mid2-103_q14", "final_46-1_q15"]
+    },
+    {
+      "id": "ch8_s7",
+      "order": 7,
+      "section": "8.4",
+      "skillId": "S8.2",
+      "titleAr": "تطبيقات المسارات المنحنية والنابض مع الاحتكاك",
+      "titleEn": "Curved Tracks and Block–Spring Systems with Friction",
+      "pointsAr": [
+        "نُقسّم المسألة متعددة المراحل إلى مقاطع: مقاطع ملساء ($\\Delta E_{\\text{mech}} = 0$) ومقاطع خشنة ($\\Delta E_{\\text{mech}} = -f_k d$).",
+        "عند انزلاق جسم من ارتفاع $h$ على منحدر أملس إلى سطح أفقي خشن حتى التوقف: $mgh = \\mu_k mg d \\implies d = \\dfrac{h}{\\mu_k}$.",
+        "في تصادم كتلة مع نابض على سطح خشن تظهر معادلة تربيعية في الانضغاط $x$: $\\frac{1}{2}kx^2 + f_k x - \\frac{1}{2}mv_i^2 = 0$."
+      ],
+      "terms": [
+        { "symbol": "h", "ar": "الارتفاع الابتدائي للمنحدر", "en": "Initial height", "unit": "m" },
+        { "symbol": "x_{\\text{max}}", "ar": "أقصى انضغاط للنابض", "en": "Maximum spring compression", "unit": "m" }
+      ],
+      "formula": "(K_f + U_{gf} + U_{sf}) - (K_i + U_{gi} + U_{si}) = -f_k d",
+      "miniExample": {
+        "problemAr": "تتزلج متسابقة من السكون من ارتفاع $h = 20.0\\text{ m}$ على منحدر أملس ثم تدخل أرضاً أفقية خشنة بمعامل احتكاك $\\mu_k = 0.210$. احسب المسافة التي تقطعها حتى تتوقف.",
+        "stepsAr": [
+          "من أعلى المنحدر حتى التوقف: $E_f - E_i = -f_k d \\implies 0 - mgh = -\\mu_k mg d$.",
+          "نختصر $mg$: $d = \\dfrac{h}{\\mu_k} = \\dfrac{20.0}{0.210} = 95.2\\text{ m}$."
+        ],
+        "answerAr": "$d = 95.2\\text{ m}$"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["final_47-2-final-103_q15", "mid2_47-1_q15"]
+    },
+    {
+      "id": "ch8_s8",
+      "order": 8,
+      "section": "8.5",
+      "skillId": "S8.3",
+      "titleAr": "العلاقة بين القوة المحافظة وطاقة الوضع",
+      "titleEn": "Conservative Forces and Potential Energy Function U(x)",
+      "pointsAr": [
+        "من علاقة الشغل والتغير في طاقة الوضع $\\Delta U = -\\int_{x_i}^{x_f} F_x\\,dx$ نشتق العلاقة التفاضلية.",
+        "تساوي مركبة القوة المحافظة في بُعد واحد سالب مشتقة دالة طاقة الوضع بالنسبة إلى الموقع: $F_x = -\\dfrac{dU}{dx}$.",
+        "بيانياً، يمثل ميل منحنى $U(x)$ مقابل $x$ سالب المركبة $x$ للقوة المحافظة."
+      ],
+      "terms": [
+        { "symbol": "U(x)", "ar": "دالة طاقة الوضع", "en": "Potential energy function", "unit": "J" },
+        { "symbol": "F_x", "ar": "مركبة القوة المحافظة", "en": "Conservative force component", "unit": "N" }
+      ],
+      "formula": "F_x(x) = -\\frac{dU(x)}{dx},\\qquad \\Delta U = -\\int_{x_i}^{x_f} F_x\\,dx",
+      "miniExample": {
+        "problemAr": "إذا كانت دالة طاقة الوضع لجسم هي $U(x) = -mgx + \\frac{1}{2}kx^2$، فأوجد تعبير القوة المحافظة المرتبطة بها.",
+        "stepsAr": [
+          "نشتق $U(x)$ بالنسبة لـ $x$: $\\dfrac{dU}{dx} = -mg + kx$.",
+          "نضرب في إشارة سالبة: $F_x = -\\dfrac{dU}{dx} = mg - kx$."
+        ],
+        "answerAr": "$F_x = mg - kx$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_8_11",
+          "label": "Quick Quiz 8.11",
+          "inCoordinatorSlides": true,
+          "stem": "What does the slope of a graph of $U(x)$ versus $x$ represent?",
+          "options": [
+            { "key": "A", "text": "the magnitude of the force on the object" },
+            { "key": "B", "text": "the negative of the magnitude of the force on the object" },
+            { "key": "C", "text": "the $x$ component of the force on the object" },
+            { "key": "D", "text": "the negative of the $x$ component of the force on the object." }
+          ],
+          "correctOption": "D",
+          "explanationAr": "ميل منحنى $U(x)$ مقابل $x$ هو $dU/dx$. وبما أن $F_x = -dU/dx$، فإن الميل $dU/dx$ يساوي سالب المركبة $x$ للقوة المحافظة المؤثرة على الجسم ($-F_x$)."
+        }
+      ],
+      "linkedQuestionIds": ["mid2_47-1_q13", "final_46-1_q16"]
+    }
+  ]
+}

@@ -29,6 +29,7 @@ interface RoadmapViewProps {
   onSetDashboardTarget: (mode: DashboardTargetMode, lastExamType?: ScopeId, lastCount?: number) => void;
   onOpenSkill: (skillId: string, opts?: OpenPracticeOptions) => void;
   onOpenChapter: (chapterId: string, opts?: OpenPracticeOptions) => void;
+  onOpenLesson: (chapterId: string, skillId?: string | null) => void;
   onResumeLast: () => void;
   onOpenWrongQueue: () => void;
   onOpenBookmarkedQueue: () => void;
@@ -88,6 +89,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   onSetDashboardTarget,
   onOpenSkill,
   onOpenChapter,
+  onOpenLesson,
   onResumeLast,
   onOpenWrongQueue,
   onOpenBookmarkedQueue,
@@ -977,6 +979,14 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                         {pct}%
                       </span>
                     </div>
+                    <button
+                      type="button"
+                      data-chapter-lesson={ch.id}
+                      onClick={() => onOpenLesson(ch.id)}
+                      className="px-2 py-1 rounded border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30 text-[11px] font-bold text-blue-700 dark:text-blue-300 hover:border-blue-700 cursor-pointer"
+                    >
+                      الدرس
+                    </button>
                     <button
                       type="button"
                       data-chapter-foundation={ch.id}

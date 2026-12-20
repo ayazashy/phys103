@@ -3,16 +3,17 @@ import { GoalSetupModal } from './components/GoalSetupModal';
 import { TopNav } from './components/TopNav';
 import { useProgress } from './store/useProgress';
 import { generateDailySkillPlan } from './utils/planGenerator';
-import type { NavTab, PhysDataset, PracticeFilterState } from './types';
+import type { LessonsDataset, NavTab, PhysDataset, PracticeFilterState } from './types';
 import { ExamsView } from './views/ExamsView';
 import { FormulasView } from './views/FormulasView';
+import { LearnView, type LearnTarget } from './views/LearnView';
 import { PlanView } from './views/PlanView';
 import { PracticeView } from './views/PracticeView';
 import { RoadmapView, type OpenPracticeOptions } from './views/RoadmapView';
 
 function tabFromHash(): NavTab {
   const h = window.location.hash.replace(/^#\/?/, '');
-  if (h === 'plan' || h === 'practice' || h === 'exams' || h === 'formulas') return h;
+  if (h === 'learn' || h === 'plan' || h === 'practice' || h === 'exams' || h === 'formulas') return h;
   return 'roadmap';
 }
 
@@ -32,9 +33,12 @@ const DEFAULT_FILTERS: PracticeFilterState = {
 
 export default function App() {
   const [dataset, setDataset] = useState<PhysDataset | null>(null);
+  const [lessonsDataset, setLessonsDataset] = useState<LessonsDataset | null>(null);
+  const [lessonsLoading, setLessonsLoading] = useState<boolean>(true);
   const [loadErr, setLoadErr] = useState<string>('');
   const [activeTab, setActiveTab] = useState<NavTab>(tabFromHash);
   const [practiceFilters, setPracticeFilters] = useState<PracticeFilterState>(DEFAULT_FILTERS);
+  const [learnTarget, setLearnTarget] = useState<LearnTarget | null>(null);
   const [goalModalOpen, setGoalModalOpen] = useState(false);
 
   const {
@@ -56,6 +60,10 @@ export default function App() {
     toggleCustomListSkill,
     deleteCustomList,
     toggleBookmark,
+    markLessonStepDone,
+    recordQuickCheckAnswer,
+    clearQuickCheckAnswer,
+    setLessonCursor,
     recordExamAttempt,
     exportProgressJson,
     importProgressJson,
@@ -66,14 +74,20 @@ export default function App() {
 
   useEffect(() => {
     const base = import.meta.env.BASE_URL || '/';
-    const url = `${base.endsWith('/') ? base : `${base}/`}data/phys103.json`;
-    fetch(url)
+    const prefix = base.endsWith('/') ? base : `${base}/`;
+    fetch(`${prefix}data/phys103.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
       .then((json: PhysDataset) => setDataset(json))
       .catch((err) => setLoadErr(String(err)));
+
+    fetch(`${prefix}data/lessons.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: LessonsDataset | null) => setLessonsDataset(json))
+      .catch(() => setLessonsDataset(null))
+      .finally(() => setLessonsLoading(false));
   }, []);
 
   useEffect(() => {
@@ -111,6 +125,11 @@ export default function App() {
       },
       opts
     );
+  };
+
+  const handleOpenLesson = (chapterId: string, skillId?: string | null) => {
+    setLearnTarget({ chapterId, skillId: skillId ?? null, mode: 'chapters' });
+    navigateTab('learn');
   };
 
   const handleQuickGeneratePlan = () => {
@@ -160,9 +179,26 @@ export default function App() {
             onSetDashboardTarget={setDashboardTarget}
             onOpenSkill={handleOpenSkill}
             onOpenChapter={(chapterId, opts) => openPracticeWith({ chapterId }, opts)}
+            onOpenLesson={handleOpenLesson}
             onResumeLast={() => openPracticeWith({})}
             onOpenWrongQueue={() => openPracticeWith({ status: 'wrong' })}
             onOpenBookmarkedQueue={() => openPracticeWith({ status: 'bookmarked' })}
+          />
+        ) : activeTab === 'learn' ? (
+          <LearnView
+            dataset={dataset}
+            lessonsDataset={lessonsDataset}
+            lessonsLoading={lessonsLoading}
+            progress={progress}
+            initialTarget={learnTarget}
+            onTargetConsumed={() => setLearnTarget(null)}
+            onMarkStepDone={markLessonStepDone}
+            onRecordQuickCheck={recordQuickCheckAnswer}
+            onClearQuickCheck={clearQuickCheckAnswer}
+            onSetLessonCursor={setLessonCursor}
+            onRecordQuestionAnswer={recordAnswer}
+            onClearQuestionAnswer={clearAnswer}
+            onOpenChapterPractice={(chapterId) => openPracticeWith({ chapterId })}
           />
         ) : activeTab === 'plan' ? (
           <PlanView
@@ -177,6 +213,7 @@ export default function App() {
             onSetSkillNote={setSkillNote}
             onSetQuestionNote={setQuestionNote}
             onOpenSkill={handleOpenSkill}
+            onOpenLesson={handleOpenLesson}
             onOpenQuestion={(qid) => openPracticeWith({ focusIds: [qid] })}
           />
         ) : activeTab === 'practice' ? (

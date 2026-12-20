@@ -1,0 +1,819 @@
+{
+  "chapterId": "ch5",
+  "titleAr": "قوانين نيوتن",
+  "titleEn": "The Laws of Motion",
+  "sections": "5.1–5.8",
+  "sourceSlides": "CH5_MA_v2.pdf",
+  "steps": [
+    {
+      "id": "ch5_s1",
+      "order": 1,
+      "section": "5.1",
+      "skillId": "S5.1",
+      "titleAr": "مفهوم القوة وتصنيفها",
+      "titleEn": "The Concept of Force",
+      "pointsAr": [
+        "القوة $\\vec{F}$ كمية متجهة تمثّل دفعاً أو جذباً وتُقاس بوحدة النيوتن ($\\text{N}$).",
+        "تُصنَّف القوى إلى قوى تلامس (مثل الشد والعمودية والاحتكاك) وقوى مجال تعمل دون تلامس (مثل الجاذبية والكهربائية والمغناطيسية).",
+        "تُجمع القوى المؤثرة في جسم واحد جمعاً متجهياً لإيجاد المحصلة $\\sum \\vec{F} = \\vec{F}_1 + \\vec{F}_2 + \\dots$",
+        "إذا كانت محصلة القوى صفراً ($\\sum \\vec{F} = 0$) يكون الجسم في حالة اتزان ($\\vec{a} = 0$)."
+      ],
+      "terms": [
+        {
+          "symbol": "\\vec{F}",
+          "ar": "القوة",
+          "en": "Force",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\sum \\vec{F}",
+          "ar": "محصلة القوى",
+          "en": "Net force",
+          "unit": "N"
+        }
+      ],
+      "formula": "\\sum \\vec{F} = \\vec{F}_1 + \\vec{F}_2 + \\dots,\\qquad |\\vec{F}| = \\sqrt{F_x^2 + F_y^2}",
+      "miniExample": {
+        "problemAr": "تؤثر قوتان $\\vec{F}_1 = 3.0\\,\\text{N}$ للأسفل و$\\vec{F}_2 = 4.0\\,\\text{N}$ أفقياً على ميزان نابضي. ما مقدار القوة المحصلة واتجاهها؟",
+        "stepsAr": [
+          "بما أن القوتين متعامدتان، نطبق فيثاغورس: $F = \\sqrt{3.0^2 + 4.0^2} = 5.0\\,\\text{N}$.",
+          "الاتجاه بالنسبة للأفقي الموجب: $\\theta = \\tan^{-1}\\left(\\frac{-3.0}{4.0}\\right) \\approx -37^\\circ$."
+        ],
+        "answerAr": "$F = 5.0\\,\\text{N}$ بزاوية $-37^\\circ$ تحت الأفقي."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid2_45-2_q2",
+        "mid2_45-1_q2"
+      ]
+    },
+    {
+      "id": "ch5_s2",
+      "order": 2,
+      "section": "5.2",
+      "skillId": "S5.1",
+      "titleAr": "قانون نيوتن الأول والأُطر القصورية",
+      "titleEn": "Newton's First Law and Inertial Frames",
+      "pointsAr": [
+        "ينص قانون نيوتن الأول (قانون القصور الذاتي) على أنه في غياب القوى الخارجية، يبقى الجسم الساكن ساكناً والمتحرك بسرعة متجهة ثابتة في خط مستقيم.",
+        "الإطار القصورِي هو إطار مرجعي يتحرك بسرعة ثابتة (تسارعه صفر) وتصح فيه قوانين نيوتن، ونعدّ سطح الأرض تقريباً إطاراً قصورياً.",
+        "القصور الذاتي (Inertia) هو ميل الجسم لمقاومة أي تغيّر في سرعته المتجهة.",
+        "الحركة لا تحتاج إلى قوة لإبقائها؛ القوة مطلوبة فقط لتغيير السرعة (إحداث تسارع)."
+      ],
+      "terms": [
+        {
+          "symbol": "\\vec{v} = \\text{const}",
+          "ar": "سرعة متجهة ثابتة",
+          "en": "Constant velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "\\vec{a} = 0",
+          "ar": "تسارع صفري",
+          "en": "Zero acceleration",
+          "unit": "m/s²"
+        }
+      ],
+      "formula": "\\sum \\vec{F} = 0 \\implies \\vec{a} = 0 \\quad (\\vec{v} = \\text{const})",
+      "quickChecks": [
+        {
+          "id": "qq_5_1",
+          "label": "Quick Quiz 5.1",
+          "inCoordinatorSlides": true,
+          "stem": "Which of the following statements is most correct?",
+          "options": [
+            {
+              "key": "A",
+              "text": "It is possible for an object to have motion in the absence of forces on the object."
+            },
+            {
+              "key": "B",
+              "text": "It is possible to have forces on an object in the absence of motion of the object."
+            },
+            {
+              "key": "C",
+              "text": "Neither (a) nor (b) is correct."
+            },
+            {
+              "key": "D",
+              "text": "Both (a) and (b) are correct."
+            }
+          ],
+          "correctOption": "D",
+          "explanationAr": "الخيار (a) صحيح لأن الجسم المتحرك يستمر بسرعة ثابتة في غياب القوى حسب قانون نيوتن الأول. والخيار (b) صحيح أيضاً لأن الجسم الساكن قد تؤثر فيه عدة قوى محصلتها تساوي صفراً ($\\sum \\vec{F} = 0$) فيبقى ساكناً."
+        }
+      ],
+      "linkedQuestionIds": [
+        "mid2_46-1_q1",
+        "final_44-1_q9"
+      ]
+    },
+    {
+      "id": "ch5_s3",
+      "order": 3,
+      "section": "5.3",
+      "skillId": "S5.1",
+      "titleAr": "الكتلة كمقياس للقصور الذاتي",
+      "titleEn": "Mass and Inertia",
+      "pointsAr": [
+        "الكتلة $m$ خاصية ذاتية للجسم تقيس مقدار مقاومته للتغير في سرعته المتجهة (مقياس القصور الذاتي).",
+        "تُقاس الكتلة في النظام الدولي بوحدة الكيلوجرام ($\\text{kg}$)، وهي كمية قياسية ثابتة لا تعتمد على المكان.",
+        "عند التأثير بنفس القوة في جسمين، يكون تسارع كل جسم عكسياً مع كتلته: $\\frac{m_1}{m_2} = \\frac{a_2}{a_1}$.",
+        "الكتلة والوزن كميتان مختلفتان؛ فالكتلة تقاس بـ $\\text{kg}$ والوزن قوة تقاس بـ $\\text{N}$."
+      ],
+      "terms": [
+        {
+          "symbol": "m",
+          "ar": "الكتلة",
+          "en": "Mass",
+          "unit": "kg"
+        },
+        {
+          "symbol": "a",
+          "ar": "التسارع",
+          "en": "Acceleration",
+          "unit": "m/s²"
+        }
+      ],
+      "formula": "\\frac{m_1}{m_2} \\equiv \\frac{a_2}{a_1}",
+      "miniExample": {
+        "problemAr": "أثّرت قوة أفقية واحدة في كتلة قياسية $m_1 = 1.0\\,\\text{kg}$ فأكسبتها تسارعاً $6.0\\,\\text{m/s}^2$، وعندما أثّرت في جسم آخر $m_2$ أكسبته تسارعاً $2.0\\,\\text{m/s}^2$. احسب كتلة الجسم الثاني.",
+        "stepsAr": [
+          "نطبق نسبة الكتلتين: $\\frac{m_2}{m_1} = \\frac{a_1}{a_2}$.",
+          "$m_2 = 1.0 \\times \\frac{6.0}{2.0} = 3.0\\,\\text{kg}$."
+        ],
+        "answerAr": "$m_2 = 3.0\\,\\text{kg}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid1_44-1_q15",
+        "mid1_44-1_q17"
+      ]
+    },
+    {
+      "id": "ch5_s4",
+      "order": 4,
+      "section": "5.4",
+      "skillId": "S5.1",
+      "titleAr": "قانون نيوتن الثاني",
+      "titleEn": "Newton's Second Law",
+      "pointsAr": [
+        "يتناسب تسارع الجسم طردياً مع محصلة القوى المؤثرة عليه وعكسياً مع كتلته: $\\sum \\vec{F} = m\\vec{a}$.",
+        "تُكتب المعادلة المتجهة في ثلاث معادلات مركَّبات مستقلة: $\\sum F_x = ma_x$ و$\\sum F_y = ma_y$ و$\\sum F_z = ma_z$.",
+        "النيوتن الواحد هو القوة التي تُكسب كتلة $1\\,\\text{kg}$ تسارعاً مقداره $1\\,\\text{m/s}^2$، أي $1\\,\\text{N} = 1\\,\\text{kg}\\cdot\\text{m/s}^2$.",
+        "اتجاه التسارع $\\vec{a}$ هو دائماً نفس اتجاه المحصلة $\\sum \\vec{F}$ وليس بالضرورة اتجاه السرعة $\\vec{v}$."
+      ],
+      "terms": [
+        {
+          "symbol": "\\sum F_x",
+          "ar": "محصلة المركبات الأفقية",
+          "en": "Net x-force",
+          "unit": "N"
+        },
+        {
+          "symbol": "1\\,\\text{N}",
+          "ar": "النيوتن",
+          "en": "Newton",
+          "unit": "kg·m/s²"
+        }
+      ],
+      "formula": "\\sum \\vec{F} = m\\vec{a},\\qquad \\sum F_x = ma_x,\\quad \\sum F_y = ma_y",
+      "miniExample": {
+        "problemAr": "قرص هوكي كتلته $0.30\\,\\text{kg}$ ينزلق على جليد أملس وتؤثر فيه قوتان: $F_1 = 5.0\\,\\text{N}$ بزاوية $-20^\\circ$ و$F_2 = 8.0\\,\\text{N}$ بزاوية $+60^\\circ$. أوجد مقدار واتجاه تسارعه.",
+        "stepsAr": [
+          "المركبة الأفقية: $\\sum F_x = 5.0\\cos(-20^\\circ) + 8.0\\cos 60^\\circ = 8.7\\,\\text{N} \\implies a_x = \\frac{8.7}{0.30} = 29\\,\\text{m/s}^2$.",
+          "المركبة الرأسية: $\\sum F_y = 5.0\\sin(-20^\\circ) + 8.0\\sin 60^\\circ = 5.2\\,\\text{N} \\implies a_y = \\frac{5.2}{0.30} = 17\\,\\text{m/s}^2$.",
+          "المقدار: $a = \\sqrt{29^2 + 17^2} \\approx 34\\,\\text{m/s}^2$، والزاوية: $\\theta = \\tan^{-1}(17/29) \\approx 30^\\circ$."
+        ],
+        "answerAr": "$a \\approx 34\\,\\text{m/s}^2$ عند $\\theta \\approx 30^\\circ$ فوق محور $+x$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_5_2",
+          "label": "Quick Quiz 5.2",
+          "inCoordinatorSlides": true,
+          "stem": "An object experiences no acceleration. Which of the following cannot be true for the object?",
+          "options": [
+            {
+              "key": "A",
+              "text": "A single force acts on the object."
+            },
+            {
+              "key": "B",
+              "text": "No forces act on the object."
+            },
+            {
+              "key": "C",
+              "text": "Forces act on the object, but the forces cancel."
+            }
+          ],
+          "correctOption": "A",
+          "explanationAr": "إذا أثرت قوة واحدة فقط فلن تكون هناك قوة أخرى تلغيها، فتصبح محصلة القوى غير صفرية ($\\sum \\vec{F} \\neq 0$)، مما يحتم وجود تسارع وفق قانون نيوتن الثاني."
+        },
+        {
+          "id": "qq_5_3",
+          "label": "Quick Quiz 5.3",
+          "inCoordinatorSlides": true,
+          "stem": "An object experiences a net force and exhibits an acceleration in response. Which of the following statements is always true?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The object moves in the direction of the force."
+            },
+            {
+              "key": "B",
+              "text": "The acceleration is in the same direction as the velocity."
+            },
+            {
+              "key": "C",
+              "text": "The acceleration is in the same direction as the force."
+            },
+            {
+              "key": "D",
+              "text": "The velocity of the object increases."
+            }
+          ],
+          "correctOption": "C",
+          "explanationAr": "قانون نيوتن الثاني $\\sum \\vec{F} = m\\vec{a}$ يربط القوة بالتسارع فقط؛ لذا يكون التسارع دائماً في نفس اتجاه محصلة القوى، أما اتجاه الحركة فيحدده متجه السرعة."
+        },
+        {
+          "id": "qq_5_4",
+          "label": "Quick Quiz 5.4",
+          "inCoordinatorSlides": true,
+          "stem": "You push an object, initially at rest, across a frictionless floor with a constant force for a time interval $\\Delta t$, resulting in a final speed of $v$ for the object. You repeat the experiment, but with a force that is twice as large. What time interval is now required to reach the same final speed $v$?",
+          "options": [
+            {
+              "key": "A",
+              "text": "$4\\,\\Delta t$"
+            },
+            {
+              "key": "B",
+              "text": "$2\\,\\Delta t$"
+            },
+            {
+              "key": "C",
+              "text": "$\\Delta t$"
+            },
+            {
+              "key": "D",
+              "text": "$\\Delta t/2$"
+            },
+            {
+              "key": "E",
+              "text": "$\\Delta t/4$"
+            }
+          ],
+          "correctOption": "D",
+          "explanationAr": "عند مضاعفة القوة يتضاعف التسارع ($a' = 2a$). ومن علاقة السرعة من السكون $v = a\\Delta t$، للوصول إلى نفس السرعة النهائية $v$ نحتاج إلى نصف الزمن $\\Delta t/2$."
+        }
+      ],
+      "linkedQuestionIds": [
+        "mid2_47-1_q1",
+        "final_47-1_q7"
+      ]
+    },
+    {
+      "id": "ch5_s5",
+      "order": 5,
+      "section": "5.5",
+      "skillId": "S5.1",
+      "titleAr": "قوة الجاذبية والوزن",
+      "titleEn": "The Gravitational Force and Weight",
+      "pointsAr": [
+        "قوة الجاذبية $\\vec{F}_g$ هي قوة جذب الأرض للجسم وتتجه دائماً نحو مركز الأرض (للأسفل).",
+        "مقدار قوة الجاذبية يُسمّى الوزن ويُعطى بالعلاقة $F_g = mg$ حيث $g \\approx 9.80\\,\\text{m/s}^2$ قرب سطح الأرض.",
+        "يعتمد الوزن على قيمة $g$ فيتغير بتغير الارتفاع أو الكوكب، بينما تبقى الكتلة $m$ ثابتة في كل مكان.",
+        "تؤثر قوة الجاذبية في الجسم سواء كان ساكناً أو متحركاً للأعلى أو للأسفل أو عند أقصى ارتفاع."
+      ],
+      "terms": [
+        {
+          "symbol": "F_g",
+          "ar": "الوزن (قوة الجاذبية)",
+          "en": "Weight (gravitational force)",
+          "unit": "N"
+        },
+        {
+          "symbol": "g",
+          "ar": "تسارع الجاذبية",
+          "en": "Free-fall acceleration",
+          "unit": "m/s²"
+        }
+      ],
+      "formula": "F_g = m g",
+      "quickChecks": [
+        {
+          "id": "qq_5_5",
+          "label": "Quick Quiz 5.5",
+          "inCoordinatorSlides": true,
+          "stem": "A baseball of mass $m$ is thrown upward with some initial speed. A gravitational force is exerted on the ball",
+          "options": [
+            {
+              "key": "A",
+              "text": "at all points in its motion"
+            },
+            {
+              "key": "B",
+              "text": "at all points in its motion except at the highest point"
+            },
+            {
+              "key": "C",
+              "text": "at no points in its motion."
+            }
+          ],
+          "correctOption": "A",
+          "explanationAr": "قوة الجاذبية الأرضية $F_g = mg$ تؤثر في الكرة عند جميع نقاط مسارها، بما في ذلك أقصى ارتفاع حيث تكون سرعتها صفراً لحظياً بينما يبقى تسارعها $g$ للأسفل."
+        },
+        {
+          "id": "qq_5_6",
+          "label": "Quick Quiz 5.6",
+          "inCoordinatorSlides": false,
+          "stem": "Suppose you are talking by interplanetary telephone to your friend, who lives on the Moon. He tells you that he has just won a newton of gold in a contest. Excitedly, you tell him that you entered the Earth version of the same contest and also won a newton of gold! Who is richer?",
+          "options": [
+            {
+              "key": "A",
+              "text": "You"
+            },
+            {
+              "key": "B",
+              "text": "Your friend"
+            },
+            {
+              "key": "C",
+              "text": "You are equally rich."
+            }
+          ],
+          "correctOption": "B",
+          "explanationAr": "قيمة $g$ على القمر أصغر بنحو $6$ مرات منها على الأرض؛ لذلك فإن وزناً مقداره $1\\,\\text{N}$ على القمر يقابل كتلة ذهب أكبر بنحو $6$ مرات ($m = F_g/g$). إذن صديقك أغنى!"
+        }
+      ],
+      "linkedQuestionIds": [
+        "mid2_46-2_q2",
+        "final_45-1_q6"
+      ]
+    },
+    {
+      "id": "ch5_s6",
+      "order": 6,
+      "section": "5.6",
+      "skillId": "S5.1",
+      "titleAr": "قانون نيوتن الثالث ومخطط الجسم الحر",
+      "titleEn": "Newton's Third Law and Free-Body Diagrams",
+      "pointsAr": [
+        "ينص قانون نيوتن الثالث على أنه لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه: $\\vec{F}_{12} = -\\vec{F}_{21}$.",
+        "قوتا الفعل ورد الفعل تؤثران دائماً على جسمين مختلفين وتكونان من نفس النوع، لذا لا تلغيان بعضهما أبداً.",
+        "القوة العمودية $\\vec{n}$ قوة تلامس عمودية على السطح، وليست بالضرورة مساوية للوزن $mg$ في جميع الحالات.",
+        "في مخطط الجسم الحر (FBD) نعزل جسماً واحداً فقط ونرسم جميع القوى المؤثرة عليه وحده (لا التي يؤثر بها على غيره)."
+      ],
+      "terms": [
+        {
+          "symbol": "\\vec{F}_{12}",
+          "ar": "القوة من الجسم 1 على 2",
+          "en": "Force by 1 on 2",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\vec{n}",
+          "ar": "القوة العمودية",
+          "en": "Normal force",
+          "unit": "N"
+        }
+      ],
+      "formula": "\\vec{F}_{12} = -\\vec{F}_{21}",
+      "figure": "/figures/lessons/ch5/ch5_s6_fbd.webp",
+      "quickChecks": [
+        {
+          "id": "qq_5_7",
+          "label": "Quick Quiz 5.7",
+          "inCoordinatorSlides": true,
+          "stem": "If a fly collides with the windshield of a fast-moving bus, which object experiences an impact force with a larger magnitude?",
+          "options": [
+            {
+              "key": "A",
+              "text": "the fly"
+            },
+            {
+              "key": "B",
+              "text": "the bus"
+            },
+            {
+              "key": "C",
+              "text": "the same force is experienced by both."
+            }
+          ],
+          "correctOption": "C",
+          "explanationAr": "حسب قانون نيوتن الثالث، تؤثر الذبابة والحافلة في بعضهما بقوتين متساويتين في المقدار ومتعاكستين في الاتجاه أثناء التصادم."
+        },
+        {
+          "id": "qq_5_8",
+          "label": "Quick Quiz 5.8",
+          "inCoordinatorSlides": true,
+          "stem": "If a fly collides with the windshield of a fast-moving bus, which object experiences the greater acceleration:",
+          "options": [
+            {
+              "key": "A",
+              "text": "the fly"
+            },
+            {
+              "key": "B",
+              "text": "the bus"
+            },
+            {
+              "key": "C",
+              "text": "the same acceleration is experienced by both."
+            }
+          ],
+          "correctOption": "A",
+          "explanationAr": "مقدار القوة متساوٍ على كليهما، ولكن لأن كتلة الذبابة صغيرة جداً فإنها تتعرض لتسارع هائل ($a = F/m$) مقارنة بالحافلة ذات الكتلة الكبيرة."
+        },
+        {
+          "id": "qq_5_9",
+          "label": "Quick Quiz 5.9",
+          "inCoordinatorSlides": true,
+          "stem": "Which of the following is the reaction force to the gravitational force acting on your body as you sit in your desk chair?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The normal force exerted by the chair"
+            },
+            {
+              "key": "B",
+              "text": "The force you exert downward on the seat of the chair"
+            },
+            {
+              "key": "C",
+              "text": "Neither of these forces."
+            }
+          ],
+          "correctOption": "C",
+          "explanationAr": "وزنك هو جذب الأرض لجسمك للأسفل، ولذلك فإن رد فعله هو قوة جذب جسمك للأرض للأعلى (وليست القوة العمودية من الكرسي ولا ضغطك عليه)."
+        },
+        {
+          "id": "qq_5_10",
+          "label": "Quick Quiz 5.10",
+          "inCoordinatorSlides": true,
+          "stem": "In a free-body diagram for a single object, you draw",
+          "options": [
+            {
+              "key": "A",
+              "text": "the forces acting on the object and the forces the object exerts on other objects"
+            },
+            {
+              "key": "B",
+              "text": "only the forces acting on the object."
+            }
+          ],
+          "correctOption": "B",
+          "explanationAr": "يعني مخطط الجسم الحر عزل جسم واحد عن بقية الأجسام ورسم القوى الخارجية المؤثرة عليه فقط، دون القوى التي يؤثر بها هو على الأجسام الأخرى."
+        }
+      ],
+      "linkedQuestionIds": [
+        "final_46-1_q7"
+      ]
+    },
+    {
+      "id": "ch5_s7",
+      "order": 7,
+      "section": "5.7",
+      "skillId": "S5.3",
+      "titleAr": "الاتزان السكوني والشد في الحبال",
+      "titleEn": "Static Equilibrium and Hanging Tensions",
+      "pointsAr": [
+        "عندما يكون تسارع الجسم صفراً ($\\vec{a} = 0$) يكون في اتزان: $\\sum F_x = 0$ و$\\sum F_y = 0$.",
+        "نفترض الحبال خفيفة (مهملة الكتلة)، فيكون مقدار الشد $T$ متساوياً في جميع نقاط الحبل الواحد.",
+        "في مسائل الإشارات والأجسام المعلقة بحبلين مائلين، ندرس نقطة التقاء الحبال (العقدة) ونحلّل كل شد إلى مركبتيه.",
+        "الحبل الأقرب للاتجاه الرأسي (زاويته أكبر مع الأفقي) يحمل شداً أكبر."
+      ],
+      "terms": [
+        {
+          "symbol": "T",
+          "ar": "الشد في الحبل",
+          "en": "Tension",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\sum F_x = 0",
+          "ar": "الاتزان الأفقي",
+          "en": "Horizontal equilibrium",
+          "unit": "N"
+        }
+      ],
+      "formula": "\\sum F_x = 0,\\qquad \\sum F_y = 0",
+      "miniExample": {
+        "problemAr": "إشارة مرور وزنها $122\\,\\text{N}$ معلقة بعقدة يتصل بها حبلان علويان يصنعان زاويتين $37.0^\\circ$ و$53.0^\\circ$ مع الأفقي. احسب الشدين $T_1$ و$T_2$.",
+        "stepsAr": [
+          "من الاتزان الأفقي: $-T_1\\cos 37.0^\\circ + T_2\\cos 53.0^\\circ = 0 \\implies T_2 = 1.33\\,T_1$.",
+          "من الاتزان الرأسي: $T_1\\sin 37.0^\\circ + (1.33\\,T_1)\\sin 53.0^\\circ = 122\\,\\text{N}$.",
+          "نحل لنجد $T_1 = 73.4\\,\\text{N}$ ثم $T_2 = 97.4\\,\\text{N}$."
+        ],
+        "answerAr": "$T_1 = 73.4\\,\\text{N},\\quad T_2 = 97.4\\,\\text{N}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid1_47-2-mid1_q15",
+        "mid2_47-1_q2"
+      ]
+    },
+    {
+      "id": "ch5_s8",
+      "order": 8,
+      "section": "5.7",
+      "skillId": "S5.2",
+      "titleAr": "المصاعد والقوة العمودية والوزن الظاهري",
+      "titleEn": "Elevators, Normal Force and Apparent Weight",
+      "pointsAr": [
+        "الوزن الظاهري هو قراءة الميزان (القوة العمودية $n$ أو شد الخيط $T$) وليس الوزن الحقيقي $mg$.",
+        "نطبق $\\sum F_y = ma_y$ باختيار الأعلى موجباً، فنحصل على $n = m(g + a_y)$ أو $T = m(g + a_y)$.",
+        "يزداد الوزن الظاهري عند التسارع للأعلى ($a_y > 0$) ويقل عند التسارع للأسفل ($a_y < 0$).",
+        "إذا تحرك المصعد بسرعة ثابتة صعوداً أو هبوطاً فإن $a_y = 0$ ويكون $n = mg$."
+      ],
+      "terms": [
+        {
+          "symbol": "n",
+          "ar": "الوزن الظاهري (قراءة الميزان)",
+          "en": "Apparent weight",
+          "unit": "N"
+        },
+        {
+          "symbol": "a_y",
+          "ar": "التسارع الرأسي",
+          "en": "Vertical acceleration",
+          "unit": "m/s²"
+        }
+      ],
+      "formula": "n - mg = ma_y \\implies n = m(g + a_y),\\qquad T = m(g + a_y)",
+      "miniExample": {
+        "problemAr": "سمكة وزنها الحقيقي $40.0\\,\\text{N}$ معلقة بميزان نابضي داخل مصعد. احسب قراءة الميزان عندما يتسارع المصعد للأعلى بـ $+2.00\\,\\text{m/s}^2$، ثم للأسفل بـ $-2.00\\,\\text{m/s}^2$.",
+        "stepsAr": [
+          "نستخدم الصيغة $T = F_g\\left(\\frac{a_y}{g} + 1\\right)$.",
+          "للأعلى: $T = 40.0\\left(\\frac{2.00}{9.80} + 1\\right) = 48.2\\,\\text{N}$.",
+          "للأسفل: $T = 40.0\\left(\\frac{-2.00}{9.80} + 1\\right) = 31.8\\,\\text{N}$."
+        ],
+        "answerAr": "للأعلى: $48.2\\,\\text{N}$، وللأسفل: $31.8\\,\\text{N}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid1_47-2-mid1_q13",
+        "mid2_45-1_q3"
+      ]
+    },
+    {
+      "id": "ch5_s9",
+      "order": 9,
+      "section": "5.7",
+      "skillId": "S5.4",
+      "titleAr": "السطح المائل الأملس وتلامس الكتل",
+      "titleEn": "Frictionless Inclines and Contact Blocks",
+      "pointsAr": [
+        "على السطح المائل الأملس نُدير المحاور بحيث يوازي محور $x$ السطح؛ وتتحلل قوة الوزن إلى $mg\\sin\\theta$ موازية للسطح و$mg\\cos\\theta$ عمودية عليه.",
+        "تسارع جسم ينزلق على مائل أملس هو $a = g\\sin\\theta$ (لا يعتمد على الكتلة)، والقوة العمودية $n = mg\\cos\\theta$.",
+        "عند دفع كتلتين متلامستين $m_1$ و$m_2$ بقوة أفقية $F$ على سطح أملس، يتحركان بتسارع مشترك $a = \\frac{F}{m_1 + m_2}$.",
+        "لإيجاد قوة التلامس بين الكتلتين نعزل $m_2$: $P_{12} = m_2 a = \\left(\\frac{m_2}{m_1 + m_2}\\right)F$."
+      ],
+      "terms": [
+        {
+          "symbol": "mg\\sin\\theta",
+          "ar": "مركبة الوزن الموازية للمائل",
+          "en": "Parallel weight component",
+          "unit": "N"
+        },
+        {
+          "symbol": "P_{12}",
+          "ar": "قوة التلامس بين الكتلتين",
+          "en": "Contact force",
+          "unit": "N"
+        }
+      ],
+      "formula": "a_{\\text{incline}} = g\\sin\\theta,\\qquad n = mg\\cos\\theta,\\qquad a = \\frac{F}{m_1 + m_2}",
+      "figure": "/figures/lessons/ch5/ch5_s9_incline.webp",
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "final_47-2-final-103_q8",
+        "mid2_46-1_q2"
+      ]
+    },
+    {
+      "id": "ch5_s10",
+      "order": 10,
+      "section": "5.7",
+      "skillId": "S5.4",
+      "titleAr": "آلة أتوود والأجسام المترابطة بالبكرات",
+      "titleEn": "Atwood Machine and Pulley Systems",
+      "pointsAr": [
+        "عندما تتصل كتلتان بحبل خفيف يمر فوق بكرة مهملة الكتلة والاحتكاك، يكون للكتلتين نفس مقدار التسارع $a$ ونفس مقدار الشد $T$.",
+        "في آلة أتوود ($m_2 > m_1$): نكتب $T - m_1 g = m_1 a$ و$m_2 g - T = m_2 a$ وبجمعهما يختفي الشد.",
+        "يمكن حساب تسارع أي نظام مترابط سريعاً: $a = \\frac{F_{\\text{drive}} - F_{\\text{oppose}}}{m_1 + m_2}$، ثم نعزل كتلة واحدة لإيجاد الشد.",
+        "إذا اتصلت كرة معلقة $m_1$ بكتلة $m_2$ على مائل أملس بزاوية $\\theta$: $a = \\frac{m_2 g\\sin\\theta - m_1 g}{m_1 + m_2}$."
+      ],
+      "terms": [
+        {
+          "symbol": "a_{\\text{Atwood}}",
+          "ar": "تسارع آلة أتوود",
+          "en": "Atwood acceleration",
+          "unit": "m/s²"
+        },
+        {
+          "symbol": "m_1 + m_2",
+          "ar": "الكتلة الكلية للنظام",
+          "en": "Total system mass",
+          "unit": "kg"
+        }
+      ],
+      "formula": "a = \\frac{m_2 - m_1}{m_1 + m_2}\\,g,\\qquad T = \\frac{2m_1 m_2}{m_1 + m_2}\\,g",
+      "figure": "/figures/lessons/ch5/ch5_s10_atwood.webp",
+      "miniExample": {
+        "problemAr": "في آلة أتوود ملساء، كتلتان $m_1 = 2.0\\,\\text{kg}$ و$m_2 = 4.0\\,\\text{kg}$. احسب تسارع النظام $a$ والشد $T$ في الحبل.",
+        "stepsAr": [
+          "التسارع: $a = \\frac{4.0 - 2.0}{2.0 + 4.0}(9.80) = 3.27\\,\\text{m/s}^2$.",
+          "الشد: $T = \\frac{2(2.0)(4.0)}{6.0}(9.80) = 26.1\\,\\text{N}$ (يقع بين $m_1 g = 19.6\\,\\text{N}$ و$m_2 g = 39.2\\,\\text{N}$)."
+        ],
+        "answerAr": "$a = 3.27\\,\\text{m/s}^2,\\quad T = 26.1\\,\\text{N}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid2_47-1_q3",
+        "mid2_46-2_q4"
+      ]
+    },
+    {
+      "id": "ch5_s11",
+      "order": 11,
+      "section": "5.8",
+      "skillId": "S5.5",
+      "titleAr": "الاحتكاك السكوني والحركي",
+      "titleEn": "Static and Kinetic Friction",
+      "pointsAr": [
+        "الاحتكاك السكوني يمنع بدء الانزلاق ويساوي القوة الموازية للسطح حتى حده الأقصى: $f_s \\le f_{s,\\max} = \\mu_s n$.",
+        "الاحتكاك الحركي يؤثر أثناء الانزلاق ويعاكس الحركة النسبية بين السطحين: $f_k = \\mu_k n$ وغالباً $\\mu_k < \\mu_s$.",
+        "يعتمد معاملا الاحتكاك $\\mu_s$ و$\\mu_k$ على طبيعة السطحين، وهما شبه مستقلّين عن مساحة التلامس.",
+        "الشد أو الدفع المائل يغيّر القوة العمودية $n$ وبالتالي يغيّر قوة الاحتكاك مباشرة."
+      ],
+      "terms": [
+        {
+          "symbol": "\\mu_s",
+          "ar": "معامل الاحتكاك السكوني",
+          "en": "Static friction coefficient",
+          "unit": "—"
+        },
+        {
+          "symbol": "\\mu_k",
+          "ar": "معامل الاحتكاك الحركي",
+          "en": "Kinetic friction coefficient",
+          "unit": "—"
+        },
+        {
+          "symbol": "f_k",
+          "ar": "الاحتكاك الحركي",
+          "en": "Kinetic friction",
+          "unit": "N"
+        }
+      ],
+      "formula": "f_s \\le f_{s,\\max} = \\mu_s n,\\qquad f_k = \\mu_k n",
+      "figure": "/figures/lessons/ch5/ch5_s11_friction_graph.webp",
+      "quickChecks": [
+        {
+          "id": "qq_5_11",
+          "label": "Quick Quiz 5.11",
+          "inCoordinatorSlides": false,
+          "stem": "You press your physics textbook flat against a vertical wall with your hand. What is the direction of the friction force exerted by the wall on the book?",
+          "options": [
+            {
+              "key": "A",
+              "text": "downward"
+            },
+            {
+              "key": "B",
+              "text": "upward"
+            },
+            {
+              "key": "C",
+              "text": "out from the wall"
+            },
+            {
+              "key": "D",
+              "text": "into the wall."
+            }
+          ],
+          "correctOption": "B",
+          "explanationAr": "لإبقاء الكتاب في حالة اتزان رأسياً، يجب أن تعاكس قوة الاحتكاك قوة الجاذبية (المتجهة للأسفل)، لذا تتجه قوة الاحتكاك من الجدار على الكتاب للأعلى."
+        },
+        {
+          "id": "qq_5_12",
+          "label": "Quick Quiz 5.12",
+          "inCoordinatorSlides": false,
+          "stem": "A crate is located in the center of a flatbed truck. The truck accelerates to the east, and the crate moves with it, not sliding at all. What is the direction of the friction force exerted by the truck on the crate?",
+          "options": [
+            {
+              "key": "A",
+              "text": "to the west"
+            },
+            {
+              "key": "B",
+              "text": "to the east"
+            },
+            {
+              "key": "C",
+              "text": "No friction force exists because the crate is not sliding."
+            }
+          ],
+          "correctOption": "B",
+          "explanationAr": "يتسارع الصندوق نحو الشرق مع الشاحنة. ولأن القوة الأفقية الوحيدة المؤثرة عليه هي قوة الاحتكاك السكوني من أرضية الشاحنة، فإنها يجب أن تتجه نحو الشرق أيضاً."
+        },
+        {
+          "id": "qq_5_13",
+          "label": "Quick Quiz 5.13",
+          "inCoordinatorSlides": false,
+          "stem": "You place your physics book on a wooden board. You raise one end of the board so that the angle of the incline increases. Eventually, the book starts sliding on the board. If you maintain the angle of the board at this value, the book",
+          "options": [
+            {
+              "key": "A",
+              "text": "moves at constant speed"
+            },
+            {
+              "key": "B",
+              "text": "speeds up"
+            },
+            {
+              "key": "C",
+              "text": "slows down"
+            },
+            {
+              "key": "D",
+              "text": "none of these."
+            }
+          ],
+          "correctOption": "B",
+          "explanationAr": "عند الزاوية التي يبدأ فيها الكتاب بالانزلاق تتساوى مركبة الوزن الموازية للوح مع أقصى احتكاك سكوني. وبمجرد بدء الحركة يصبح الاحتكاك حركياً وأصغر لأن $\\mu_k < \\mu_s$، فتظهر قوة محصلة للأسفل تزيد سرعة الكتاب."
+        },
+        {
+          "id": "qq_5_14",
+          "label": "Quick Quiz 5.14",
+          "inCoordinatorSlides": true,
+          "stem": "You are playing with your daughter in the snow. She sits on a sled and asks you to slide her across a flat, horizontal field. You have a choice of (a) pushing her from behind, by applying a force downward on her shoulders at $30^\\circ$ below the horizontal (Fig. 5.17a), or (b) attaching a rope to the front of the sled and pulling with a force at $30^\\circ$ above the horizontal (Fig. 5.17b). Which would be easier for you and why?",
+          "figure": "/figures/lessons/ch5/qq_5_14.webp",
+          "options": [
+            {
+              "key": "A",
+              "text": "Pushing from behind at $30^\\circ$ below the horizontal, because it decreases the normal force."
+            },
+            {
+              "key": "B",
+              "text": "Pulling with a rope at $30^\\circ$ above the horizontal, because it decreases the normal force and friction."
+            },
+            {
+              "key": "C",
+              "text": "Both require the same effort because the horizontal component is identical."
+            }
+          ],
+          "correctOption": "B",
+          "explanationAr": "عند السحب بحبل لأعلى بزاوية $30^\\circ$ توجد مركبة رأسية للأعلى تقلّل القوة العمودية ($n = mg - F\\sin 30^\\circ$)، فيقل الاحتكاك وتسهل الحركة؛ بينما الدفع للأسفل يزيد القوة العمودية والاحتكاك."
+        }
+      ],
+      "linkedQuestionIds": [
+        "mid2_45-2_q4",
+        "final_47-1_q9"
+      ]
+    },
+    {
+      "id": "ch5_s12",
+      "order": 12,
+      "section": "5.8",
+      "skillId": "S5.5",
+      "titleAr": "تطبيقات الاحتكاك والسطح المائل الخشن",
+      "titleEn": "Friction Applications and Rough Inclines",
+      "pointsAr": [
+        "لتحديد معامل الاحتكاك السكوني $\\mu_s$ عملياً نرفع لوحاً حتى وشك الانزلاق عند الزاوية الحرجة $\\theta_c$، فنجد $\\mu_s = \\tan\\theta_c$.",
+        "لجسم ينزلق على سطح أفقي خشن بتأثير الاحتكاك فقط يكون تسارعه $a_x = -\\mu_k g$، ويتوقف بعد مسافة $x_f = \\frac{v_{xi}^2}{2\\mu_k g}$.",
+        "ابدأ دائماً من محور $y$ (العمودي على السطح) لإيجاد $n$ بدقة قبل حساب $f_k = \\mu_k n$.",
+        "في مسائل السحب المائل مع وجود احتكاك: $n = mg - F\\sin\\theta$ و$f_k = \\mu_k(mg - F\\sin\\theta)$."
+      ],
+      "terms": [
+        {
+          "symbol": "\\theta_c",
+          "ar": "زاوية بدء الانزلاق الحرجة",
+          "en": "Critical slip angle",
+          "unit": "°"
+        },
+        {
+          "symbol": "a_x = -\\mu_k g",
+          "ar": "تباطؤ الانزلاق الأفقي",
+          "en": "Friction deceleration",
+          "unit": "m/s²"
+        }
+      ],
+      "formula": "\\mu_s = \\tan\\theta_c,\\qquad \\mu_k = \\frac{v_{xi}^2}{2 g x_f}",
+      "miniExample": {
+        "problemAr": "ينزلق قرص هوكي على بحيرة متجمدة بسرعة ابتدائية $20.0\\,\\text{m/s}$ ويتوقف بعد قطع مسافة $115\\,\\text{m}$. احسب معامل الاحتكاك الحركي $\\mu_k$.",
+        "stepsAr": [
+          "من الاتزان الرأسي: $n = mg \\implies a_x = -\\mu_k g$.",
+          "من معادلة الحركة: $0 = v_{xi}^2 - 2\\mu_k g x_f \\implies \\mu_k = \\frac{(20.0)^2}{2(9.80)(115)} = 0.177$."
+        ],
+        "answerAr": "$\\mu_k = 0.177$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": [
+        "mid1_47-2-mid1_q14",
+        "mid2_47-1_q4"
+      ]
+    }
+  ]
+}

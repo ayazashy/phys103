@@ -1,0 +1,334 @@
+{
+  "chapterId": "ch3",
+  "titleAr": "المتجهات",
+  "titleEn": "Vectors",
+  "sections": "3.1–3.4",
+  "sourceSlides": "CH3_MA_v2.pdf",
+  "steps": [
+    {
+      "id": "ch3_s1",
+      "order": 1,
+      "section": "3.1",
+      "skillId": "S3.1",
+      "titleAr": "الإحداثيات الديكارتية والقطبية",
+      "titleEn": "Cartesian and Polar Coordinates",
+      "pointsAr": [
+        "تُحدَّد النقطة في المستوى الديكارتي (المستطيل) بالزوج $(x, y)$ نسبةً إلى نقطة الأصل $O$.",
+        "تُحدَّد النقطة نفسها في الإحداثيات القطبية بالزوج $(r, \\theta)$ حيث $r$ المسافة من الأصل، و$\\theta$ الزاوية المقاسة عكس عقارب الساعة من محور $+x$.",
+        "للتحويل من القطبية إلى الديكارتية نستخدم $x = r\\cos\\theta$ و$y = r\\sin\\theta$، وللعكس نستخدم فيثاغورس و$\\tan\\theta = y/x$.",
+        "انتبه للربع الذي تقع فيه النقطة؛ فالآلة الحاسبة تعطي $\\tan^{-1}(y/x)$ بين $-90^\\circ$ و$+90^\\circ$، وللربعين الثاني والثالث نضيف $180^\\circ$."
+      ],
+      "terms": [
+        { "symbol": "(x, y)", "ar": "الإحداثيات الديكارتية", "en": "Cartesian coordinates", "unit": "m" },
+        { "symbol": "(r, \\theta)", "ar": "الإحداثيات القطبية", "en": "Plane polar coordinates", "unit": "m, deg" },
+        { "symbol": "r", "ar": "البُعد عن نقطة الأصل", "en": "Distance from origin", "unit": "m" },
+        { "symbol": "\\theta", "ar": "الزاوية مع محور $+x$", "en": "Angle from $+x$ axis", "unit": "deg" }
+      ],
+      "formula": "x = r\\cos\\theta,\\quad y = r\\sin\\theta,\\qquad r = \\sqrt{x^2 + y^2},\\quad \\tan\\theta = \\frac{y}{x}",
+      "figure": "/figures/lessons/ch3/ch3_s1_fig.webp",
+      "miniExample": {
+        "problemAr": "تقع نقطة عند الإحداثيات الديكارتية $(-3.50,\\,-2.50)\\,\\text{m}$. أوجد إحداثياتها القطبية $(r, \\theta)$ (مثال 3.1).",
+        "stepsAr": [
+          "نحسب البعد $r$: $r = \\sqrt{(-3.50)^2 + (-2.50)^2} = \\sqrt{18.50} = 4.30\\,\\text{m}$.",
+          "نحسب ظل الزاوية: $\\tan\\theta = \\frac{-2.50}{-3.50} = 0.714$، فتعطي الآلة الحاسبة $35.5^\\circ$.",
+          "بما أن $x < 0$ و$y < 0$ فالنقطة في الربع الثالث، لذا نضيف $180^\\circ$: $\\theta = 35.5^\\circ + 180^\\circ = 216^\\circ$."
+        ],
+        "answerAr": "$(r, \\theta) = (4.30\\,\\text{m},\\,216^\\circ)$"
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": []
+    },
+    {
+      "id": "ch3_s2",
+      "order": 2,
+      "section": "3.2",
+      "skillId": "S3.2",
+      "titleAr": "الكميات القياسية والكميات المتجهة",
+      "titleEn": "Vector and Scalar Quantities",
+      "pointsAr": [
+        "الكمية القياسية تُحدَّد تماماً بقيمة عددية ووحدة مناسبة دون اتجاه، مثل المسافة والانطلاق والكتلة والزمن.",
+        "الكمية المتجهة تُحدَّد بقيمة عددية ووحدة واتجاه، مثل الإزاحة والسرعة المتجهة والتسارع.",
+        "نرمز للمتجه بحرف عريض $\\mathbf{A}$ أو بسهم فوقه $\\vec{A}$، ونرمز لمقداره بـ $A$ أو $|\\vec{A}|$ ويكون دائماً عدداً موجباً.",
+        "الإزاحة متجه يبدأ من الموضع الابتدائي وينتهي عند الموضع النهائي بغض النظر عن شكل المسار الفعلي."
+      ],
+      "terms": [
+        { "symbol": "\\vec{A}", "ar": "الكمية المتجهة", "en": "Vector quantity", "unit": "-" },
+        { "symbol": "|\\vec{A}|", "ar": "مقدار المتجه (موجب دائماً)", "en": "Magnitude of vector", "unit": "-" }
+      ],
+      "formula": "A = |\\vec{A}| \\ge 0",
+      "miniExample": {
+        "problemAr": "مشى طالب $4.0\\,\\text{m}$ شرقاً ثم $4.0\\,\\text{m}$ غرباً عائداً إلى نقطة البداية. ما المسافة المقطوعة وما مقدار الإزاحة؟",
+        "stepsAr": [
+          "المسافة كمية قياسية تساوي مجموع طولي المسارين: $4.0 + 4.0 = 8.0\\,\\text{m}$.",
+          "الإزاحة متجه يعتمد على نقطة البداية والنهاية فقط: بما أنه عاد للبداية فـ $\\Delta\\vec{r} = 0$."
+        ],
+        "answerAr": "المسافة $= 8.0\\,\\text{m}$، ومقدار الإزاحة $= 0\\,\\text{m}$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_3_1",
+          "label": "Quick Quiz 3.1",
+          "inCoordinatorSlides": false,
+          "stem": "Which of the following are vector quantities and which are scalar quantities? (a) your age (b) acceleration (c) velocity (d) speed (e) mass",
+          "options": [
+            { "key": "A", "text": "Vectors: (b), (c); Scalars: (a), (d), (e)" },
+            { "key": "B", "text": "Vectors: (b), (c), (d); Scalars: (a), (e)" },
+            { "key": "C", "text": "Vectors: (c), (d); Scalars: (a), (b), (e)" },
+            { "key": "D", "text": "Vectors: (b), (e); Scalars: (a), (c), (d)" }
+          ],
+          "correctOption": "A",
+          "explanationAr": "العمر (a) والانطلاق (d) والكتلة (e) كميات قياسية لا اتجاه لها. أما التسارع (b) والسرعة المتجهة (c) فكميات متجهة يلزم تحديد اتجاهها لتوصيفها بالكامل."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_40-1_q12"]
+    },
+    {
+      "id": "ch3_s3",
+      "order": 3,
+      "section": "3.3",
+      "skillId": "S3.2",
+      "titleAr": "تساوي المتجهات والجمع الهندسي",
+      "titleEn": "Equality and Graphical Addition of Vectors",
+      "pointsAr": [
+        "يتساوى المتجهان $\\vec{A} = \\vec{B}$ إذا كان لهما نفس المقدار ونفس الاتجاه، حتى لو اختلفت نقطتا بدايتهما.",
+        "في طريقة الرأس والذيل: نرسم $\\vec{A}$، ثم نضع ذيل $\\vec{B}$ عند رأس $\\vec{A}$، فيكون المحصل $\\vec{R} = \\vec{A} + \\vec{B}$ من ذيل الأول إلى رأس الأخير.",
+        "جمع المتجهات إبدالي $\\vec{A} + \\vec{B} = \\vec{B} + \\vec{A}$ وتجميعي $\\vec{A} + (\\vec{B} + \\vec{C}) = (\\vec{A} + \\vec{B}) + \\vec{C}$.",
+        "أكبر مقدار للمحصلة هو $A + B$ (بنفس الاتجاه)، وأصغر مقدار هو $|A - B|$ (في اتجاهين متعاكسين)."
+      ],
+      "terms": [
+        { "symbol": "\\vec{R}", "ar": "المتجه المحصل", "en": "Resultant vector", "unit": "m" }
+      ],
+      "formula": "\\vec{R} = \\vec{A} + \\vec{B},\\qquad |A - B| \\le |\\vec{A} + \\vec{B}| \\le A + B",
+      "figure": "/figures/lessons/ch3/ch3_s3_fig.webp",
+      "miniExample": {
+        "problemAr": "مشى شخص $3.0\\,\\text{m}$ شرقاً ثم $4.0\\,\\text{m}$ شمالاً. أوجد مقدار واتجاه الإزاحة المحصلة.",
+        "stepsAr": [
+          "المتجهان متعامدان، لذا نطبق فيثاغورس: $R = \\sqrt{(3.0)^2 + (4.0)^2} = \\sqrt{25} = 5.0\\,\\text{m}$.",
+          "نحدد الاتجاه: $\\theta = \\tan^{-1}\\!\\left(\\frac{4.0}{3.0}\\right) = 53^\\circ$ شمال الشرق."
+        ],
+        "answerAr": "$R = 5.0\\,\\text{m}$ بزاوية $53^\\circ$ شمال الشرق."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_3_2",
+          "label": "Quick Quiz 3.2",
+          "inCoordinatorSlides": false,
+          "stem": "The magnitudes of two vectors $\\mathbf{A}$ and $\\mathbf{B}$ are $A = 12\\text{ units}$ and $B = 8\\text{ units}$. Which of the following pairs of numbers represents the largest and smallest possible values for the magnitude of the resultant vector $\\mathbf{R} = \\mathbf{A} + \\mathbf{B}$?",
+          "options": [
+            { "key": "A", "text": "$14.4\\text{ units}$, $4\\text{ units}$" },
+            { "key": "B", "text": "$12\\text{ units}$, $8\\text{ units}$" },
+            { "key": "C", "text": "$20\\text{ units}$, $4\\text{ units}$" },
+            { "key": "D", "text": "none of these answers" }
+          ],
+          "correctOption": "C",
+          "explanationAr": "أكبر مقدار للمحصلة يحدث عندما يكون المتجهان في نفس الاتجاه: $A + B = 12 + 8 = 20\\text{ units}$. وأصغر مقدار يحدث عندما يتعاكسان: $A - B = 12 - 8 = 4\\text{ units}$."
+        },
+        {
+          "id": "qq_3_3",
+          "label": "Quick Quiz 3.3",
+          "inCoordinatorSlides": false,
+          "stem": "If vector $\\mathbf{B}$ is added to vector $\\mathbf{A}$, under what condition does the resultant vector $\\mathbf{A} + \\mathbf{B}$ have magnitude $A + B$?",
+          "options": [
+            { "key": "A", "text": "$\\mathbf{A}$ and $\\mathbf{B}$ are parallel and in the same direction." },
+            { "key": "B", "text": "$\\mathbf{A}$ and $\\mathbf{B}$ are parallel and in opposite directions." },
+            { "key": "C", "text": "$\\mathbf{A}$ and $\\mathbf{B}$ are perpendicular." }
+          ],
+          "correctOption": "A",
+          "explanationAr": "لا تُجمع المقادير جبرياً ($|\\vec{A} + \\vec{B}| = A + B$) إلا إذا كان المتجهان متوازيين وفي نفس الاتجاه ($\\theta = 0^\\circ$)."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_45-1_q10", "mid1_40-1_q7"]
+    },
+    {
+      "id": "ch3_s4",
+      "order": 4,
+      "section": "3.3",
+      "skillId": "S3.2",
+      "titleAr": "طرح المتجهات والضرب القياسي وقانون جيب التمام",
+      "titleEn": "Vector Subtraction, Scalar Multiplication & Law of Cosines",
+      "pointsAr": [
+        "سالب المتجه $-\\vec{A}$ له نفس مقدار $\\vec{A}$ ولكن في الاتجاه المعاكس، بحيث $\\vec{A} + (-\\vec{A}) = 0$.",
+        "طرح المتجهات يُعرَّف بإضافة السالب: $\\vec{A} - \\vec{B} = \\vec{A} + (-\\vec{B})$، أو برسم سهم من رأس $\\vec{B}$ إلى رأس $\\vec{A}$.",
+        "ضرب $\\vec{A}$ بعدد قياسي موجب $m$ يعطي متجهاً مقداره $mA$ بنفس الاتجاه، وضربه بعدد سالب يعكس اتجاهه.",
+        "لإيجاد محصلة متجهين بينهما زاوية مثلث داخلية $\\theta$، نستخدم قانون جيب التمام وقانون الجيب."
+      ],
+      "terms": [
+        { "symbol": "-\\vec{A}", "ar": "سالب المتجه", "en": "Negative of a vector", "unit": "-" },
+        { "symbol": "m\\vec{A}", "ar": "ضرب متجه بعدد قياسي", "en": "Scalar multiplication", "unit": "-" }
+      ],
+      "formula": "\\vec{A} - \\vec{B} = \\vec{A} + (-\\vec{B}),\\qquad R = \\sqrt{A^2 + B^2 - 2AB\\cos\\theta}",
+      "miniExample": {
+        "problemAr": "تقطع سيارة $20.0\\,\\text{km}$ شمالاً ثم $35.0\\,\\text{km}$ باتجاه $60.0^\\circ$ غرب الشمال. أوجد مقدار الإزاحة المحصلة (مثال 3.2).",
+        "stepsAr": [
+          "الزاوية الداخلية بين المتجهين في مثلث الرأس والذيل: $\\theta = 180^\\circ - 60.0^\\circ = 120^\\circ$.",
+          "نطبق قانون جيب التمام: $R = \\sqrt{(20.0)^2 + (35.0)^2 - 2(20.0)(35.0)\\cos 120^\\circ} = 48.2\\,\\text{km}$.",
+          "من قانون الجيب: $\\sin\\beta = \\frac{35.0}{48.2}\\sin 120^\\circ = 0.629 \\Rightarrow \\beta = 39.0^\\circ$ غرب الشمال."
+        ],
+        "answerAr": "$R = 48.2\\,\\text{km}$ باتجاه $39.0^\\circ$ غرب الشمال."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_3_4",
+          "label": "Quick Quiz 3.4",
+          "inCoordinatorSlides": false,
+          "stem": "If vector $\\mathbf{B}$ is added to vector $\\mathbf{A}$, which two of the following choices must be true in order for the resultant vector to be equal to zero? (a) $\\mathbf{A}$ and $\\mathbf{B}$ are parallel and in the same direction. (b) $\\mathbf{A}$ and $\\mathbf{B}$ are parallel and in opposite directions. (c) $\\mathbf{A}$ and $\\mathbf{B}$ have the same magnitude. (d) $\\mathbf{A}$ and $\\mathbf{B}$ are perpendicular.",
+          "options": [
+            { "key": "A", "text": "(a) and (c)" },
+            { "key": "B", "text": "(b) and (c)" },
+            { "key": "C", "text": "(a) and (d)" },
+            { "key": "D", "text": "(b) and (d)" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "لكي يكون مجموع متجهين صفراً ($\\vec{A} + \\vec{B} = 0$) يجب أن يكونا متوازيين وفي اتجاهين متعاكسين (b) ولهما نفس المقدار (c)."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_40-2_q8", "mid1_38-1_q11"]
+    },
+    {
+      "id": "ch3_s5",
+      "order": 5,
+      "section": "3.4",
+      "skillId": "S3.3",
+      "titleAr": "تحليل المتجه إلى مركبتين وإشارات الأرباع",
+      "titleEn": "Vector Components and Quadrant Signs",
+      "pointsAr": [
+        "نستبدل بالجمع الهندسي تحليل المتجه إلى مسقطين (مركبتين) متعامدين $A_x$ و$A_y$ على المحورين.",
+        "عندما تُقاس الزاوية $\\theta$ من محور $+x$: تكون $A_x = A\\cos\\theta$ و$A_y = A\\sin\\theta$.",
+        "إذا قِيست الزاوية من محور $y$ فلا نحفظ القاعدة عمياء؛ بل نستخدم $\\cos$ للضلع المجاور و$\\sin$ للمقابل.",
+        "إشارة كل مركبة تتبع الربع: موجبة على $+x,+y$ وسالبة على $-x,-y$، ومقدار المتجه $A = \\sqrt{A_x^2 + A_y^2}$ لا يقل أبداً عن القيمة المطلقة لأي مركبة."
+      ],
+      "terms": [
+        { "symbol": "A_x", "ar": "المركبة الأفقية", "en": "$x$-component", "unit": "-" },
+        { "symbol": "A_y", "ar": "المركبة الرأسية", "en": "$y$-component", "unit": "-" }
+      ],
+      "formula": "A_x = A\\cos\\theta,\\quad A_y = A\\sin\\theta,\\qquad A = \\sqrt{A_x^2 + A_y^2},\\quad \\theta = \\tan^{-1}\\!\\left(\\frac{A_y}{A_x}\\right)",
+      "figure": "/figures/lessons/ch3/ch3_s5_fig.webp",
+      "miniExample": {
+        "problemAr": "متجه $\\vec{A}$ مقداره $10.0\\,\\text{m}$ ويقع في الربع الثاني بزاوية $30^\\circ$ غرب محور $+y$. أوجد مركبتيه $A_x$ و$A_y$.",
+        "stepsAr": [
+          "المركبة الرأسية مجاورة للزاوية $30^\\circ$ وفي الاتجاه الموجب: $A_y = +10.0\\cos 30^\\circ = +8.66\\,\\text{m}$.",
+          "المركبة الأفقية مقابلة للزاوية $30^\\circ$ وفي الاتجاه السالب: $A_x = -10.0\\sin 30^\\circ = -5.00\\,\\text{m}$."
+        ],
+        "answerAr": "$A_x = -5.00\\,\\text{m},\\quad A_y = +8.66\\,\\text{m}$"
+      },
+      "quickChecks": [
+        {
+          "id": "qq_3_5",
+          "label": "Quick Quiz 3.5",
+          "inCoordinatorSlides": false,
+          "stem": "Choose the correct response to make the sentence true: A component of a vector is _____ larger than the magnitude of the vector.",
+          "options": [
+            { "key": "A", "text": "always" },
+            { "key": "B", "text": "never" },
+            { "key": "C", "text": "sometimes" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "وفق مبرهنة فيثاغورس $A = \\sqrt{A_x^2 + A_y^2}$، يكون مقدار المتجه دائماً أكبر من القيمة المطلقة لأي مركبة، ولا يساويها إلا إذا كانت المركبات الأخرى صفراً؛ لذا لا تكون أي مركبة أكبر أبداً (never)."
+        },
+        {
+          "id": "qq_3_6",
+          "label": "Quick Quiz 3.6",
+          "inCoordinatorSlides": false,
+          "stem": "If at least one component of a vector is a positive number, the vector cannot:",
+          "options": [
+            { "key": "A", "text": "have any component that is negative" },
+            { "key": "B", "text": "be zero" },
+            { "key": "C", "text": "have three dimensions" }
+          ],
+          "correctOption": "B",
+          "explanationAr": "من مبرهنة فيثاغورس، إذا كانت إحدى المركبات غير صفرية فإن مربعها موجب وبالتالي يكون مقدار المتجه حتماً غير صفري، أي لا يمكن أن يساوي صفراً."
+        }
+      ],
+      "linkedQuestionIds": ["final_47-2-final-103_q3", "mid1_47-2-mid1_q7"]
+    },
+    {
+      "id": "ch3_s6",
+      "order": 6,
+      "section": "3.4",
+      "skillId": "S3.3",
+      "titleAr": "متجهات الوحدة والجمع بطريقة المركبات",
+      "titleEn": "Unit Vectors and Component Addition",
+      "pointsAr": [
+        "متجهات الوحدة $\\hat{i}, \\hat{j}, \\hat{k}$ بلا أبعاد ومقدار كل منها يساوي $1$، وتشير إلى محاور $+x, +y, +z$ على الترتيب.",
+        "نكتب أي متجه في المستوى بدلالة متجهات الوحدة: $\\vec{A} = A_x\\hat{i} + A_y\\hat{j}$.",
+        "لجمع متجهين نجمع المركبات المتناظرة: $R_x = A_x + B_x$ و$R_y = A_y + B_y$، فتكون $\\vec{R} = R_x\\hat{i} + R_y\\hat{j}$.",
+        "نحسب مقدار المحصلة واتجاهها من $R = \\sqrt{R_x^2 + R_y^2}$ و$\\tan\\theta = R_y/R_x$ مع مراعاة الربع."
+      ],
+      "terms": [
+        { "symbol": "\\hat{i}, \\hat{j}, \\hat{k}", "ar": "متجهات الوحدة", "en": "Unit vectors", "unit": "-" },
+        { "symbol": "R_x, R_y", "ar": "مركبتا المحصلة", "en": "Components of resultant", "unit": "m" }
+      ],
+      "formula": "\\vec{R} = (A_x + B_x)\\hat{i} + (A_y + B_y)\\hat{j},\\qquad R = \\sqrt{R_x^2 + R_y^2},\\quad \\tan\\theta = \\frac{R_y}{R_x}",
+      "figure": "/figures/lessons/ch3/ch3_s6_fig.webp",
+      "miniExample": {
+        "problemAr": "أوجد محصلة المتجهين $\\vec{A} = (2.0\\hat{i} + 2.0\\hat{j})\\,\\text{m}$ و$\\vec{B} = (2.0\\hat{i} - 4.0\\hat{j})\\,\\text{m}$ مقداراً واتجاهاً (مثال 3.3).",
+        "stepsAr": [
+          "نجمع المركبات المتناظرة: $R_x = 2.0 + 2.0 = 4.0\\,\\text{m}$، $R_y = 2.0 - 4.0 = -2.0\\,\\text{m}$.",
+          "نحسب المقدار: $R = \\sqrt{(4.0)^2 + (-2.0)^2} = \\sqrt{20} = 4.5\\,\\text{m}$.",
+          "نحسب الزاوية: $\\tan\\theta = \\frac{-2.0}{4.0} = -0.50 \\Rightarrow \\theta = -27^\\circ$، وبالقياس عكس عقارب الساعة من $+x$ (الربع الرابع): $\\theta = 333^\\circ$."
+        ],
+        "answerAr": "$\\vec{R} = (4.0\\hat{i} - 2.0\\hat{j})\\,\\text{m}$، $R = 4.5\\,\\text{m}$، $\\theta = 333^\\circ$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_3_7",
+          "label": "Quick Quiz 3.7",
+          "inCoordinatorSlides": true,
+          "stem": "If $\\mathbf{A} + \\mathbf{B} = 0$, the corresponding components of the two vectors $\\mathbf{A}$ and $\\mathbf{B}$ must be:",
+          "options": [
+            { "key": "A", "text": "equal" },
+            { "key": "B", "text": "positive" },
+            { "key": "C", "text": "negative" },
+            { "key": "D", "text": "of opposite sign" }
+          ],
+          "correctOption": "D",
+          "explanationAr": "يجب أن يساوي مجموع كل زوج من المركبات المتناظرة صفراً (مثل $A_x + B_x = 0$)، لذا لا بد أن تكون المركبات المتناظرة متساوية في المقدار ومتعاكسة في الإشارة (of opposite sign)."
+        },
+        {
+          "id": "qq_3_8",
+          "label": "Quick Quiz 3.8",
+          "inCoordinatorSlides": true,
+          "stem": "For which of the following vectors is the magnitude of the vector equal to one of the components of the vector?",
+          "options": [
+            { "key": "A", "text": "$\\mathbf{A} = 2\\hat{i} + 5\\hat{j}$" },
+            { "key": "B", "text": "$\\mathbf{B} = -3\\hat{j}$" },
+            { "key": "C", "text": "$\\mathbf{C} = +5\\hat{k}$" }
+          ],
+          "correctOption": "C",
+          "explanationAr": "مقدار $\\vec{C}$ يساوي $5$ وهو مطابق تماماً لمركبته $C_z = +5$. أما (b) فمقدار $\\vec{B}$ هو $+3$ بينما مركبته سالبة ($-3$)، ومقدار أي متجه موجب دائماً."
+        }
+      ],
+      "linkedQuestionIds": ["mid1_47-2-mid1_q8", "mid1_46-2_q8"]
+    },
+    {
+      "id": "ch3_s7",
+      "order": 7,
+      "section": "3.4",
+      "skillId": "S3.3",
+      "titleAr": "المتجهات في ثلاثة أبعاد والمحصلة المتعددة",
+      "titleEn": "3D Vectors and Multi-Vector Resultants",
+      "pointsAr": [
+        "في الفضاء ثلاثي الأبعاد نضيف المركبة $z$: $\\vec{A} = A_x\\hat{i} + A_y\\hat{j} + A_z\\hat{k}$.",
+        "لجمع عدة متجهات $\\vec{d}_1, \\vec{d}_2, \\vec{d}_3$ نجمع كل مركبة على حدة: $R_x = \\sum d_{ix}$ و$R_y = \\sum d_{iy}$ و$R_z = \\sum d_{iz}$.",
+        "مقدار المحصلة ثلاثية الأبعاد: $R = \\sqrt{R_x^2 + R_y^2 + R_z^2}$.",
+        "الزاوية التي تصنعها المحصلة مع محور $+x$ تُعطى بالعلاقة $\\cos\\theta_x = R_x / R$ (وبالمثل لمحوري $y$ و$z$)."
+      ],
+      "terms": [
+        { "symbol": "R_z", "ar": "مركبة المحصلة على محور $z$", "en": "$z$-component of resultant", "unit": "m" },
+        { "symbol": "\\cos\\theta_x", "ar": "جيب تمام الاتجاه مع $x$", "en": "Direction cosine for $x$", "unit": "-" }
+      ],
+      "formula": "\\vec{R} = (A_x+B_x)\\hat{i} + (A_y+B_y)\\hat{j} + (A_z+B_z)\\hat{k},\\qquad R = \\sqrt{R_x^2 + R_y^2 + R_z^2}",
+      "miniExample": {
+        "problemAr": "خضع جسيم لثلاث إزاحات: $\\vec{d}_1 = (15\\hat{i}+30\\hat{j}+12\\hat{k})\\,\\text{cm}$ و$\\vec{d}_2 = (23\\hat{i}-14\\hat{j}-5.0\\hat{k})\\,\\text{cm}$ و$\\vec{d}_3 = (-13\\hat{i}+15\\hat{j})\\,\\text{cm}$. أوجد المحصلة ومقدارها (مثال 3.4).",
+        "stepsAr": [
+          "نجمع المركبات: $R_x = 15 + 23 - 13 = 25\\,\\text{cm}$، $R_y = 30 - 14 + 15 = 31\\,\\text{cm}$، $R_z = 12 - 5.0 + 0 = 7.0\\,\\text{cm}$.",
+          "نكتب المحصلة: $\\vec{R} = (25\\hat{i} + 31\\hat{j} + 7.0\\hat{k})\\,\\text{cm}$.",
+          "نحسب المقدار: $R = \\sqrt{25^2 + 31^2 + 7.0^2} = \\sqrt{1635} = 40\\,\\text{cm}$."
+        ],
+        "answerAr": "$\\vec{R} = (25\\hat{i} + 31\\hat{j} + 7.0\\hat{k})\\,\\text{cm}$ ومقدارها $40\\,\\text{cm}$."
+      },
+      "quickChecks": [],
+      "linkedQuestionIds": ["mid1_46-2_q9", "final_46-1_q3"]
+    }
+  ]
+}
