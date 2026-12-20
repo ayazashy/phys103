@@ -15,6 +15,7 @@ interface FoundationPanelProps {
   onSetSkillStatus?: (skillId: string, status: SkillStudyStatus) => void;
   onSetSkillNote?: (skillId: string, note: string) => void;
   onSelectSkill?: (skillId: string) => void;
+  onOpenLesson?: (chapterId: string, skillId?: string | null) => void;
   onClose: () => void;
 }
 
@@ -36,6 +37,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
   onSetSkillStatus,
   onSetSkillNote,
   onSelectSkill,
+  onOpenLesson,
   onClose,
 }) => {
   const [tab, setTab] = useState<'concept' | 'example' | 'notes'>('concept');
@@ -310,7 +312,7 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
 
           {/* Footer CTA */}
           <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {tab === 'concept' && (
                 <button
                   type="button"
@@ -318,6 +320,16 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
                   className="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
                 >
                   عرض المثال
+                </button>
+              )}
+              {onOpenLesson && (
+                <button
+                  type="button"
+                  data-open-interactive-lesson="true"
+                  onClick={() => onOpenLesson(skill.chapterId, skill.id)}
+                  className="px-3 py-1.5 rounded border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 text-xs font-bold hover:border-blue-700 cursor-pointer"
+                >
+                  افتح الدرس التفاعلي
                 </button>
               )}
             </div>
@@ -454,7 +466,19 @@ export const FoundationPanel: React.FC<FoundationPanelProps> = ({
             </div>
           )}
 
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              {onOpenLesson && (
+                <button
+                  type="button"
+                  data-open-interactive-lesson="true"
+                  onClick={() => onOpenLesson(chapter.id, null)}
+                  className="px-3 py-1.5 rounded border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 text-xs font-bold hover:border-blue-700 cursor-pointer"
+                >
+                  افتح الدرس التفاعلي
+                </button>
+              )}
+            </div>
             <button
               type="button"
               data-complete-foundation="true"

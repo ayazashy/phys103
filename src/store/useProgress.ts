@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { todayLocalIso } from '../utils/planGenerator';
+import { addDaysLocalIso, todayLocalIso } from '../utils/planGenerator';
 import type {
   AnswerEntry,
   AutoStudyPlan,
@@ -9,6 +9,7 @@ import type {
   LearnerGoalTarget,
   LearnerProfile,
   LessonProgressState,
+  MistakeReason,
   OptionKey,
   ProgressState,
   QuickCheckAnswerEntry,
@@ -54,6 +55,7 @@ const DEFAULT_STATE: ProgressState = {
   skillNotes: {},
   questionNotes: {},
   dailyActivity: {},
+  suggestedProblemsDone: {},
   lessonProgress: DEFAULT_LESSON_PROGRESS,
   studyPlan: {
     autoPlan: null,
@@ -89,6 +91,83 @@ function sanitizeProfile(raw: unknown): LearnerProfile {
         : 15,
     onboarded: Boolean(p.onboarded),
   };
+}
+
+function sanitizeMistakeReason(val: unknown): MistakeReason | undefined {
+  if (val === 'formula' || val === 'units' || val === 'sign' || val === 'reading') return val;
+  return undefined;
+}
+
+function sanitizeAnswers(raw: unknown): Record<string, AnswerEntry> {
+  if (!raw || typeof raw !== 'object') return {};
+  const out: Record<string, AnswerEntry> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (!v || typeof v !== 'object') continue;
+    const e = v as Partial<AnswerEntry>;
+    if (e.selected !== 'A' && e.selected !== 'B' && e.selected !== 'C' && e.selected !== 'D' && e.selected !== 'E') {
+      continue;
+    }
+    const clean: AnswerEntry = {
+      selected: e.selected,
+      correct: Boolean(e.correct),
+      attempts: typeof e.attempts === 'number' && Number.isFinite(e.attempts) && e.attempts >= 1 ? Math.round(e.attempts) : 1,
+      updatedAt: typeof e.updatedAt === 'string' ? e.updatedAt : '',
+    };
+    const reason = sanitizeMistakeReason(e.mistakeReason);
+    if (reason) clean.mistakeReason = reason;
+    if (typeof e.nextReviewAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.nextReviewAt)) {
+      clean.nextReviewAt = e.nextReviewAt;
+    }
+    if (typeof e.intervalDays === 'number' && Number.isFinite(e.intervalDays) && e.intervalDays >= 1) {
+      clean.intervalDays = Math.round(e.intervalDays);
+    }
+    out[k] = clean;
+  }
+  return out;
+}
+
+function sanitizeSuggestedProblemsDone(raw: unknown): Record<string, boolean> {
+  if (!raw || typeof raw !== 'object') return {};
+  const out: Record<string, boolean> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (v === true) out[k] = true;
+  }
+  return out;
+}
+
+function nextSpacedInterval(prevInterval?: number): number {
+  if (!prevInterval || prevInterval < 1) return 1;
+  if (prevInterval < 3) return 3;
+  if (prevInterval < 7) return 7;
+  return 14;
+}
+
+function buildNextAnswerEntry(
+  old: AnswerEntry | undefined,
+  selected: OptionKey,
+  correctOption: OptionKey,
+  now: string,
+  today: string
+): AnswerEntry {
+  const isCorrect = selected === correctOption;
+  const entry: AnswerEntry = {
+    selected,
+    correct: isCorrect,
+    attempts: (old?.attempts ?? 0) + 1,
+    updatedAt: now,
+  };
+  if (!isCorrect) {
+    entry.intervalDays = 1;
+    entry.nextReviewAt = addDaysLocalIso(today, 1);
+    if (old?.mistakeReason) {
+      entry.mistakeReason = old.mistakeReason;
+    }
+  } else if (old && (!old.correct || old.nextReviewAt || old.intervalDays)) {
+    const nextDays = nextSpacedInterval(old.intervalDays);
+    entry.intervalDays = nextDays;
+    entry.nextReviewAt = addDaysLocalIso(today, nextDays);
+  }
+  return entry;
 }
 
 function sanitizeLessonProgress(raw: unknown): LessonProgressState {
@@ -156,7 +235,7 @@ function readInitialState(): ProgressState {
     return {
       version: 1,
       theme: savedTheme === 'dark' || parsed.theme === 'dark' ? 'dark' : 'light',
-      answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+      answers: sanitizeAnswers(parsed.answers),
       bookmarks: parsed.bookmarks && typeof parsed.bookmarks === 'object' ? parsed.bookmarks : {},
       examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
       lastQuestionId: typeof parsed.lastQuestionId === 'string' ? parsed.lastQuestionId : null,
@@ -181,6 +260,7 @@ function readInitialState(): ProgressState {
         parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
       dailyActivity:
         parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+      suggestedProblemsDone: sanitizeSuggestedProblemsDone(parsed.suggestedProblemsDone),
       lessonProgress: sanitizeLessonProgress(parsed.lessonProgress),
       studyPlan: sanitizeStudyPlan(parsed.studyPlan),
     };
@@ -249,17 +329,11 @@ export function useProgress() {
 
   const recordAnswer = useCallback(
     (questionId: string, selected: OptionKey, correctOption: OptionKey, skillId?: string) => {
-      const isCorrect = selected === correctOption;
       const now = new Date().toISOString();
       const today = todayLocalIso();
       setState((prev) => {
         const old = prev.answers[questionId];
-        const entry: AnswerEntry = {
-          selected,
-          correct: isCorrect,
-          attempts: (old?.attempts ?? 0) + 1,
-          updatedAt: now,
-        };
+        const entry = buildNextAnswerEntry(old, selected, correctOption, now, today);
         const prevDaily = prev.dailyActivity ?? {};
         const nextDaily = old
           ? prevDaily
@@ -282,6 +356,75 @@ export function useProgress() {
     },
     []
   );
+
+  const recordExamAnswers = useCallback(
+    (entries: Array<{ qId: string; selected: OptionKey; correct: OptionKey; skillId?: string }>) => {
+      if (!entries.length) return;
+      const now = new Date().toISOString();
+      const today = todayLocalIso();
+      setState((prev) => {
+        const nextAnswers = { ...prev.answers };
+        const nextSkillStatus = { ...(prev.skillStatus ?? {}) };
+        let newCount = 0;
+
+        for (const item of entries) {
+          const old = nextAnswers[item.qId];
+          if (!old) newCount += 1;
+          nextAnswers[item.qId] = buildNextAnswerEntry(old, item.selected, item.correct, now, today);
+          if (item.skillId && (!nextSkillStatus[item.skillId] || nextSkillStatus[item.skillId] === 'not_started')) {
+            nextSkillStatus[item.skillId] = 'in_progress';
+          }
+        }
+
+        const prevDaily = prev.dailyActivity ?? {};
+        const nextDaily =
+          newCount > 0
+            ? { ...prevDaily, [today]: (prevDaily[today] ?? 0) + newCount }
+            : prevDaily;
+
+        return {
+          ...prev,
+          answers: nextAnswers,
+          dailyActivity: nextDaily,
+          skillStatus: nextSkillStatus,
+        };
+      });
+    },
+    []
+  );
+
+  const setMistakeReason = useCallback((questionId: string, reason: MistakeReason | undefined) => {
+    setState((prev) => {
+      const old = prev.answers[questionId];
+      if (!old) return prev;
+      const nextEntry: AnswerEntry = { ...old };
+      if (!reason || old.mistakeReason === reason) {
+        delete nextEntry.mistakeReason;
+      } else {
+        nextEntry.mistakeReason = reason;
+      }
+      return {
+        ...prev,
+        answers: { ...prev.answers, [questionId]: nextEntry },
+      };
+    });
+  }, []);
+
+  const toggleSuggestedProblem = useCallback((key: string) => {
+    if (!key) return;
+    setState((prev) => {
+      const next = { ...(prev.suggestedProblemsDone ?? {}) };
+      if (next[key]) {
+        delete next[key];
+      } else {
+        next[key] = true;
+      }
+      return {
+        ...prev,
+        suggestedProblemsDone: next,
+      };
+    });
+  }, []);
 
   const clearAnswer = useCallback((questionId: string) => {
     setState((prev) => {
@@ -552,7 +695,7 @@ export function useProgress() {
           return {
             version: 1,
             theme: parsed.theme === 'dark' ? 'dark' : 'light',
-            answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+            answers: sanitizeAnswers(parsed.answers),
             bookmarks: parsed.bookmarks && typeof parsed.bookmarks === 'object' ? parsed.bookmarks : {},
             examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
             lastQuestionId: typeof parsed.lastQuestionId === 'string' ? parsed.lastQuestionId : null,
@@ -577,6 +720,7 @@ export function useProgress() {
               parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
             dailyActivity:
               parsed.dailyActivity && typeof parsed.dailyActivity === 'object' ? parsed.dailyActivity : {},
+            suggestedProblemsDone: sanitizeSuggestedProblemsDone(parsed.suggestedProblemsDone),
             lessonProgress: sanitizeLessonProgress(parsed.lessonProgress),
             studyPlan: sanitizeStudyPlan(parsed.studyPlan),
           };
@@ -590,13 +734,17 @@ export function useProgress() {
             typeof parsed.recentFinalsCount === 'number' && parsed.recentFinalsCount >= 1
               ? Math.min(30, Math.round(parsed.recentFinalsCount))
               : prev.recentFinalsCount ?? 8,
-          answers: { ...prev.answers, ...(parsed.answers || {}) },
+          answers: { ...prev.answers, ...sanitizeAnswers(parsed.answers) },
           bookmarks: { ...prev.bookmarks, ...(parsed.bookmarks || {}) },
           foundationRead: { ...(prev.foundationRead || {}), ...(parsed.foundationRead || {}) },
           skillStatus: { ...(prev.skillStatus || {}), ...(parsed.skillStatus || {}) },
           skillNotes: { ...(prev.skillNotes || {}), ...(parsed.skillNotes || {}) },
           questionNotes: { ...(prev.questionNotes || {}), ...(parsed.questionNotes || {}) },
           dailyActivity: { ...(prev.dailyActivity || {}), ...(parsed.dailyActivity || {}) },
+          suggestedProblemsDone: {
+            ...(prev.suggestedProblemsDone || {}),
+            ...sanitizeSuggestedProblemsDone(parsed.suggestedProblemsDone),
+          },
           lessonProgress: incomingLp
             ? {
                 completedSteps: { ...prevLp.completedSteps, ...incomingLp.completedSteps },
@@ -630,6 +778,9 @@ export function useProgress() {
     setRecentFinalsCount,
     dismissOnboarding,
     recordAnswer,
+    recordExamAnswers,
+    setMistakeReason,
+    toggleSuggestedProblem,
     clearAnswer,
     setLastQuestionId,
     setDashboardTarget,

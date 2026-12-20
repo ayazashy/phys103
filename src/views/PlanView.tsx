@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Calendar, Check, ChevronDown, Plus, RefreshCw, SkipForward, StickyNote, Trash2 } from 'lucide-react';
-import type { AutoStudyPlan, LearnerGoalTarget, PhysDataset, ProgressState, SkillStudyStatus } from '../types';
+import type { AutoStudyPlan, LearnerGoalTarget, MistakeReason, PhysDataset, ProgressState, SkillStudyStatus } from '../types';
 import { generateDailySkillPlan, getTodayPlanDay, shiftUnfinishedDays, todayLocalIso } from '../utils/planGenerator';
 import type { OpenPracticeOptions } from './RoadmapView';
 
@@ -142,6 +142,23 @@ export const PlanView: React.FC<PlanViewProps> = ({
       .map(([qid, text]) => ({ qid, text, q: questionMap[qid] }))
       .filter((x) => Boolean(x.q));
   }, [progress.questionNotes, questionMap]);
+
+  const mistakeCounts = useMemo(() => {
+    const counts: Record<MistakeReason, number> = {
+      formula: 0,
+      units: 0,
+      sign: 0,
+      reading: 0,
+    };
+    let total = 0;
+    for (const ans of Object.values(progress.answers)) {
+      if (!ans.correct && ans.mistakeReason && ans.mistakeReason in counts) {
+        counts[ans.mistakeReason] += 1;
+        total += 1;
+      }
+    }
+    return { counts, total };
+  }, [progress.answers]);
 
   const filteredMasterSkills = useMemo(() => {
     const base = dataset.skills.filter((s) => {
@@ -554,6 +571,40 @@ export const PlanView: React.FC<PlanViewProps> = ({
       {/* Sub-tab 3: Custom Lists + Unified Notes */}
       {subTab === 'notes' && (
         <div className="space-y-4">
+          {mistakeCounts.total > 0 && (
+            <section
+              data-mistake-diagnosis="true"
+              className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 space-y-2.5 text-xs"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-extrabold text-slate-900 dark:text-slate-100">تشخيص الأخطاء</h2>
+                <span dir="ltr" className="font-mono font-bold text-slate-500 tabular-nums">
+                  {mistakeCounts.total}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {(
+                  [
+                    ['formula', 'قانون'],
+                    ['units', 'وحدات'],
+                    ['sign', 'إشارة/زاوية'],
+                    ['reading', 'قراءة'],
+                  ] as const
+                ).map(([key, lbl]) => (
+                  <div
+                    key={key}
+                    className="px-3 py-2 rounded border border-slate-200 dark:border-slate-800 bg-[#FAFAF9] dark:bg-[#0B0F14] flex items-center justify-between gap-2"
+                  >
+                    <span className="font-bold text-slate-700 dark:text-slate-300">{lbl}</span>
+                    <span dir="ltr" className="font-mono font-extrabold text-rose-700 dark:text-rose-400 tabular-nums">
+                      {mistakeCounts.counts[key]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Custom Revision List Creator */}
           <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 space-y-3 text-xs">
             <h2 className="font-extrabold text-slate-900 dark:text-slate-100">قائمة مراجعة مخصصة</h2>

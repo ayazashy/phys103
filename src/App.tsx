@@ -47,6 +47,9 @@ export default function App() {
     saveProfile,
     dismissOnboarding,
     recordAnswer,
+    recordExamAnswers,
+    setMistakeReason,
+    toggleSuggestedProblem,
     clearAnswer,
     setLastQuestionId,
     setDashboardTarget,
@@ -183,6 +186,7 @@ export default function App() {
             onResumeLast={() => openPracticeWith({})}
             onOpenWrongQueue={() => openPracticeWith({ status: 'wrong' })}
             onOpenBookmarkedQueue={() => openPracticeWith({ status: 'bookmarked' })}
+            onOpenDueReview={(dueIds) => openPracticeWith({ focusIds: dueIds })}
           />
         ) : activeTab === 'learn' ? (
           <LearnView
@@ -198,6 +202,7 @@ export default function App() {
             onSetLessonCursor={setLessonCursor}
             onRecordQuestionAnswer={recordAnswer}
             onClearQuestionAnswer={clearAnswer}
+            onToggleSuggestedProblem={toggleSuggestedProblem}
             onOpenChapterPractice={(chapterId) => openPracticeWith({ chapterId })}
           />
         ) : activeTab === 'plan' ? (
@@ -223,6 +228,7 @@ export default function App() {
             filters={practiceFilters}
             onFiltersChange={setPracticeFilters}
             onRecordAnswer={recordAnswer}
+            onSetMistakeReason={setMistakeReason}
             onClearAnswer={clearAnswer}
             onSetLastVisited={setLastQuestionId}
             onToggleBookmark={toggleBookmark}
@@ -230,13 +236,18 @@ export default function App() {
             onSetSkillStatus={setSkillStatus}
             onSetSkillNote={setSkillNote}
             onSetQuestionNote={setQuestionNote}
+            onOpenLesson={handleOpenLesson}
             onOpenSettings={() => setGoalModalOpen(true)}
           />
         ) : activeTab === 'exams' ? (
           <ExamsView
             dataset={dataset}
+            lessonsDataset={lessonsDataset}
+            answers={progress.answers}
             examHistory={progress.examHistory}
             onRecordAttempt={recordExamAttempt}
+            onRecordExamAnswers={recordExamAnswers}
+            onRecordQuickCheck={recordQuickCheckAnswer}
             onReviewQuestions={(ids) => openPracticeWith({ focusIds: ids })}
           />
         ) : (

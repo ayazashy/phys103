@@ -19,8 +19,18 @@
         "إذا عاد الجسم إلى نقطة البداية فإن إزاحته تساوي صفراً، حتى لو قطع مسافة كبيرة."
       ],
       "terms": [
-        { "symbol": "x_i,\\ x_f", "ar": "الموقع الابتدائي والنهائي", "en": "Initial & final position", "unit": "m" },
-        { "symbol": "\\Delta x", "ar": "الإزاحة", "en": "Displacement", "unit": "m" }
+        {
+          "symbol": "x_i,\\ x_f",
+          "ar": "الموقع الابتدائي والنهائي",
+          "en": "Initial & final position",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\Delta x",
+          "ar": "الإزاحة",
+          "en": "Displacement",
+          "unit": "m"
+        }
       ],
       "formula": "\\Delta x = x_f - x_i",
       "figure": "/figures/lessons/ch2/ch2_s1_fig2_1.webp",
@@ -33,7 +43,9 @@
         "answerAr": "الإزاحة $-83\\ \\text{m}$ والمسافة الكلية $127\\ \\text{m}$."
       },
       "quickChecks": [],
-      "linkedQuestionIds": ["mid1_43-1_q2"]
+      "linkedQuestionIds": [
+        "mid1_43-1_q2"
+      ]
     },
     {
       "id": "ch2_s2",
@@ -48,8 +60,18 @@
         "يتساوى مقدار السرعة المتجهة المتوسطة مع السرعة القياسية المتوسطة فقط إذا تحرك الجسم في اتجاه واحد دون عكس اتجاهه."
       ],
       "terms": [
-        { "symbol": "\\bar{v}_x", "ar": "السرعة المتجهة المتوسطة", "en": "Average velocity", "unit": "m/s" },
-        { "symbol": "v_{\\text{avg}}", "ar": "السرعة القياسية المتوسطة", "en": "Average speed", "unit": "m/s" }
+        {
+          "symbol": "\\bar{v}_x",
+          "ar": "السرعة المتجهة المتوسطة",
+          "en": "Average velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "v_{\\text{avg}}",
+          "ar": "السرعة القياسية المتوسطة",
+          "en": "Average speed",
+          "unit": "m/s"
+        }
       ],
       "formula": "\\bar{v}_x = \\frac{\\Delta x}{\\Delta t},\\qquad \\text{Average speed} = \\frac{d_{\\text{total}}}{\\Delta t}",
       "miniExample": {
@@ -68,16 +90,31 @@
           "inCoordinatorSlides": true,
           "stem": "Under which of the following conditions is the magnitude of the average velocity of a particle moving in one dimension smaller than the average speed over some time interval?",
           "options": [
-            { "key": "A", "text": "A particle moves in the $+x$ direction without reversing." },
-            { "key": "B", "text": "A particle moves in the $-x$ direction without reversing." },
-            { "key": "C", "text": "A particle moves in the $+x$ direction and then reverses the direction of its motion." },
-            { "key": "D", "text": "There are no conditions for which this is true." }
+            {
+              "key": "A",
+              "text": "A particle moves in the $+x$ direction without reversing."
+            },
+            {
+              "key": "B",
+              "text": "A particle moves in the $-x$ direction without reversing."
+            },
+            {
+              "key": "C",
+              "text": "A particle moves in the $+x$ direction and then reverses the direction of its motion."
+            },
+            {
+              "key": "D",
+              "text": "There are no conditions for which this is true."
+            }
           ],
           "correctOption": "C",
           "explanationAr": "عندما يعكس الجسيم اتجاه حركته تصبح إزاحته أصغر من المسافة الكلية المقطوعة، وبالتالي يكون مقدار السرعة المتجهة المتوسطة أصغر من السرعة القياسية المتوسطة. أما بدون عكس الاتجاه فيتساويان."
         }
       ],
-      "linkedQuestionIds": ["mid1_46-1_q5", "mid1_46-1_q2"]
+      "linkedQuestionIds": [
+        "mid1_46-1_q5",
+        "mid1_46-1_q2"
+      ]
     },
     {
       "id": "ch2_s3",
@@ -92,8 +129,18 @@
         "عندما يبلغ المنحنى قمة أو قاعاً يكون ميل المماس صفراً أي أن الجسيم يتوقف لحظياً ($v_x = 0$)."
       ],
       "terms": [
-        { "symbol": "v_x(t)", "ar": "السرعة اللحظية", "en": "Instantaneous velocity", "unit": "m/s" },
-        { "symbol": "\\frac{dx}{dt}", "ar": "المشتقة الأولى للموقع", "en": "First derivative of x", "unit": "m/s" }
+        {
+          "symbol": "v_x(t)",
+          "ar": "السرعة اللحظية",
+          "en": "Instantaneous velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "\\frac{dx}{dt}",
+          "ar": "المشتقة الأولى للموقع",
+          "en": "First derivative of x",
+          "unit": "m/s"
+        }
       ],
       "formula": "v_x = \\lim_{\\Delta t \\to 0} \\frac{\\Delta x}{\\Delta t} = \\frac{dx}{dt}",
       "miniExample": {
@@ -105,7 +152,10 @@
         "answerAr": "$v_x = +6\\ \\text{m/s}$."
       },
       "quickChecks": [],
-      "linkedQuestionIds": ["mid1_45-2_q4", "mid1_44-3_q4"]
+      "linkedQuestionIds": [
+        "mid1_45-2_q4",
+        "mid1_44-3_q4"
+      ]
     },
     {
       "id": "ch2_s4",
@@ -121,8 +171,18 @@
         "التسارع السالب لا يعني دائماً التباطؤ! جسم يتحرك نحو $-x$ بتسارع سالب تزداد سرعته المقدارية."
       ],
       "terms": [
-        { "symbol": "\\bar{a}_x", "ar": "التسارع المتوسط", "en": "Average acceleration", "unit": "m/s^2" },
-        { "symbol": "a_x(t)", "ar": "التسارع اللحظي", "en": "Instantaneous acceleration", "unit": "m/s^2" }
+        {
+          "symbol": "\\bar{a}_x",
+          "ar": "التسارع المتوسط",
+          "en": "Average acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "symbol": "a_x(t)",
+          "ar": "التسارع اللحظي",
+          "en": "Instantaneous acceleration",
+          "unit": "m/s^2"
+        }
       ],
       "formula": "a_x = \\frac{dv_x}{dt} = \\frac{d^2x}{dt^2}",
       "miniExample": {
@@ -141,9 +201,18 @@
           "inCoordinatorSlides": true,
           "stem": "If a car is traveling eastward and slowing down, what is the direction of the force on the car that causes it to slow down?",
           "options": [
-            { "key": "A", "text": "eastward" },
-            { "key": "B", "text": "westward" },
-            { "key": "C", "text": "neither of these" }
+            {
+              "key": "A",
+              "text": "eastward"
+            },
+            {
+              "key": "B",
+              "text": "westward"
+            },
+            {
+              "key": "C",
+              "text": "neither of these"
+            }
           ],
           "correctOption": "B",
           "explanationAr": "غرباً (westward). لأن السيارة تتباطأ أثناء تحركها شرقاً، يجب أن تكون القوة (وبالتالي التسارع) في الاتجاه المعاكس للسرعة، أي نحو الغرب."
@@ -154,15 +223,27 @@
           "inCoordinatorSlides": false,
           "stem": "Which of the following is true?",
           "options": [
-            { "key": "A", "text": "If a car is traveling eastward, its acceleration is eastward." },
-            { "key": "B", "text": "If a car is slowing down, its acceleration must be negative." },
-            { "key": "C", "text": "A particle with constant acceleration can never stop and stay stopped." }
+            {
+              "key": "A",
+              "text": "If a car is traveling eastward, its acceleration is eastward."
+            },
+            {
+              "key": "B",
+              "text": "If a car is slowing down, its acceleration must be negative."
+            },
+            {
+              "key": "C",
+              "text": "A particle with constant acceleration can never stop and stay stopped."
+            }
           ],
           "correctOption": "C",
           "explanationAr": "إذا توقف جسيم ذو تسارع ثابت (غير صفري) وبقي تسارعه ثابتاً، فلابد أن يعكس حركته فوراً؛ وإلا لتغيّر تسارعه إلى الصفر. الخيار (a) خطأ لأن اتجاه التسارع قد يعاكس السرعة، والخيار (b) خطأ لأن سيارة تسير نحو $-x$ وتتباطأ لها تسارع موجب."
         }
       ],
-      "linkedQuestionIds": ["mid1_47-1_q2", "mid1_45-2_q3"]
+      "linkedQuestionIds": [
+        "mid1_47-1_q2",
+        "mid1_45-2_q3"
+      ]
     },
     {
       "id": "ch2_s5",
@@ -177,8 +258,18 @@
         "خط مستقيم مائل على $x\\text{-}t$ يعني سرعة ثابتة وتسارعاً صفراً؛ وخط مستقيم مائل على $v_x\\text{-}t$ يعني تسارعاً ثابتاً."
       ],
       "terms": [
-        { "symbol": "\\text{slope}_{x-t}", "ar": "ميل منحنى الموقع–الزمن", "en": "Slope of x-t graph", "unit": "m/s" },
-        { "symbol": "\\text{slope}_{v-t}", "ar": "ميل منحنى السرعة–الزمن", "en": "Slope of v-t graph", "unit": "m/s^2" }
+        {
+          "symbol": "\\text{slope}_{x-t}",
+          "ar": "ميل منحنى الموقع–الزمن",
+          "en": "Slope of x-t graph",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "\\text{slope}_{v-t}",
+          "ar": "ميل منحنى السرعة–الزمن",
+          "en": "Slope of v-t graph",
+          "unit": "m/s^2"
+        }
       ],
       "formula": "v_x = \\text{slope}(x\\text{-}t),\\qquad a_x = \\text{slope}(v_x\\text{-}t)",
       "figure": "/figures/lessons/ch2/ch2_s5_fig2_7.webp",
@@ -198,14 +289,23 @@
           "stem": "Make a velocity–time graph for the car in Figure 2.1a. The speed limit posted on the road sign is $30\\text{ km/h}$. True or false? The car exceeds the speed limit at some time within the interval.",
           "figure": "/figures/lessons/ch2/qq_2_3.webp",
           "options": [
-            { "key": "A", "text": "True" },
-            { "key": "B", "text": "False" }
+            {
+              "key": "A",
+              "text": "True"
+            },
+            {
+              "key": "B",
+              "text": "False"
+            }
           ],
           "correctOption": "B",
           "explanationAr": "خطأ (False). من ميل منحنى $x\\text{-}t$ في الشكل 2.1b تبلغ أقصى سرعة للسيارة حوالي $5.0\\ \\text{m/s}$ أي $5.0 \\times 3.6 = 18\\ \\text{km/h}$، وهي أقل من حد السرعة $30\\ \\text{km/h}$."
         }
       ],
-      "linkedQuestionIds": ["mid1_47-2-mid1_q2"]
+      "linkedQuestionIds": [
+        "mid1_47-2-mid1_q2"
+      ],
+      "miniLab": "kinematics"
     },
     {
       "id": "ch2_s6",
@@ -220,9 +320,24 @@
         "إذا كان $a_x = 0$ تتحول المعادلات إلى حركة منتظمة بسرعة ثابتة: $x_f = x_i + v_x t$."
       ],
       "terms": [
-        { "symbol": "v_{xi},\\ v_{xf}", "ar": "السرعة الابتدائية والنهائية", "en": "Initial & final velocity", "unit": "m/s" },
-        { "symbol": "a_x", "ar": "تسارع ثابت", "en": "Constant acceleration", "unit": "m/s^2" },
-        { "symbol": "t", "ar": "الزمن", "en": "Time", "unit": "s" }
+        {
+          "symbol": "v_{xi},\\ v_{xf}",
+          "ar": "السرعة الابتدائية والنهائية",
+          "en": "Initial & final velocity",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "a_x",
+          "ar": "تسارع ثابت",
+          "en": "Constant acceleration",
+          "unit": "m/s^2"
+        },
+        {
+          "symbol": "t",
+          "ar": "الزمن",
+          "en": "Time",
+          "unit": "s"
+        }
       ],
       "formula": "v_{xf} = v_{xi} + a_x t,\\qquad x_f - x_i = v_{xi} t + \\frac{1}{2}a_x t^2",
       "miniExample": {
@@ -242,16 +357,31 @@
           "stem": "In Figure 2.11, match each $v_x\\text{-}t$ graph on the left with the $a_x\\text{-}t$ graph on the right that best describes the motion.",
           "figure": "/figures/lessons/ch2/qq_2_5.webp",
           "options": [
-            { "key": "A", "text": "(a)–(d), (b)–(e), (c)–(f)" },
-            { "key": "B", "text": "(a)–(e), (b)–(d), (c)–(f)" },
-            { "key": "C", "text": "(a)–(e), (b)–(f), (c)–(d)" },
-            { "key": "D", "text": "(a)–(f), (b)–(d), (c)–(e)" }
+            {
+              "key": "A",
+              "text": "(a)–(d), (b)–(e), (c)–(f)"
+            },
+            {
+              "key": "B",
+              "text": "(a)–(e), (b)–(d), (c)–(f)"
+            },
+            {
+              "key": "C",
+              "text": "(a)–(e), (b)–(f), (c)–(d)"
+            },
+            {
+              "key": "D",
+              "text": "(a)–(f), (b)–(d), (c)–(e)"
+            }
           ],
           "correctOption": "B",
           "explanationAr": "المنحنى (a) ميله ثابت أي تسارع ثابت فيطابق (e). المنحنى (b) ميله يزداد باستمرار أي تسارع متزايد فيطابق (d). المنحنى (c) ميله ثابت ثم يصبح صفراً (سرعة ثابتة) فيطابق (f)."
         }
       ],
-      "linkedQuestionIds": ["mid1_47-1_q3", "mid1_45-1_q2"]
+      "linkedQuestionIds": [
+        "mid1_47-1_q3",
+        "mid1_45-1_q2"
+      ]
     },
     {
       "id": "ch2_s7",
@@ -266,8 +396,18 @@
         "في مسائل الكبح (التباطؤ)، ضع إشارة التسارع سالبة عكس اتجاه الحركة، وحوّل $\\text{km/h}$ إلى $\\text{m/s}$ قبل التعويض."
       ],
       "terms": [
-        { "symbol": "v_{xf}^2", "ar": "مربع السرعة النهائية", "en": "Final speed squared", "unit": "m^2/s^2" },
-        { "symbol": "\\Delta x", "ar": "إزاحة التوقف", "en": "Stopping displacement", "unit": "m" }
+        {
+          "symbol": "v_{xf}^2",
+          "ar": "مربع السرعة النهائية",
+          "en": "Final speed squared",
+          "unit": "m^2/s^2"
+        },
+        {
+          "symbol": "\\Delta x",
+          "ar": "إزاحة التوقف",
+          "en": "Stopping displacement",
+          "unit": "m"
+        }
       ],
       "formula": "v_{xf}^2 = v_{xi}^2 + 2 a_x (x_f - x_i)",
       "miniExample": {
@@ -279,7 +419,10 @@
         "answerAr": "$v_{xf} = 10\\ \\text{m/s}$."
       },
       "quickChecks": [],
-      "linkedQuestionIds": ["mid1_46-2_q4", "mid1_46-1_q4"]
+      "linkedQuestionIds": [
+        "mid1_46-2_q4",
+        "mid1_46-1_q4"
+      ]
     },
     {
       "id": "ch2_s8",
@@ -294,8 +437,18 @@
         "حل المعادلة التربيعية الناتجة واختر الجذر الموجب الفيزيائي ($t > 0$)."
       ],
       "terms": [
-        { "symbol": "x_1(t)", "ar": "موقع الجسم الأول", "en": "Position of object 1", "unit": "m" },
-        { "symbol": "x_2(t)", "ar": "موقع الجسم الثاني", "en": "Position of object 2", "unit": "m" }
+        {
+          "symbol": "x_1(t)",
+          "ar": "موقع الجسم الأول",
+          "en": "Position of object 1",
+          "unit": "m"
+        },
+        {
+          "symbol": "x_2(t)",
+          "ar": "موقع الجسم الثاني",
+          "en": "Position of object 2",
+          "unit": "m"
+        }
       ],
       "formula": "x_1(t) = x_2(t) \\implies x_{1i} + v_{1i}t + \\frac{1}{2}a_1 t^2 = x_{2i} + v_{2i}t + \\frac{1}{2}a_2 t^2",
       "miniExample": {
@@ -308,26 +461,140 @@
         "answerAr": "بعد $31.0\\ \\text{s}$ من انطلاق الدورية."
       },
       "quickChecks": [],
-      "linkedQuestionIds": ["mid1_47-2-mid1_q3", "mid1_45-2_q5"]
+      "linkedQuestionIds": [
+        "mid1_47-2-mid1_q3",
+        "mid1_45-2_q5"
+      ]
     },
     {
-      "id": "ch2_s9",
+      "id": "ch2_s9a",
       "order": 9,
       "section": "2.6",
       "skillId": "S2.4",
       "titleAr": "مفاهيم السقوط الحر والقذف الرأسي",
-      "titleEn": "Free Fall Concepts & Vertical Throw",
+      "titleEn": "Free Fall Acceleration and Speed",
       "pointsAr": [
         "السقوط الحر هو حركة الجسم تحت تأثير الجاذبية فقط (مع إهمال مقاومة الهواء) سواء أُسقط أو قُذف لأعلى أو لأسفل.",
-        "التسارع الرأسي ثابت دائماً نحو الأسفل: $a_y = -g = -9.80\\ \\text{m/s}^2$ (وغالباً $10\\ \\text{m/s}^2$ في التقدير السريع).",
-        "عند أقصى ارتفاع تنعدم السرعة لحظياً ($v_y = 0$) لكن التسارع لا يزال $a_y = -g$ وليس صفراً!",
-        "تتماثل الحركة صعوداً وهبوطاً: عند العودة إلى نفس مستوى الإطلاق تكون السرعة مساوية مقداراً ومعاكسة اتجاهاً ($v_y = -v_{yi}$)."
+        "التسارع الرأسي ثابت دائماً نحو الأسفل: $a_y = -g = -9.80\\ \\text{m/s}^2$ طوال زمن التحليق.",
+        "أثناء الصعود تكون $v_y > 0$ و$a_y < 0$ فتتناقص السرعة المقدارية؛ وأثناء الهبوط تكون $v_y < 0$ و$a_y < 0$ فتزداد."
       ],
       "terms": [
-        { "symbol": "g", "ar": "مقدار تسارع الجاذبية", "en": "Magnitude of gravity accel.", "unit": "9.80 m/s^2" },
-        { "symbol": "a_y", "ar": "تسارع السقوط الحر", "en": "Free-fall acceleration", "unit": "m/s^2" }
+        {
+          "symbol": "g",
+          "ar": "مقدار تسارع الجاذبية",
+          "en": "Magnitude of gravity accel.",
+          "unit": "9.80 m/s^2"
+        },
+        {
+          "symbol": "a_y",
+          "ar": "تسارع السقوط الحر",
+          "en": "Free-fall acceleration",
+          "unit": "m/s^2"
+        }
       ],
-      "formula": "a_y = -g = -9.80\\ \\text{m/s}^2,\\qquad t_{\\text{top}} = \\frac{v_{yi}}{g},\\qquad h_{\\max} = \\frac{v_{yi}^2}{2g}",
+      "formula": "a_y = -g = -9.80\\ \\text{m/s}^2",
+      "miniExample": {
+        "problemAr": "قُذفت كرة رأسياً لأعلى بسرعة $15.0\\ \\text{m/s}$. ما سرعتها وتسارعها بعد $t = 1.0\\ \\text{s}$ وبعد $t = 2.0\\ \\text{s}$؟",
+        "stepsAr": [
+          "عند $t = 1.0\\ \\text{s}$: $v_y = 15.0 - 9.80(1.0) = +5.2\\ \\text{m/s}$ (تصعد وتتباطأ)، والتسارع $a_y = -9.80\\ \\text{m/s}^2$.",
+          "عند $t = 2.0\\ \\text{s}$: $v_y = 15.0 - 9.80(2.0) = -4.6\\ \\text{m/s}$ (تهبط وتتسارع مقداراً)، والتسارع يبقى $a_y = -9.80\\ \\text{m/s}^2$."
+        ],
+        "answerAr": "$v_y = +5.2\\ \\text{m/s}$ ثم $-4.6\\ \\text{m/s}$، بينما $a_y = -9.80\\ \\text{m/s}^2$ ثابت دائماً."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_2_6",
+          "label": "Quick Quiz 2.6",
+          "inCoordinatorSlides": true,
+          "stem": "A ball is thrown upward. While the ball is in free fall, does its acceleration:",
+          "options": [
+            {
+              "key": "A",
+              "text": "increase"
+            },
+            {
+              "key": "B",
+              "text": "decrease"
+            },
+            {
+              "key": "C",
+              "text": "increase and then decrease"
+            },
+            {
+              "key": "D",
+              "text": "decrease and then increase"
+            },
+            {
+              "key": "E",
+              "text": "remain constant"
+            }
+          ],
+          "correctOption": "E",
+          "explanationAr": "يبقى ثابتاً (remain constant). طوال فترة السقوط الحر يكون تسارع الكرة هو تسارع الجاذبية الأرضية الثابت نحو الأسفل ($a_y = -g$)."
+        },
+        {
+          "id": "qq_2_7",
+          "label": "Quick Quiz 2.7",
+          "inCoordinatorSlides": true,
+          "stem": "After a ball is thrown upward and is in the air, its speed:",
+          "options": [
+            {
+              "key": "A",
+              "text": "increases"
+            },
+            {
+              "key": "B",
+              "text": "decreases"
+            },
+            {
+              "key": "C",
+              "text": "increases and then decreases"
+            },
+            {
+              "key": "D",
+              "text": "decreases and then increases"
+            },
+            {
+              "key": "E",
+              "text": "remains the same"
+            }
+          ],
+          "correctOption": "D",
+          "explanationAr": "تتناقص ثم تزداد (decreases and then increases). أثناء الصعود تتباطأ الكرة حتى تصبح سرعتها صفراً عند القمة، وبعد ذلك تبدأ بالسقوط لأسفل فتزداد سرعتها المقدارية."
+        }
+      ],
+      "linkedQuestionIds": [
+        "mid1_47-1_q4",
+        "final_43-2_q5"
+      ]
+    },
+    {
+      "id": "ch2_s9b",
+      "order": 10,
+      "section": "2.6",
+      "skillId": "S2.4",
+      "titleAr": "أقصى ارتفاع وتماثل القذف الرأسي",
+      "titleEn": "Turning Point and Vertical Symmetry",
+      "pointsAr": [
+        "عند أقصى ارتفاع تنعدم السرعة لحظياً ($v_y = 0$) لكن التسارع لا يزال $a_y = -g$ وليس صفراً أبداً!",
+        "تتماثل الحركة صعوداً وهبوطاً: زمن الصعود يساوي زمن الهبوط إلى نفس المستوى ($t_{\\text{total}} = 2t_{\\text{top}}$).",
+        "عند العودة إلى نفس مستوى الإطلاق تكون السرعة مساوية مقداراً ومعاكسة اتجاهاً ($v_y = -v_{yi}$)."
+      ],
+      "terms": [
+        {
+          "symbol": "t_{\\text{top}}",
+          "ar": "زمن الوصول لأقصى ارتفاع",
+          "en": "Time to peak",
+          "unit": "s"
+        },
+        {
+          "symbol": "h_{\\max}",
+          "ar": "أقصى ارتفاع",
+          "en": "Maximum height",
+          "unit": "m"
+        }
+      ],
+      "formula": "t_{\\text{top}} = \\frac{v_{yi}}{g},\\qquad h_{\\max} = \\frac{v_{yi}^2}{2g}",
       "figure": "/figures/lessons/ch2/ch2_s9_fig2_14.webp",
       "miniExample": {
         "problemAr": "قُذف حجر رأسياً لأعلى بسرعة $20.0\\ \\text{m/s}$. ما زمن الوصول لأقصى ارتفاع وما مقدار أقصى ارتفاع؟",
@@ -339,56 +606,41 @@
       },
       "quickChecks": [
         {
-          "id": "qq_2_6",
-          "label": "Quick Quiz 2.6",
-          "inCoordinatorSlides": true,
-          "stem": "A ball is thrown upward. While the ball is in free fall, does its acceleration:",
-          "options": [
-            { "key": "A", "text": "increase" },
-            { "key": "B", "text": "decrease" },
-            { "key": "C", "text": "increase and then decrease" },
-            { "key": "D", "text": "decrease and then increase" },
-            { "key": "E", "text": "remain constant" }
-          ],
-          "correctOption": "E",
-          "explanationAr": "يبقى ثابتاً (remain constant). طوال فترة السقوط الحر يكون تسارع الكرة هو تسارع الجاذبية الأرضية الثابت نحو الأسفل ($a_y = -g$)."
-        },
-        {
-          "id": "qq_2_7",
-          "label": "Quick Quiz 2.7",
-          "inCoordinatorSlides": true,
-          "stem": "After a ball is thrown upward and is in the air, its speed:",
-          "options": [
-            { "key": "A", "text": "increases" },
-            { "key": "B", "text": "decreases" },
-            { "key": "C", "text": "increases and then decreases" },
-            { "key": "D", "text": "decreases and then increases" },
-            { "key": "E", "text": "remains the same" }
-          ],
-          "correctOption": "D",
-          "explanationAr": "تتناقص ثم تزداد (decreases and then increases). أثناء الصعود تتباطأ الكرة حتى تصبح سرعتها صفراً عند القمة، وبعد ذلك تبدأ بالسقوط لأسفل فتزداد سرعتها المقدارية."
-        },
-        {
           "id": "qq_2_8",
           "label": "Quick Quiz 2.8",
           "inCoordinatorSlides": true,
           "stem": "Which values represent the ball's vertical velocity and acceleration at points A, C, and E in Figure 2.13a?",
           "figure": "/figures/lessons/ch2/qq_2_8.webp",
           "options": [
-            { "key": "A", "text": "$v_y = 0,\\ a_y = -9.80\\text{ m/s}^2$" },
-            { "key": "B", "text": "$v_y = 0,\\ a_y = 9.80\\text{ m/s}^2$" },
-            { "key": "C", "text": "$v_y = 0,\\ a_y = 0$" },
-            { "key": "D", "text": "$v_y = -9.80\\text{ m/s},\\ a_y = 0$" }
+            {
+              "key": "A",
+              "text": "$v_y = 0,\\ a_y = -9.80\\text{ m/s}^2$"
+            },
+            {
+              "key": "B",
+              "text": "$v_y = 0,\\ a_y = 9.80\\text{ m/s}^2$"
+            },
+            {
+              "key": "C",
+              "text": "$v_y = 0,\\ a_y = 0$"
+            },
+            {
+              "key": "D",
+              "text": "$v_y = -9.80\\text{ m/s},\\ a_y = 0$"
+            }
           ],
           "correctOption": "A",
           "explanationAr": "عند النقاط العليا $A$ و $C$ و $E$ تكون الكرة ساكنة لحظياً ($v_y = 0$)، لكنها ما زالت في سقوط حر تحت تأثير الجاذبية الأرضية، لذا يظل تسارعها $a_y = -9.80\\ \\text{m/s}^2$."
         }
       ],
-      "linkedQuestionIds": ["mid1_47-1_q4", "mid1_46-2_q5"]
+      "linkedQuestionIds": [
+        "mid1_46-2_q5",
+        "final_43-1_q2"
+      ]
     },
     {
       "id": "ch2_s10",
-      "order": 10,
+      "order": 11,
       "section": "2.6",
       "skillId": "S2.4",
       "titleAr": "معادلات السقوط الحر والحسابات من ارتفاع",
@@ -399,8 +651,18 @@
         "جسم سقط من السكون من مصعد أو بالون صاعد يأخذ لحظة تركه نفس السرعة الابتدائية للمصعد أو البالون!"
       ],
       "terms": [
-        { "symbol": "y_f - y_i", "ar": "الإزاحة الرأسية", "en": "Vertical displacement", "unit": "m" },
-        { "symbol": "v_{yi}", "ar": "السرعة الرأسية الابتدائية", "en": "Initial vertical velocity", "unit": "m/s" }
+        {
+          "symbol": "y_f - y_i",
+          "ar": "الإزاحة الرأسية",
+          "en": "Vertical displacement",
+          "unit": "m"
+        },
+        {
+          "symbol": "v_{yi}",
+          "ar": "السرعة الرأسية الابتدائية",
+          "en": "Initial vertical velocity",
+          "unit": "m/s"
+        }
       ],
       "formula": "y_f = y_i + v_{yi} t - \\frac{1}{2}g t^2,\\qquad v_{yf}^2 = v_{yi}^2 - 2g(y_f - y_i)",
       "miniExample": {
@@ -412,7 +674,10 @@
         "answerAr": "$v_y = -29.0\\ \\text{m/s}$ و $y = -22.5\\ \\text{m}$ أسفل سطح المبنى."
       },
       "quickChecks": [],
-      "linkedQuestionIds": ["mid1_47-2-mid1_q4", "mid1_47-1_q7"]
+      "linkedQuestionIds": [
+        "mid1_47-2-mid1_q4",
+        "mid1_47-1_q7"
+      ]
     }
   ]
 }

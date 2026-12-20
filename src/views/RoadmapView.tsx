@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChevronDown, Minus, Plus } from 'lucide-react';
 import { todayLocalIso } from '../store/useProgress';
 import { getTodayPlanDay } from '../utils/planGenerator';
+import { computeReadiness } from '../utils/readiness';
 import type {
   DashboardTargetMode,
   LearnerGoalTarget,
@@ -33,6 +34,7 @@ interface RoadmapViewProps {
   onResumeLast: () => void;
   onOpenWrongQueue: () => void;
   onOpenBookmarkedQueue: () => void;
+  onOpenDueReview?: (dueIds: string[]) => void;
 }
 
 const TARGET_MODES: Array<{ id: DashboardTargetMode; label: string }> = [
@@ -93,6 +95,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   onResumeLast,
   onOpenWrongQueue,
   onOpenBookmarkedQueue,
+  onOpenDueReview,
 }) => {
   const targetMode: DashboardTargetMode = progress.dashboardTargetMode ?? 'all';
   const lastExamType: ScopeId = progress.dashboardLastExamType ?? 'final';
@@ -112,10 +115,29 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   const [expandedChapterId, setExpandedChapterId] = useState<string | null>(null);
 
   const profile = progress.profile;
-  const todaySolved = progress.dailyActivity?.[todayLocalIso()] ?? 0;
+  const todayIso = todayLocalIso();
+  const todaySolved = progress.dailyActivity?.[todayIso] ?? 0;
   const dailyGoal = profile?.dailyGoal ?? 15;
   const dailyPct = Math.min(100, Math.round((todaySolved / Math.max(1, dailyGoal)) * 100));
   const daysLeft = computeDaysLeft(profile?.examDate);
+
+  const readinessScope: ScopeId =
+    targetMode === 'mid1' || targetMode === 'mid2' || targetMode === 'final'
+      ? targetMode
+      : profile?.goalTarget === 'mid1' || profile?.goalTarget === 'mid2'
+        ? profile.goalTarget
+        : 'final';
+  const readiness = useMemo(
+    () => computeReadiness(dataset, progress.answers, readinessScope),
+    [dataset, progress.answers, readinessScope]
+  );
+
+  const dueReviewIds = useMemo(() => {
+    const validIds = new Set(dataset.questions.map((q) => q.id));
+    return Object.entries(progress.answers)
+      .filter(([qid, ans]) => validIds.has(qid) && Boolean(ans.nextReviewAt && ans.nextReviewAt <= todayIso))
+      .map(([qid]) => qid);
+  }, [dataset.questions, progress.answers, todayIso]);
   const foundationReadMap = progress.foundationRead ?? {};
   const skillStatusMap = progress.skillStatus ?? {};
   const finalExamsList = useMemo(
@@ -339,6 +361,28 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900 font-bold">
             الهدف: {GOAL_LABEL[profile?.goalTarget ?? 'final']}
           </span>
+          <span
+            data-readiness-pill="true"
+            dir="ltr"
+            className="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-mono font-bold tabular-nums"
+          >
+            الجاهزية: {readiness.estimatedScore}/{readiness.maxScore}
+          </span>
+          {onOpenDueReview && (
+            <button
+              type="button"
+              data-due-review-pill="true"
+              disabled={dueReviewIds.length === 0}
+              onClick={() => onOpenDueReview(dueReviewIds)}
+              className={`px-2 py-0.5 rounded border font-bold tabular-nums ${
+                dueReviewIds.length > 0
+                  ? 'border-amber-400 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/35 text-amber-900 dark:text-amber-300 cursor-pointer'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-400 cursor-default'
+              }`}
+            >
+              مراجعة اليوم ({dueReviewIds.length})
+            </button>
+          )}
           {daysLeft !== null && (
             <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold tabular-nums">
               {daysLeft > 0 ? `باقي ${daysLeft} يوم` : daysLeft === 0 ? 'اليوم الاختبار' : 'مضى الموعد'}

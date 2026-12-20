@@ -162,6 +162,7 @@ export interface QuestionOccurrence {
 
 export interface QuestionSolution {
   hintAr: string;
+  rootFormula?: string;
   formula?: string;
   stepsAr: string[];
   finalAr: string;
@@ -224,11 +225,16 @@ export interface PhysDataset {
   questions: QuestionItem[];
 }
 
+export type MistakeReason = 'formula' | 'units' | 'sign' | 'reading';
+
 export interface AnswerEntry {
   selected: OptionKey;
   correct: boolean;
   attempts: number;
   updatedAt: string;
+  mistakeReason?: MistakeReason;
+  nextReviewAt?: string;
+  intervalDays?: number;
 }
 
 export interface ExamAttemptRecord {
@@ -297,6 +303,18 @@ export interface QuickCheckItem {
   explanationAr: string;
 }
 
+export type MiniLabId = 'kinematics' | 'projectile' | 'incline' | 'collision';
+
+export interface ExamTrapItem {
+  titleAr: string;
+  detailAr: string;
+}
+
+export interface ChapterExamNight {
+  examTraps: ExamTrapItem[];
+  suggestedProblems: number[];
+}
+
 export interface LessonStep {
   id: string;
   order: number;
@@ -308,6 +326,7 @@ export interface LessonStep {
   terms: LessonTerm[];
   formula?: string;
   figure?: string;
+  miniLab?: MiniLabId;
   miniExample?: LessonMiniExample;
   quickChecks: QuickCheckItem[];
   linkedQuestionIds: string[];
@@ -330,6 +349,7 @@ export interface LessonsDataset {
     coordinatorQuickChecks: number;
   };
   chapters: ChapterLesson[];
+  examNight?: Record<string, ChapterExamNight>;
 }
 
 export interface QuickCheckAnswerEntry {
@@ -363,6 +383,7 @@ export interface ProgressState {
   skillNotes?: Record<string, string>;
   questionNotes?: Record<string, string>;
   dailyActivity?: Record<string, number>;
+  suggestedProblemsDone?: Record<string, boolean>;
   lessonProgress?: LessonProgressState;
   studyPlan?: {
     autoPlan: AutoStudyPlan | null;

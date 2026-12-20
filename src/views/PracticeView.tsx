@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Bookmark, ChevronLeft, ChevronRight, EyeOff, FileText, Lightbulb, RotateCcw, SlidersHorizontal, StickyNote } from 'lucide-react';
 import { FigureLightbox } from '../components/FigureLightbox';
+import { FormulaDrawer } from '../components/FormulaDrawer';
 import { FoundationPanel } from '../components/FoundationPanel';
 import { LatexBlock, MathText } from '../components/MathText';
 import type {
   ChapterInfo,
+  MistakeReason,
   OptionKey,
   PhysDataset,
   PracticeFilterState,
@@ -22,6 +24,7 @@ interface PracticeViewProps {
   filters: PracticeFilterState;
   onFiltersChange: (next: PracticeFilterState) => void;
   onRecordAnswer: (qId: string, selected: OptionKey, correct: OptionKey, skillId?: string) => void;
+  onSetMistakeReason?: (qId: string, reason: MistakeReason | undefined) => void;
   onClearAnswer: (qId: string) => void;
   onSetLastVisited: (qId: string) => void;
   onToggleBookmark: (qId: string) => void;
@@ -29,8 +32,16 @@ interface PracticeViewProps {
   onSetSkillStatus: (skillId: string, status: SkillStudyStatus) => void;
   onSetSkillNote: (skillId: string, note: string) => void;
   onSetQuestionNote: (qId: string, note: string) => void;
+  onOpenLesson?: (chapterId: string, skillId?: string | null) => void;
   onOpenSettings: () => void;
 }
+
+const MISTAKE_REASONS: Array<{ id: MistakeReason; label: string }> = [
+  { id: 'formula', label: 'قانون' },
+  { id: 'units', label: 'وحدات' },
+  { id: 'sign', label: 'إشارة/زاوية' },
+  { id: 'reading', label: 'قراءة' },
+];
 
 const EXAM_TYPE_AR: Record<ScopeId, string> = {
   mid1: 'النصفي 1',
@@ -50,6 +61,7 @@ interface QuestionCardItemProps {
   isRecentExam: boolean;
   blindMode: boolean;
   onRecordAnswer: (qId: string, selected: OptionKey, correct: OptionKey, skillId?: string) => void;
+  onSetMistakeReason?: (qId: string, reason: MistakeReason | undefined) => void;
   onClearAnswer: (qId: string) => void;
   onToggleBookmark: (qId: string) => void;
   onSetQuestionNote: (qId: string, note: string) => void;
@@ -67,6 +79,7 @@ const QuestionCardItem: React.FC<QuestionCardItemProps> = ({
   isRecentExam,
   blindMode,
   onRecordAnswer,
+  onSetMistakeReason,
   onClearAnswer,
   onToggleBookmark,
   onSetQuestionNote,
@@ -209,6 +222,34 @@ const QuestionCardItem: React.FC<QuestionCardItemProps> = ({
         })}
       </div>
 
+      {/* Mistake Reason Selector on Wrong Answers */}
+      {answer && !answer.correct && onSetMistakeReason && (
+        <div
+          data-mistake-reason-bar={q.id}
+          className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]"
+        >
+          <span className="font-bold text-slate-500 dark:text-slate-400">سبب الخطأ:</span>
+          {MISTAKE_REASONS.map((r) => {
+            const active = answer.mistakeReason === r.id;
+            return (
+              <button
+                key={r.id}
+                type="button"
+                data-mistake-reason={r.id}
+                onClick={() => onSetMistakeReason(q.id, r.id)}
+                className={`px-2 py-0.5 rounded border font-bold cursor-pointer ${
+                  active
+                    ? 'border-red-600 bg-red-600 text-white'
+                    : 'border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-700 dark:text-slate-300 hover:border-red-400'
+                }`}
+              >
+                {r.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Action Strip: Hint / Written Solution / Retry / Note */}
       <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-2 text-xs">
         {sol && (
@@ -299,9 +340,20 @@ const QuestionCardItem: React.FC<QuestionCardItemProps> = ({
           data-solution-box={q.id}
           className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-blue-200 dark:border-blue-900/70 rounded p-3.5 text-xs sm:text-[13px] space-y-2.5"
         >
-          {sol.formula && (
-            <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2">
-              <LatexBlock tex={sol.formula} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
+          {(sol.rootFormula || sol.formula) && (
+            <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded px-3 py-2 space-y-2">
+              {sol.rootFormula && (
+                <div>
+                  <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">القانون الأصلي</div>
+                  <LatexBlock tex={sol.rootFormula} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
+                </div>
+              )}
+              {sol.formula && sol.formula !== sol.rootFormula && (
+                <div className={sol.rootFormula ? 'pt-2 border-t border-slate-200 dark:border-slate-800' : ''}>
+                  <div className="text-[10px] font-bold text-blue-700 dark:text-blue-400 mb-0.5">صيغة الحل</div>
+                  <LatexBlock tex={sol.formula} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100" />
+                </div>
+              )}
             </div>
           )}
 
@@ -346,6 +398,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   filters,
   onFiltersChange,
   onRecordAnswer,
+  onSetMistakeReason,
   onClearAnswer,
   onSetLastVisited,
   onToggleBookmark,
@@ -353,10 +406,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   onSetSkillStatus,
   onSetSkillNote,
   onSetQuestionNote,
+  onOpenLesson,
   onOpenSettings,
 }) => {
   const [index, setIndex] = useState(0);
   const [showFoundation, setShowFoundation] = useState<boolean>(Boolean(filters.openFoundation));
+  const [formulaDrawerOpen, setFormulaDrawerOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'list' | 'single'>(
     filters.skillId !== 'all' || filters.examId !== 'all' ? 'list' : 'single'
   );
@@ -416,6 +472,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   // Base scope before examType/recency quick pills (for live pill counts)
   const scopeBaseQuestions = useMemo(() => {
+    const qText = searchQuery.trim().toLowerCase();
     return dataset.questions.filter((q) => {
       if (filters.focusIds && filters.focusIds.length > 0 && !filters.focusIds.includes(q.id)) {
         return false;
@@ -428,10 +485,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       if (filters.status === 'unseen' && ans) return false;
       if (filters.status === 'wrong' && (!ans || ans.correct)) return false;
       if (filters.status === 'bookmarked' && !progress.bookmarks[q.id]) return false;
+      if (qText) {
+        const hit =
+          q.stem.toLowerCase().includes(qText) ||
+          q.term.toLowerCase().includes(qText) ||
+          q.examId.toLowerCase().includes(qText) ||
+          q.skillId.toLowerCase().includes(qText) ||
+          q.options.some((o) => o.text.toLowerCase().includes(qText));
+        if (!hit) return false;
+      }
       return true;
     });
   }, [
     dataset.questions,
+    searchQuery,
     filters.focusIds,
     filters.chapterId,
     filters.skillId,
@@ -705,6 +772,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <option value="bookmarked">المحفوظ</option>
           </select>
 
+          <input
+            type="search"
+            data-practice-search="true"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setIndex(0);
+            }}
+            placeholder="بحث في الأسئلة..."
+            aria-label="بحث في الأسئلة"
+            className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs text-slate-900 dark:text-slate-100 w-36 sm:w-44 focus:outline-none focus:border-blue-700"
+          />
+
           <span className="mr-auto text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
             {filteredQuestions.length} سؤال
           </span>
@@ -864,6 +944,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </button>
           )}
 
+          <button
+            type="button"
+            data-open-formula-drawer="true"
+            onClick={() => setFormulaDrawerOpen(true)}
+            className="px-2.5 py-1 rounded text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
+          >
+            القوانين
+          </button>
+
           {filters.focusIds && filters.focusIds.length > 0 && (
             <button
               type="button"
@@ -914,6 +1003,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           }}
           onSetSkillStatus={onSetSkillStatus}
           onSetSkillNote={onSetSkillNote}
+          onOpenLesson={onOpenLesson}
           onSelectSkill={(sid) => {
             const sk = skillMap[sid];
             onFiltersChange({
@@ -956,6 +1046,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               isRecentExam={isQuestionRecent(q)}
               blindMode={filters.blindMode}
               onRecordAnswer={onRecordAnswer}
+              onSetMistakeReason={onSetMistakeReason}
               onClearAnswer={onClearAnswer}
               onToggleBookmark={onToggleBookmark}
               onSetQuestionNote={onSetQuestionNote}
@@ -988,6 +1079,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               isRecentExam={isQuestionRecent(current)}
               blindMode={filters.blindMode}
               onRecordAnswer={onRecordAnswer}
+              onSetMistakeReason={onSetMistakeReason}
               onClearAnswer={onClearAnswer}
               onToggleBookmark={onToggleBookmark}
               onSetQuestionNote={onSetQuestionNote}
@@ -1022,6 +1114,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </div>
         )
       )}
+      <FormulaDrawer
+        open={formulaDrawerOpen}
+        dataset={dataset}
+        defaultChapterId={filters.chapterId !== 'all' ? filters.chapterId : current?.chapterId}
+        onClose={() => setFormulaDrawerOpen(false)}
+      />
     </div>
   );
 };

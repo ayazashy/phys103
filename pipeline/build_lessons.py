@@ -17,6 +17,7 @@ if str(PIPELINE_DIR) not in sys.path:
 from config import REPO_ROOT, atomic_write_json, load_json
 
 LESSONS_DIR = PIPELINE_DIR / "lessons"
+EXAM_NIGHT_PATH = PIPELINE_DIR / "exam_night_data.json"
 PUBLIC_DIR = REPO_ROOT / "public"
 PHYS_DATA_PATH = PUBLIC_DIR / "data" / "phys103.json"
 OUT_PATH = PUBLIC_DIR / "data" / "lessons.json"
@@ -24,6 +25,7 @@ OUT_PATH = PUBLIC_DIR / "data" / "lessons.json"
 DISPLAY_MATH_RE = re.compile(r"\$\$([^$]+)\$\$", re.S)
 INLINE_MATH_RE = re.compile(r"(?<!\$)\$(?!\$)([^$\n]+)(?<!\$)\$(?!\$)")
 EXPECTED_CHAPTERS = [f"ch{i}" for i in range(1, 11)]
+ALLOWED_MINI_LABS = {"kinematics", "projectile", "incline", "collision"}
 
 
 def _load_check_katex_batch():
@@ -172,6 +174,14 @@ def validate_chapter(
         if "figure" in step and step["figure"] is not None:
             _check_figure(s_ctx, step["figure"], errors)
 
+        # optional miniLab
+        if "miniLab" in step and step["miniLab"] is not None:
+            ml = step["miniLab"]
+            if not isinstance(ml, str) or ml not in ALLOWED_MINI_LABS:
+                errors.append(
+                    f"{s_ctx}: invalid 'miniLab' {ml!r}, expected one of {sorted(ALLOWED_MINI_LABS)}"
+                )
+
         # optional miniExample
         if "miniExample" in step and step["miniExample"] is not None:
             ex = step["miniExample"]
@@ -200,6 +210,8 @@ def validate_chapter(
         if not isinstance(qqs, list):
             errors.append(f"{s_ctx}: 'quickChecks' must be a list")
         else:
+            if len(qqs) > 2:
+                errors.append(f"{s_ctx}: has {len(qqs)} quickChecks (max allowed is 2)")
             for q_idx, qq in enumerate(qqs):
                 qq_ctx = f"{s_ctx}.quickChecks[{q_idx}]"
                 if not isinstance(qq, dict):
@@ -308,6 +320,48 @@ def build_lessons(chapter_ids: list[str], *, dry_run: bool = False) -> None:
         if isinstance(ch_data, dict):
             chapters.append(ch_data)
 
+    # Optional exam_night_data.json
+    exam_night_out: dict[str, Any] | None = None
+    if EXAM_NIGHT_PATH.is_file():
+        raw_en = load_json(EXAM_NIGHT_PATH)
+        if not isinstance(raw_en, dict):
+            errors.append(f"exam_night_data.json: root must be an object")
+        else:
+            exam_night_out = {}
+            for cid, cdata in raw_en.items():
+                en_ctx = f"examNight.{cid}"
+                if cid not in EXPECTED_CHAPTERS:
+                    errors.append(f"{en_ctx}: unexpected chapter id '{cid}'")
+                    continue
+                if not isinstance(cdata, dict):
+                    errors.append(f"{en_ctx}: must be an object")
+                    continue
+                traps = cdata.get("examTraps", [])
+                if not isinstance(traps, list):
+                    errors.append(f"{en_ctx}: 'examTraps' must be a list")
+                    traps = []
+                else:
+                    for t_idx, trap in enumerate(traps):
+                        t_ctx = f"{en_ctx}.examTraps[{t_idx}]"
+                        if not isinstance(trap, dict):
+                            errors.append(f"{t_ctx}: must be an object")
+                            continue
+                        title_ar = _require_nonempty_str(t_ctx, trap, "titleAr", errors)
+                        detail_ar = _require_nonempty_str(t_ctx, trap, "detailAr", errors)
+                        if title_ar:
+                            _extract_prose_spans(f"{t_ctx}:titleAr", title_ar, katex_spans, errors)
+                        if detail_ar:
+                            _extract_prose_spans(f"{t_ctx}:detailAr", detail_ar, katex_spans, errors)
+                suggested = cdata.get("suggestedProblems", [])
+                if not isinstance(suggested, list) or not all(
+                    isinstance(n, int) and not isinstance(n, bool) and n > 0 for n in suggested
+                ):
+                    errors.append(f"{en_ctx}: 'suggestedProblems' must be a list of positive integers")
+                exam_night_out[cid] = {
+                    "examTraps": traps,
+                    "suggestedProblems": suggested,
+                }
+
     # Batch KaTeX validation via 05_validate.check_katex_batch
     if katex_spans:
         check_katex_batch = _load_check_katex_batch()
@@ -321,7 +375,7 @@ def build_lessons(chapter_ids: list[str], *, dry_run: bool = False) -> None:
             print(f"  - {err}", file=sys.stderr)
         raise SystemExit(1)
 
-    payload = {
+    payload: dict[str, Any] = {
         "meta": {
             "totalChapters": len(chapters),
             "totalSteps": total_steps,
@@ -330,6 +384,8 @@ def build_lessons(chapter_ids: list[str], *, dry_run: bool = False) -> None:
         },
         "chapters": chapters,
     }
+    if exam_night_out is not None:
+        payload["examNight"] = exam_night_out
 
     if dry_run:
         print(

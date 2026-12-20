@@ -28,6 +28,7 @@ cls_mod = importlib.import_module("06_classify_skills")
 CLASSIFIED_PATH = PIPELINE_DIR / "classified_questions.json"
 SOLUTIONS_PATH = PIPELINE_DIR / "solutions_last5.json"
 SOLUTIONS_6_TO_10_PATH = PIPELINE_DIR / "solutions_1438_1442.json"
+SOLUTIONS_OLDER_PATH = PIPELINE_DIR / "solutions_older.json"
 LAST5_YEARS = {"1443", "1444", "1445", "1446", "1447"}
 LAST10_YEARS = {"1438", "1439", "1440", "1441", "1442"} | LAST5_YEARS
 
@@ -155,9 +156,11 @@ def main() -> None:
         for idx, tex in enumerate(sk.get("formulas", [])):
             katex_items.append({"id": f"skill:{sid}:{idx}", "expr": tex, "displayMode": True})
 
-    # Load verified written solutions (1443-1447 H and 1438-1442 H) if present
+    # Load verified written solutions (1443-1447 H, 1438-1442 H, and older) if present
     solutions_map: dict[str, dict] = {}
-    for spath in (SOLUTIONS_PATH, SOLUTIONS_6_TO_10_PATH):
+    for spath in (SOLUTIONS_PATH, SOLUTIONS_6_TO_10_PATH, SOLUTIONS_OLDER_PATH):
+        if not spath.exists():
+            continue
         raw_sols = load_json(spath, {})
         if isinstance(raw_sols, dict) and "solutions" in raw_sols:
             raw_sols = raw_sols["solutions"]
@@ -295,6 +298,10 @@ def main() -> None:
                 "stepsAr": [str(s).strip() for s in sol_obj.get("stepsAr", []) if str(s).strip()],
                 "finalAr": str(sol_obj.get("finalAr", "")).strip(),
             }
+            root_formula = str(sol_obj.get("rootFormula", "") or "").strip()
+            if root_formula:
+                sol_clean["rootFormula"] = root_formula
+                katex_items.append({"id": f"sol_root_formula:{q['id']}", "expr": root_formula, "displayMode": True})
             if q["correctOption"] not in sol_clean["finalAr"]:
                 raise SystemExit(
                     f"Solution finalAr mismatch on {q['id']}: correctOption={q['correctOption']} not in finalAr={sol_clean['finalAr']}"
@@ -428,6 +435,11 @@ def main() -> None:
             if q["term"].split("-")[0] in LAST10_YEARS and "solution" not in q
         ]
         raise SystemExit(f"Incomplete last-10-years solutions: {last10_solved}/{last10_total}, missing={missing_l10[:15]}")
+    if SOLUTIONS_OLDER_PATH.exists() and solved_total != len(clean_questions):
+        missing_all = [q["id"] for q in clean_questions if "solution" not in q]
+        raise SystemExit(
+            f"Incomplete total solutions with solutions_older.json present: {solved_total}/{len(clean_questions)}, missing={missing_all[:15]}"
+        )
 
     out_payload = {
         "meta": {

@@ -1,37 +1,102 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FigureLightbox } from '../components/FigureLightbox';
 import { LatexBlock, MathText } from '../components/MathText';
-import type { ExamAttemptRecord, OptionKey, PhysDataset, QuestionItem, ScopeFilter, ScopeId } from '../types';
+import type {
+  AnswerEntry,
+  ExamAttemptRecord,
+  LessonsDataset,
+  OptionKey,
+  PhysDataset,
+  QuestionItem,
+  QuestionOption,
+  ScopeFilter,
+  ScopeId,
+} from '../types';
 
 interface ExamsViewProps {
   dataset: PhysDataset;
+  lessonsDataset?: LessonsDataset | null;
+  answers?: Record<string, AnswerEntry>;
   examHistory: ExamAttemptRecord[];
   onRecordAttempt: (attempt: ExamAttemptRecord) => void;
+  onRecordExamAnswers?: (
+    entries: Array<{ qId: string; selected: OptionKey; correct: OptionKey; skillId?: string }>
+  ) => void;
+  onRecordQuickCheck?: (qqId: string, selected: string, correct: boolean) => void;
   onReviewQuestions: (ids: string[]) => void;
+}
+
+interface SessionQuestion {
+  id: string;
+  isQuickCheck?: boolean;
+  qqLabel?: string;
+  chapterId: string;
+  term: string;
+  qNumber: number;
+  stem: string;
+  stemFigures: string[];
+  options: Array<{ key: string; text: string; figure?: string }>;
+  correctOption: string;
+  constants: string[];
+  skillId?: string;
+  explanationAr?: string;
+  solution?: QuestionItem['solution'];
 }
 
 interface ActiveSession {
   title: string;
   mode: 'past' | 'mock';
-  questions: QuestionItem[];
+  questions: SessionQuestion[];
   durationSec: number;
-  answers: Record<string, OptionKey>;
+  answers: Record<string, string>;
+  flagged: Record<string, boolean>;
   startedAtMs: number;
   submitted: boolean;
 }
 
+function fisherYates<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function toSessionQ(q: QuestionItem): SessionQuestion {
+  return {
+    id: q.id,
+    chapterId: q.chapterId,
+    term: q.term,
+    qNumber: q.qNumber,
+    stem: q.stem,
+    stemFigures: q.stemFigures,
+    options: q.options as QuestionOption[],
+    correctOption: q.correctOption,
+    constants: q.constants,
+    skillId: q.skillId,
+    solution: q.solution,
+  };
+}
+
 export const ExamsView: React.FC<ExamsViewProps> = ({
   dataset,
+  lessonsDataset = null,
+  answers: progressAnswers = {},
   examHistory,
   onRecordAttempt,
+  onRecordExamAnswers,
+  onRecordQuickCheck,
   onReviewQuestions,
 }) => {
   const [subTab, setSubTab] = useState<'past' | 'mock'>('past');
   const [pastTypeFilter, setPastTypeFilter] = useState<ScopeFilter>('all');
+  const [includeQuickChecks, setIncludeQuickChecks] = useState<boolean>(true);
   const [session, setSession] = useState<ActiveSession | null>(null);
   const [curIdx, setCurIdx] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [showPostSolutions, setShowPostSolutions] = useState(false);
+  const [showConstants, setShowConstants] = useState(false);
 
   const visiblePastExams = useMemo(
     () => (pastTypeFilter === 'all' ? dataset.exams : dataset.exams.filter((ex) => ex.examType === pastTypeFilter)),
@@ -52,16 +117,19 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
   const startPastExam = (examId: string) => {
     const ex = dataset.exams.find((e) => e.id === examId);
     if (!ex) return;
-    const qs = ex.questionIds.map((id) => qMap[id]).filter(Boolean);
+    const qs = ex.questionIds.map((id) => qMap[id]).filter(Boolean).map(toSessionQ);
     if (!qs.length) return;
     setCurIdx(0);
     setElapsedSec(0);
+    setShowConstants(false);
+    setShowPostSolutions(false);
     setSession({
       title: ex.titleAr,
       mode: 'past',
       questions: qs,
       durationSec: ex.examType === 'final' ? 7200 : 5400,
       answers: {},
+      flagged: {},
       startedAtMs: Date.now(),
       submitted: false,
     });
@@ -71,19 +139,100 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
     const scope = dataset.scopes.find((s) => s.id === scopeId);
     if (!scope) return;
     const allowed = new Set(scope.chapters);
-    const pool = dataset.questions.filter((q) => allowed.has(q.chapterId));
-    // Weight repeats higher, shuffle reproducibly per click
-    const weighted = [...pool].sort((a, b) => b.repeatCount - a.repeatCount || Math.random() - 0.5);
-    const picked = weighted.slice(0, Math.min(scope.mockCount, weighted.length));
+
+    // Optional coordinator Quick Checks (up to 3) from scope chapters
+    const qqPool: SessionQuestion[] = [];
+    if (includeQuickChecks && lessonsDataset?.chapters?.length) {
+      for (const ch of lessonsDataset.chapters) {
+        if (!allowed.has(ch.chapterId)) continue;
+        for (const st of ch.steps) {
+          for (const qq of st.quickChecks) {
+            if (!qq.inCoordinatorSlides) continue;
+            qqPool.push({
+              id: `qq:${qq.id}`,
+              isQuickCheck: true,
+              qqLabel: qq.label,
+              chapterId: ch.chapterId,
+              term: qq.label,
+              qNumber: 0,
+              stem: qq.stem,
+              stemFigures: qq.figure ? [qq.figure] : [],
+              options: qq.options,
+              correctOption: qq.correctOption,
+              constants: [],
+              explanationAr: qq.explanationAr,
+            });
+          }
+        }
+      }
+    }
+    const pickedQqs = fisherYates(qqPool).slice(0, Math.min(3, qqPool.length, Math.max(0, scope.mockCount - 1)));
+    const pastTarget = Math.max(1, scope.mockCount - pickedQqs.length);
+
+    // Stratified sampling proportional to chapter exam weights
+    const poolByCh: Record<string, QuestionItem[]> = {};
+    for (const q of dataset.questions) {
+      if (!allowed.has(q.chapterId)) continue;
+      if (!poolByCh[q.chapterId]) poolByCh[q.chapterId] = [];
+      poolByCh[q.chapterId].push(q);
+    }
+
+    const scopeChapters = dataset.chapters.filter(
+      (c) => allowed.has(c.id) && (poolByCh[c.id]?.length ?? 0) > 0
+    );
+    const rawWeights = scopeChapters.map((c) => {
+      if (scopeId === 'mid1') return c.mid1Count || c.questionCount || 1;
+      if (scopeId === 'mid2') return c.mid2Count || c.questionCount || 1;
+      return c.finalCount || c.questionCount || 1;
+    });
+    const sumWeights = rawWeights.reduce((a, b) => a + b, 0) || 1;
+
+    // Largest-remainder quota allocation
+    const quotas = scopeChapters.map((c, idx) => {
+      const exact = (rawWeights[idx] / sumWeights) * pastTarget;
+      const base = Math.min(poolByCh[c.id].length, Math.floor(exact));
+      return { cid: c.id, count: base, rem: exact - Math.floor(exact), max: poolByCh[c.id].length };
+    });
+    let allocated = quotas.reduce((sum, q) => sum + q.count, 0);
+    const byRem = [...quotas].sort((a, b) => b.rem - a.rem || Math.random() - 0.5);
+    while (allocated < pastTarget) {
+      let added = false;
+      for (const item of byRem) {
+        if (allocated >= pastTarget) break;
+        if (item.count < item.max) {
+          item.count += 1;
+          allocated += 1;
+          added = true;
+        }
+      }
+      if (!added) break;
+    }
+
+    // Inside each chapter, bias wrong -> unseen -> correct, freshly shuffled inside each tier
+    const pickedPast: SessionQuestion[] = [];
+    for (const qInfo of quotas) {
+      if (qInfo.count <= 0) continue;
+      const list = poolByCh[qInfo.cid] ?? [];
+      const wrong = fisherYates(list.filter((q) => progressAnswers[q.id] && !progressAnswers[q.id].correct));
+      const unseen = fisherYates(list.filter((q) => !progressAnswers[q.id]));
+      const correct = fisherYates(list.filter((q) => progressAnswers[q.id]?.correct));
+      const ordered = [...wrong, ...unseen, ...correct];
+      pickedPast.push(...ordered.slice(0, qInfo.count).map(toSessionQ));
+    }
+
+    const picked = fisherYates([...pickedPast, ...pickedQqs]);
     if (!picked.length) return;
     setCurIdx(0);
     setElapsedSec(0);
+    setShowConstants(false);
+    setShowPostSolutions(false);
     setSession({
       title: `محاكي · ${scope.titleAr}`,
       mode: 'mock',
       questions: picked,
       durationSec: scope.durationMin * 60,
       answers: {},
+      flagged: {},
       startedAtMs: Date.now(),
       submitted: false,
     });
@@ -102,6 +251,27 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
       durationSec: duration,
       completedAt: new Date().toISOString(),
     });
+
+    const pastEntries: Array<{ qId: string; selected: OptionKey; correct: OptionKey; skillId?: string }> = [];
+    for (const q of session.questions) {
+      const picked = session.answers[q.id];
+      if (!picked) continue;
+      if (q.isQuickCheck) {
+        const qqId = q.id.replace(/^qq:/, '');
+        onRecordQuickCheck?.(qqId, picked, picked === q.correctOption);
+      } else {
+        pastEntries.push({
+          qId: q.id,
+          selected: picked as OptionKey,
+          correct: q.correctOption as OptionKey,
+          skillId: q.skillId,
+        });
+      }
+    }
+    if (pastEntries.length > 0) {
+      onRecordExamAnswers?.(pastEntries);
+    }
+
     setElapsedSec(duration);
     setSession({ ...session, submitted: true });
   };
@@ -115,7 +285,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
     if (session.submitted) {
       const correctCount = session.questions.filter((q) => session.answers[q.id] === q.correctOption).length;
       const wrongIds = session.questions
-        .filter((q) => session.answers[q.id] !== q.correctOption)
+        .filter((q) => !q.isQuickCheck && session.answers[q.id] !== q.correctOption)
         .map((q) => q.id);
       const pct = Math.round((correctCount / session.questions.length) * 100);
 
@@ -198,9 +368,16 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
-                      <span className="text-slate-700 dark:text-slate-300">
-                        س {idx + 1} · {q.term} (س {q.qNumber})
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-slate-700 dark:text-slate-300">
+                          {q.isQuickCheck ? `س ${idx + 1} · ${q.qqLabel}` : `س ${idx + 1} · ${q.term} (س ${q.qNumber})`}
+                        </span>
+                        {q.isQuickCheck && (
+                          <span className="px-1.5 py-0.5 rounded border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300 text-[10px]">
+                            تحقق سريع
+                          </span>
+                        )}
+                      </div>
                       <span dir="ltr" className={ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}>
                         إجابتك: {picked ?? '—'} · الصحيح: {q.correctOption}
                       </span>
@@ -208,10 +385,28 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                     <div dir="ltr" className="text-sm text-slate-900 dark:text-slate-100">
                       <MathText text={q.stem} />
                     </div>
+                    {q.explanationAr && (
+                      <div className="border-t border-slate-200 dark:border-slate-800 pt-2 text-slate-800 dark:text-slate-200 leading-6">
+                        <MathText dir="rtl" text={q.explanationAr} />
+                      </div>
+                    )}
                     {q.solution && (
                       <div className="border-t border-slate-200 dark:border-slate-800 pt-2 space-y-1.5">
-                        {q.solution.formula && (
-                          <LatexBlock tex={q.solution.formula} displayMode={true} className="text-xs" />
+                        {(q.solution.rootFormula || q.solution.formula) && (
+                          <div className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3 py-2 space-y-1.5">
+                            {q.solution.rootFormula && (
+                              <div>
+                                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">القانون الأصلي</div>
+                                <LatexBlock tex={q.solution.rootFormula} displayMode={true} className="text-xs" />
+                              </div>
+                            )}
+                            {q.solution.formula && q.solution.formula !== q.solution.rootFormula && (
+                              <div className={q.solution.rootFormula ? 'pt-1.5 border-t border-slate-200 dark:border-slate-800' : ''}>
+                                <div className="text-[10px] font-bold text-blue-700 dark:text-blue-400 mb-0.5">صيغة الحل</div>
+                                <LatexBlock tex={q.solution.formula} displayMode={true} className="text-xs" />
+                              </div>
+                            )}
+                          </div>
                         )}
                         {q.solution.stepsAr.map((st, sIdx) => (
                           <div key={sIdx} className="text-slate-800 dark:text-slate-200 leading-6">
@@ -262,6 +457,7 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
         <div className="flex flex-wrap gap-1.5 bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-2.5">
           {session.questions.map((q, idx) => {
             const answered = Boolean(session.answers[q.id]);
+            const flagged = Boolean(session.flagged[q.id]);
             const active = idx === curIdx;
             return (
               <button
@@ -271,9 +467,11 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
                 className={`w-8 h-8 rounded text-xs font-bold border transition-colors cursor-pointer tabular-nums ${
                   active
                     ? 'border-blue-700 bg-blue-700 text-white'
-                    : answered
-                      ? 'border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100'
-                      : 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400'
+                    : flagged
+                      ? 'border-amber-500 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200'
+                      : answered
+                        ? 'border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100'
+                        : 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400'
                 }`}
               >
                 {idx + 1}
@@ -285,9 +483,56 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
         {/* Active exam question */}
         {curQ && (
           <div className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 sm:p-6 space-y-4">
-            <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
-              سؤال {curIdx + 1} / {session.questions.length}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                <span>سؤال {curIdx + 1} / {session.questions.length}</span>
+                {curQ.isQuickCheck && (
+                  <span className="px-1.5 py-0.5 rounded border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300 text-[10px]">
+                    تحقق سريع
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowConstants((v) => !v)}
+                  className={`px-2.5 py-1 rounded border text-xs font-bold cursor-pointer ${
+                    showConstants
+                      ? 'border-blue-700 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                      : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                  }`}
+                >
+                  الثوابت
+                </button>
+                <button
+                  type="button"
+                  data-exam-flag="true"
+                  onClick={() =>
+                    setSession((s) =>
+                      s ? { ...s, flagged: { ...s.flagged, [curQ.id]: !s.flagged[curQ.id] } } : s
+                    )
+                  }
+                  className={`px-2.5 py-1 rounded border text-xs font-bold cursor-pointer ${
+                    session.flagged[curQ.id]
+                      ? 'border-amber-500 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200'
+                      : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                  }`}
+                >
+                  تعليم
+                </button>
+              </div>
             </div>
+
+            {showConstants && (
+              <div
+                dir="ltr"
+                className="bg-[#FAFAF9] dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3 py-2 text-[11px] font-mono text-slate-700 dark:text-slate-300 flex flex-wrap gap-x-4 gap-y-1"
+              >
+                {(curQ.constants.length > 0 ? curQ.constants : ['g = 9.8 m/s²']).map((c, idx) => (
+                  <span key={idx}>{c}</span>
+                ))}
+              </div>
+            )}
             <div dir="ltr" className="text-[15px] sm:text-base text-slate-900 dark:text-slate-100 leading-relaxed font-medium">
               <MathText text={curQ.stem} />
             </div>
@@ -438,27 +683,45 @@ export const ExamsView: React.FC<ExamsViewProps> = ({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {dataset.scopes.map((sc) => (
-            <div
-              key={sc.id}
-              className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 flex flex-col justify-between gap-4"
-            >
-              <div>
-                <div className="text-base font-extrabold text-slate-900 dark:text-slate-100">{sc.titleAr}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-                  {sc.mockCount} سؤال · {sc.durationMin} د
-                </div>
-              </div>
+        <div className="space-y-3">
+          {lessonsDataset && (
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => startMockExam(sc.id)}
-                className="w-full py-2 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
+                data-mock-include-qq="true"
+                onClick={() => setIncludeQuickChecks((v) => !v)}
+                className={`px-3 py-1.5 rounded border text-xs font-bold cursor-pointer ${
+                  includeQuickChecks
+                    ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131920] text-slate-600 dark:text-slate-400'
+                }`}
               >
-                ابدأ
+                تضمين التحقق السريع {includeQuickChecks ? '✓' : ''}
               </button>
             </div>
-          ))}
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {dataset.scopes.map((sc) => (
+              <div
+                key={sc.id}
+                className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="text-base font-extrabold text-slate-900 dark:text-slate-100">{sc.titleAr}</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+                    {sc.mockCount} سؤال · {sc.durationMin} د
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => startMockExam(sc.id)}
+                  className="w-full py-2 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
+                >
+                  ابدأ
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
       {examHistory.length > 0 && (

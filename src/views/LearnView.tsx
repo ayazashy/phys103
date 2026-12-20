@@ -9,7 +9,10 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { FigureLightbox, resolvePublicUrl } from '../components/FigureLightbox';
+import { FormulaDrawer } from '../components/FormulaDrawer';
 import { LatexBlock, MathText } from '../components/MathText';
+import { PhysicsMiniLab } from '../components/PhysicsMiniLab';
+import { computeReadiness } from '../utils/readiness';
 import type {
   ChapterLesson,
   LessonProgressState,
@@ -20,12 +23,13 @@ import type {
   ProgressState,
   QuestionItem,
   QuickCheckItem,
+  ScopeId,
 } from '../types';
 
 export interface LearnTarget {
   chapterId: string | null;
   skillId?: string | null;
-  mode?: 'chapters' | 'qq';
+  mode?: 'chapters' | 'qq' | 'examNight';
 }
 
 interface LearnViewProps {
@@ -46,6 +50,7 @@ interface LearnViewProps {
     skillId?: string
   ) => void;
   onClearQuestionAnswer: (questionId: string) => void;
+  onToggleSuggestedProblem?: (key: string) => void;
   onOpenChapterPractice: (chapterId: string) => void;
 }
 
@@ -334,9 +339,20 @@ const LinkedQuestionCard: React.FC<LinkedQuestionCardProps> = ({
       {showSolution && q.solution && (
         <div className="rounded border border-blue-200 dark:border-blue-900 bg-blue-50/50 dark:bg-blue-950/20 px-3 py-2.5 text-xs space-y-2 text-slate-800 dark:text-slate-200">
           <div className="font-extrabold text-blue-800 dark:text-blue-300">خطوات الحل</div>
-          {q.solution.formula && (
-            <div className="bg-white dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3 py-2">
-              <LatexBlock tex={q.solution.formula} displayMode={true} />
+          {(q.solution.rootFormula || q.solution.formula) && (
+            <div className="bg-white dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 rounded px-3 py-2 space-y-2">
+              {q.solution.rootFormula && (
+                <div>
+                  <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">القانون الأصلي</div>
+                  <LatexBlock tex={q.solution.rootFormula} displayMode={true} />
+                </div>
+              )}
+              {q.solution.formula && q.solution.formula !== q.solution.rootFormula && (
+                <div className={q.solution.rootFormula ? 'pt-2 border-t border-slate-200 dark:border-slate-800' : ''}>
+                  <div className="text-[10px] font-bold text-blue-700 dark:text-blue-400 mb-0.5">صيغة الحل</div>
+                  <LatexBlock tex={q.solution.formula} displayMode={true} />
+                </div>
+              )}
             </div>
           )}
           <ol className="list-decimal list-inside space-y-1 leading-6">
@@ -368,22 +384,32 @@ export const LearnView: React.FC<LearnViewProps> = ({
   onSetLessonCursor,
   onRecordQuestionAnswer,
   onClearQuestionAnswer,
+  onToggleSuggestedProblem,
   onOpenChapterPractice,
 }) => {
   const lp = progress.lessonProgress ?? EMPTY_LP;
   const chapters = lessonsDataset?.chapters ?? [];
 
-  const [mode, setMode] = useState<'chapters' | 'qq' | 'step'>('chapters');
+  const [mode, setMode] = useState<'chapters' | 'qq' | 'examNight' | 'step'>('chapters');
   const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [showComplete, setShowComplete] = useState<boolean>(false);
   const [chapterQqOnly, setChapterQqOnly] = useState<boolean>(false);
   const [exampleOpen, setExampleOpen] = useState<boolean>(false);
+  const [formulaDrawerOpen, setFormulaDrawerOpen] = useState<boolean>(false);
 
   // Quick checks bank filters
   const [qqChapterFilter, setQqChapterFilter] = useState<string>('all');
   const [qqSlidesOnly, setQqSlidesOnly] = useState<boolean>(false);
   const [qqUnansweredOnly, setQqUnansweredOnly] = useState<boolean>(false);
+  const [qqSearchQuery, setQqSearchQuery] = useState<string>('');
+
+  // Exam night scope
+  const defaultEnScope: ScopeId =
+    progress.profile?.goalTarget === 'mid1' || progress.profile?.goalTarget === 'mid2'
+      ? progress.profile.goalTarget
+      : 'final';
+  const [enScope, setEnScope] = useState<ScopeId>(defaultEnScope);
 
   const questionsById = useMemo(
     () => Object.fromEntries(dataset.questions.map((q) => [q.id, q])),
@@ -405,6 +431,14 @@ export const LearnView: React.FC<LearnViewProps> = ({
     if (!initialTarget || chapters.length === 0) return;
     if (initialTarget.mode === 'qq') {
       setMode('qq');
+      setSelectedChapterId(null);
+      setShowComplete(false);
+      setChapterQqOnly(false);
+      onTargetConsumed?.();
+      return;
+    }
+    if (initialTarget.mode === 'examNight') {
+      setMode('examNight');
       setSelectedChapterId(null);
       setShowComplete(false);
       setChapterQqOnly(false);
@@ -525,13 +559,28 @@ export const LearnView: React.FC<LearnViewProps> = ({
   }, [chapters]);
 
   const filteredBankQqs = useMemo(() => {
+    const qText = qqSearchQuery.trim().toLowerCase();
     return allQuickChecks.filter((item) => {
       if (qqChapterFilter !== 'all' && item.chapterId !== qqChapterFilter) return false;
       if (qqSlidesOnly && !item.qq.inCoordinatorSlides) return false;
       if (qqUnansweredOnly && lp.quickCheckAnswers[item.qq.id]) return false;
+      if (qText) {
+        const hit =
+          item.qq.stem.toLowerCase().includes(qText) ||
+          item.qq.label.toLowerCase().includes(qText) ||
+          item.stepTitle.toLowerCase().includes(qText) ||
+          item.qq.explanationAr.toLowerCase().includes(qText) ||
+          item.qq.options.some((o) => o.text.toLowerCase().includes(qText));
+        if (!hit) return false;
+      }
       return true;
     });
-  }, [allQuickChecks, lp.quickCheckAnswers, qqChapterFilter, qqSlidesOnly, qqUnansweredOnly]);
+  }, [allQuickChecks, lp.quickCheckAnswers, qqChapterFilter, qqSlidesOnly, qqUnansweredOnly, qqSearchQuery]);
+
+  const examNightReadiness = useMemo(
+    () => computeReadiness(dataset, progress.answers, enScope),
+    [dataset, progress.answers, enScope]
+  );
 
   if (lessonsLoading) {
     return (
@@ -579,7 +628,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
             </span>
           </div>
 
-          <div className="inline-flex rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5 text-xs">
+          <div className="inline-flex flex-wrap rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setMode('chapters')}
@@ -594,6 +643,14 @@ export const LearnView: React.FC<LearnViewProps> = ({
               className="px-2.5 py-1 rounded font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer"
             >
               بنك التحقق السريع
+            </button>
+            <button
+              type="button"
+              data-exam-night-toggle="true"
+              onClick={() => setMode('examNight')}
+              className="px-2.5 py-1 rounded font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer"
+            >
+              ليلة الاختبار
             </button>
           </div>
         </section>
@@ -689,7 +746,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
               </span>
             </div>
 
-            <div className="inline-flex rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5 text-xs">
+            <div className="inline-flex flex-wrap rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setMode('chapters')}
@@ -705,10 +762,27 @@ export const LearnView: React.FC<LearnViewProps> = ({
               >
                 بنك التحقق السريع
               </button>
+              <button
+                type="button"
+                data-exam-night-toggle="true"
+                onClick={() => setMode('examNight')}
+                className="px-2.5 py-1 rounded font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer"
+              >
+                ليلة الاختبار
+              </button>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
+            <input
+              type="search"
+              data-qq-search="true"
+              value={qqSearchQuery}
+              onChange={(e) => setQqSearchQuery(e.target.value)}
+              placeholder="بحث في التحقق السريع..."
+              aria-label="بحث في التحقق السريع"
+              className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-xs text-slate-900 dark:text-slate-100 w-44 sm:w-52 focus:outline-none focus:border-blue-700"
+            />
             <button
               type="button"
               onClick={() => setQqChapterFilter('all')}
@@ -787,6 +861,195 @@ export const LearnView: React.FC<LearnViewProps> = ({
     );
   }
 
+  // --- Mode 2b: Exam Night Review ---
+  if (mode === 'examNight') {
+    const examNightMap = lessonsDataset.examNight ?? {};
+    const coordCount = lessonsDataset.meta.coordinatorQuickChecks;
+    const suggestedDone = progress.suggestedProblemsDone ?? {};
+    const visibleEnChapters = chapters.filter((ch) => {
+      const chNum = parseInt(ch.chapterId.replace(/\D+/g, ''), 10);
+      if (enScope === 'mid1') return chNum >= 1 && chNum <= 4;
+      if (enScope === 'mid2') return chNum >= 5 && chNum <= 8;
+      return true;
+    });
+
+    return (
+      <div data-learn-view="examNight" className="space-y-4">
+        <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md px-4 py-3 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <h1 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">ليلة الاختبار</h1>
+              <span
+                dir="ltr"
+                className="px-2 py-0.5 rounded border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/35 text-blue-800 dark:text-blue-300 font-mono font-bold tabular-nums"
+              >
+                {examNightReadiness.estimatedScore} / {examNightReadiness.maxScore}
+              </span>
+            </div>
+
+            <div className="inline-flex flex-wrap rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setMode('chapters')}
+                className="px-2.5 py-1 rounded font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer"
+              >
+                رحلة الفصول
+              </button>
+              <button
+                type="button"
+                data-qq-bank-toggle="true"
+                onClick={() => setMode('qq')}
+                className="px-2.5 py-1 rounded font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer"
+              >
+                بنك التحقق السريع
+              </button>
+              <button
+                type="button"
+                data-exam-night-toggle="true"
+                onClick={() => setMode('examNight')}
+                className="px-2.5 py-1 rounded font-bold bg-blue-700 text-white cursor-pointer"
+              >
+                ليلة الاختبار
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
+            <div className="inline-flex rounded border border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] p-0.5">
+              {(
+                [
+                  ['mid1', 'النصفي 1 (15)'],
+                  ['mid2', 'النصفي 2 (15)'],
+                  ['final', 'النهائي (40)'],
+                ] as const
+              ).map(([sc, lbl]) => (
+                <button
+                  key={sc}
+                  type="button"
+                  onClick={() => setEnScope(sc)}
+                  className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer ${
+                    enScope === sc ? 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900' : 'text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setQqChapterFilter('all');
+                setQqSlidesOnly(true);
+                setQqUnansweredOnly(false);
+                setMode('qq');
+              }}
+              className="px-3 py-1.5 rounded border border-amber-400 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/35 text-amber-900 dark:text-amber-300 text-xs font-bold hover:border-amber-600 cursor-pointer tabular-nums"
+            >
+              تدريب السلايدات ({coordCount})
+            </button>
+          </div>
+        </section>
+
+        <div className="space-y-3">
+          {visibleEnChapters.map((ch) => {
+            const en = examNightMap[ch.chapterId];
+            const traps = en?.examTraps ?? [];
+            const suggested = en?.suggestedProblems ?? [];
+            const doneCnt = suggested.filter((num) => suggestedDone[`${ch.chapterId}:${num}`]).length;
+            return (
+              <section
+                key={ch.chapterId}
+                data-exam-night-chapter={ch.chapterId}
+                className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span dir="ltr" className="font-mono text-xs font-extrabold text-blue-700 dark:text-blue-400">
+                      {shortChapterCode(ch.chapterId)}
+                    </span>
+                    <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
+                      {ch.titleAr}
+                    </h2>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => openChapter(ch)}
+                      className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
+                    >
+                      الدرس
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenChapterPractice(ch.chapterId)}
+                      className="px-2.5 py-1 rounded bg-blue-700 text-white text-[11px] font-bold cursor-pointer"
+                    >
+                      تدرب
+                    </button>
+                  </div>
+                </div>
+
+                {traps.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-extrabold text-rose-700 dark:text-rose-400">مصائد شائعة</div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {traps.map((trap, idx) => (
+                        <div
+                          key={idx}
+                          className="rounded border border-rose-200 dark:border-rose-900/70 bg-rose-50/50 dark:bg-rose-950/20 px-3 py-2 text-xs space-y-0.5"
+                        >
+                          <div className="font-extrabold text-rose-900 dark:text-rose-200">
+                            <MathText dir="rtl" text={trap.titleAr} />
+                          </div>
+                          <div className="text-slate-800 dark:text-slate-200 leading-6">
+                            <MathText dir="rtl" text={trap.detailAr} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {suggested.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-400 tabular-nums">
+                      <span>مسائل الكتاب المقترحة</span>
+                      <span dir="ltr" className="font-mono">
+                        {doneCnt}/{suggested.length}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5" dir="ltr">
+                      {suggested.map((num) => {
+                        const key = `${ch.chapterId}:${num}`;
+                        const checked = Boolean(suggestedDone[key]);
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            data-suggested-problem={key}
+                            onClick={() => onToggleSuggestedProblem?.(key)}
+                            className={`px-2 py-1 rounded border font-mono text-[11px] font-bold cursor-pointer tabular-nums ${
+                              checked
+                                ? 'border-emerald-600 bg-emerald-600 text-white'
+                                : 'border-slate-200 dark:border-slate-700 bg-[#FAFAF9] dark:bg-[#0B0F14] text-slate-700 dark:text-slate-300 hover:border-blue-700'
+                            }`}
+                          >
+                            {num}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
   // --- Mode 3: Interactive Step-by-Step Runner ---
   if (!activeChapter) {
     return null;
@@ -807,6 +1070,12 @@ export const LearnView: React.FC<LearnViewProps> = ({
         .map((id) => questionsById[id])
         .filter((q): q is QuestionItem => Boolean(q))
     : [];
+
+  const stepInteractiveAnswered = activeStep
+    ? (activeStep.quickChecks.length > 0 || linkedQuestions.length > 0) &&
+      activeStep.quickChecks.every((qq) => Boolean(lp.quickCheckAnswers[qq.id])) &&
+      linkedQuestions.every((q) => Boolean(progress.answers[q.id]))
+    : false;
 
   return (
     <div data-learn-view="step" className="space-y-4">
@@ -834,7 +1103,15 @@ export const LearnView: React.FC<LearnViewProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-open-formula-drawer="true"
+              onClick={() => setFormulaDrawerOpen(true)}
+              className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer whitespace-nowrap"
+            >
+              القوانين
+            </button>
             <button
               type="button"
               onClick={() => setChapterQqOnly((v) => !v)}
@@ -854,6 +1131,26 @@ export const LearnView: React.FC<LearnViewProps> = ({
             </span>
           </div>
         </div>
+
+        {/* 2-Stage Anchors */}
+        {!chapterQqOnly && !showComplete && activeStep && (activeStep.quickChecks.length > 0 || linkedQuestions.length > 0) && (
+          <div className="flex items-center gap-2 text-[11px] font-bold">
+            <button
+              type="button"
+              onClick={() => document.getElementById('learn-stage-idea')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
+            >
+              1 · الفكرة
+            </button>
+            <button
+              type="button"
+              onClick={() => document.getElementById('learn-stage-practice')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-700 cursor-pointer"
+            >
+              2 · التحقق والتطبيق
+            </button>
+          </div>
+        )}
 
         {/* Clickable Segmented Progress Strip */}
         {!chapterQqOnly && (
@@ -967,7 +1264,10 @@ export const LearnView: React.FC<LearnViewProps> = ({
       ) : activeStep ? (
         <div data-learn-step={activeStep.id} className="space-y-4">
           {/* Card 1: Idea Card */}
-          <section className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 sm:p-5 space-y-4">
+          <section
+            id="learn-stage-idea"
+            className="bg-white dark:bg-[#131920] border border-slate-200 dark:border-slate-800 rounded-md p-4 sm:p-5 space-y-4 scroll-mt-36"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-700 text-white text-[11px] font-bold">
@@ -1043,6 +1343,8 @@ export const LearnView: React.FC<LearnViewProps> = ({
               <FigureLightbox paths={[activeStep.figure]} altPrefix={activeStep.titleEn} />
             )}
 
+            {activeStep.miniLab && <PhysicsMiniLab labId={activeStep.miniLab} />}
+
             {activeStep.miniExample && (
               <div className="border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
                 <button
@@ -1078,7 +1380,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
 
           {/* Card 2: Interactive Check */}
           {(activeStep.quickChecks.length > 0 || linkedQuestions.length > 0) && (
-            <section className="space-y-3">
+            <section id="learn-stage-practice" className="space-y-3 scroll-mt-36">
               <h3 className="text-xs font-extrabold text-slate-600 dark:text-slate-400 px-1">
                 تحقق من فهمك
               </h3>
@@ -1129,7 +1431,11 @@ export const LearnView: React.FC<LearnViewProps> = ({
               type="button"
               data-learn-next="true"
               onClick={handleNext}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-5 py-2 rounded text-white text-xs font-bold cursor-pointer ${
+                stepInteractiveAnswered
+                  ? 'bg-emerald-700 hover:bg-emerald-800'
+                  : 'bg-blue-700 hover:bg-blue-800'
+              }`}
             >
               <span>{stepIndex === activeChapter.steps.length - 1 ? 'إنهاء الفصل' : 'التالي'}</span>
               <ArrowLeft className="w-4 h-4" />
@@ -1137,6 +1443,13 @@ export const LearnView: React.FC<LearnViewProps> = ({
           </footer>
         </div>
       ) : null}
+
+      <FormulaDrawer
+        open={formulaDrawerOpen}
+        dataset={dataset}
+        defaultChapterId={activeChapter.chapterId}
+        onClose={() => setFormulaDrawerOpen(false)}
+      />
     </div>
   );
 };

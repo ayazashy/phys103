@@ -53,12 +53,21 @@
           "inCoordinatorSlides": false,
           "stem": "A rigid object is rotating in a counterclockwise sense around a fixed axis. Each of the following pairs of quantities represents an initial angular position and a final angular position of the rigid object. Which of the sets can only occur if the rigid object rotates through more than $180^\\circ$?",
           "options": [
-            { "key": "A", "text": "$3\\text{ rad},\\ 6\\text{ rad}$" },
-            { "key": "B", "text": "$-1\\text{ rad},\\ 1\\text{ rad}$" },
-            { "key": "C", "text": "$1\\text{ rad},\\ 5\\text{ rad}$" }
+            {
+              "key": "A",
+              "text": "$3\\text{ rad},\\ 6\\text{ rad}$"
+            },
+            {
+              "key": "B",
+              "text": "$-1\\text{ rad},\\ 1\\text{ rad}$"
+            },
+            {
+              "key": "C",
+              "text": "$1\\text{ rad},\\ 5\\text{ rad}$"
+            }
           ],
           "correctOption": "C",
-          "explanationAr": "للدوران أكثر من $180^\\circ$ يجب أن تزيد الإزاحة الزاوية عن $\\pi \\approx 3.14\\text{ rad}$. الإزاحات هي: (a) $6-3=3\\text{ rad}$، (b) $1-(-1)=2\\text{ rad}$، (c) $5-1=4\\text{ rad} > \\pi$؛ لذا الصحيح هو **C**."
+          "explanationAr": "للدوران أكثر من $180^\\circ$ يجب أن تزيد الإزاحة الزاوية عن $\\pi \\approx 3.14\\text{ rad}$. الإزاحات هي: (a) $6-3=3\\text{ rad}$، (b) $1-(-1)=2\\text{ rad}$، (c) $5-1=4\\text{ rad} > \\pi$؛ لذا الصحيح هو C."
         }
       ],
       "linkedQuestionIds": [
@@ -76,7 +85,7 @@
       "pointsAr": [
         "متوسط السرعة الزاوية $\\bar{\\omega} = \\frac{\\Delta\\theta}{\\Delta t}$ واللحظية $\\omega = \\frac{d\\theta}{dt}$ ووحدتها $\\text{rad/s}$ (وللتحويل من $\\text{rev/min}$ نضرب في $\\frac{2\\pi}{60}$).",
         "التسارع الزاوي اللحظي $\\alpha = \\frac{d\\omega}{dt}$ ووحدته $\\text{rad/s}^2$؛ وبقاعدة اليد اليمنى يشير الإبهام في اتجاه $\\vec{\\omega}$ عند التفاف الأصابع مع الدوران.",
-        "إذا كان $\\vec{\\omega}$ و$\\vec{\\alpha}$ في نفس الاتجاه **تزداد** السرعة الزاوية، وإذا كانا متعاكسين (antiparallel) **تقل** السرعة الزاوية."
+        "إذا كان $\\vec{\\omega}$ و$\\vec{\\alpha}$ في نفس الاتجاه تزداد السرعة الزاوية، وإذا كانا متعاكسين (antiparallel) تقل السرعة الزاوية."
       ],
       "terms": [
         {
@@ -108,9 +117,18 @@
           "inCoordinatorSlides": false,
           "stem": "Suppose that the change in angular position for each of the pairs of values in Quick Quiz 10.1 ((a) $3\\text{ rad},\\ 6\\text{ rad}$; (b) $-1\\text{ rad},\\ 1\\text{ rad}$; (c) $1\\text{ rad},\\ 5\\text{ rad}$) occurs in $1\\text{ s}$. Which choice represents the lowest average angular speed?",
           "options": [
-            { "key": "A", "text": "$3\\text{ rad},\\ 6\\text{ rad}$" },
-            { "key": "B", "text": "$-1\\text{ rad},\\ 1\\text{ rad}$" },
-            { "key": "C", "text": "$1\\text{ rad},\\ 5\\text{ rad}$" }
+            {
+              "key": "A",
+              "text": "$3\\text{ rad},\\ 6\\text{ rad}$"
+            },
+            {
+              "key": "B",
+              "text": "$-1\\text{ rad},\\ 1\\text{ rad}$"
+            },
+            {
+              "key": "C",
+              "text": "$1\\text{ rad},\\ 5\\text{ rad}$"
+            }
           ],
           "correctOption": "B",
           "explanationAr": "لأن جميع الإزاحات حدثت في نفس الزمن $\\Delta t = 1\\text{ s}$، فإن أقل متوسط سرعة زاوية $\\bar{\\omega} = \\Delta\\theta/\\Delta t$ يقابل أقل إزاحة زاوية، وهي الزوج (b) لأن $\\Delta\\theta = 1-(-1) = 2\\text{ rad}$."
@@ -121,13 +139,25 @@
           "inCoordinatorSlides": true,
           "stem": "A rigid object is rotating with an angular speed $\\omega < 0$. The angular velocity vector $\\boldsymbol{\\omega}$ and the angular acceleration vector $\\boldsymbol{\\alpha}$ are antiparallel. The angular speed of the rigid object is:",
           "options": [
-            { "key": "A", "text": "clockwise and increasing" },
-            { "key": "B", "text": "clockwise and decreasing" },
-            { "key": "C", "text": "counterclockwise and increasing" },
-            { "key": "D", "text": "counterclockwise and decreasing" }
+            {
+              "key": "A",
+              "text": "clockwise and increasing"
+            },
+            {
+              "key": "B",
+              "text": "clockwise and decreasing"
+            },
+            {
+              "key": "C",
+              "text": "counterclockwise and increasing"
+            },
+            {
+              "key": "D",
+              "text": "counterclockwise and decreasing"
+            }
           ],
           "correctOption": "B",
-          "explanationAr": "إشارة $\\omega < 0$ تعني أن الدوران **مع عقارب الساعة** (clockwise). وتعاكس اتجاهي $\\boldsymbol{\\omega}$ و$\\boldsymbol{\\alpha}$ (antiparallel) يعني أن مقدار السرعة الزاوية **يتناقص** (يتباطأ الجسم)."
+          "explanationAr": "إشارة $\\omega < 0$ تعني أن الدوران مع عقارب الساعة (clockwise). وتعاكس اتجاهي $\\boldsymbol{\\omega}$ و$\\boldsymbol{\\alpha}$ (antiparallel) يعني أن مقدار السرعة الزاوية يتناقص (يتباطأ الجسم)."
         }
       ],
       "linkedQuestionIds": [
@@ -177,24 +207,113 @@
       ]
     },
     {
-      "id": "ch10_s4",
+      "id": "ch10_s4a",
       "order": 4,
       "section": "10.3",
       "skillId": "S10.1",
-      "titleAr": "العلاقة بين الكميات الزاوية والخطية",
-      "titleEn": "Angular and Linear Quantities",
+      "titleAr": "السرعة الزاوية والسرعة المماسية على الجسم الصلب",
+      "titleEn": "Angular vs. Tangential Speed on a Rigid Body",
       "pointsAr": [
-        "كل نقطة على جسم صلب دائر لها نفس $\\omega$ ونفس $\\alpha$، لكن سرعتها المماسية تزداد كلما ابتعدت عن المحور: $v = r\\omega$.",
-        "يرتبط التسارع المماسي بالتسارع الزاوي بالعلاقة $a_t = r\\alpha$، بينما يساوي التسارع المركزي (نحو المركز) $a_c = a_r = \\frac{v^2}{r} = r\\omega^2$.",
-        "بما أن $a_t$ و$a_r$ متعامدان، فإن مقدار التسارع الخطي الكلي هو $a = \\sqrt{a_t^2 + a_r^2} = r\\sqrt{\\alpha^2 + \\omega^4}$."
+        "جميع نقاط الجسم الصلب الدائر حول محور ثابت لها نفس السرعة الزاوية $\\omega$ ونفس التسارع الزاوي $\\alpha$.",
+        "تتناسب السرعة المماسية طردياً مع البعد عن المحور: $v = r\\omega$ (بوحدة $\\text{m/s}$ عند قياس $\\omega$ بـ $\\text{rad/s}$).",
+        "إذا ضوعف نصف القطر ($r_2 = 2r_1$) تبقى $\\omega$ متساوية بينما تتضاعف السرعة المماسية $v$."
       ],
       "terms": [
+        {
+          "symbol": "\\omega",
+          "ar": "السرعة الزاوية",
+          "en": "Angular speed",
+          "unit": "rad/s"
+        },
         {
           "symbol": "v",
           "ar": "السرعة المماسية",
           "en": "Tangential speed",
           "unit": "m/s"
+        }
+      ],
+      "formula": "v = r\\omega",
+      "figure": "/figures/lessons/ch10/ch10_s4_fig.webp",
+      "miniExample": {
+        "problemAr": "يدور قرص بسرعة زاوية ثابتة $\\omega = 3.0\\,\\text{rad/s}$. احسب السرعة المماسية لنقطة على بُعد $r_1 = 0.40\\,\\text{m}$ وأخرى على بُعد $r_2 = 0.80\\,\\text{m}$.",
+        "stepsAr": [
+          "النقطة الأولى: $v_1 = r_1\\omega = (0.40)(3.0) = 1.2\\,\\text{m/s}$.",
+          "النقطة الثانية: $v_2 = r_2\\omega = (0.80)(3.0) = 2.4\\,\\text{m/s}$ (ضعف $v_1$)."
+        ],
+        "answerAr": "$v_1 = 1.2\\,\\text{m/s}$ و$v_2 = 2.4\\,\\text{m/s}$ مع نفس $\\omega = 3.0\\,\\text{rad/s}$."
+      },
+      "quickChecks": [
+        {
+          "id": "qq_10_5",
+          "label": "Quick Quiz 10.5",
+          "inCoordinatorSlides": false,
+          "stem": "Andy and Charlie are riding on a merry-go-round. Andy rides on a horse at the outer rim of the circular platform, twice as far from the center as Charlie, who rides on an inner horse. When the merry-go-round is rotating at a constant angular speed, Andy's angular speed is:",
+          "options": [
+            {
+              "key": "A",
+              "text": "twice Charlie's"
+            },
+            {
+              "key": "B",
+              "text": "the same as Charlie's"
+            },
+            {
+              "key": "C",
+              "text": "half of Charlie's"
+            },
+            {
+              "key": "D",
+              "text": "impossible to determine"
+            }
+          ],
+          "correctOption": "B",
+          "explanationAr": "المنصة جسم صلب، وجميع النقاط الواقعة على الجسم الصلب الدائر حول محور ثابت تمتلك نفس السرعة الزاوية $\\omega$ بصرف النظر عن بعدها عن المركز."
         },
+        {
+          "id": "qq_10_6",
+          "label": "Quick Quiz 10.6",
+          "inCoordinatorSlides": false,
+          "stem": "Consider again the merry-go-round situation in Quick Quiz 10.5. When the merry-go-round is rotating at a constant angular speed, Andy's tangential speed is:",
+          "options": [
+            {
+              "key": "A",
+              "text": "twice Charlie's"
+            },
+            {
+              "key": "B",
+              "text": "the same as Charlie's"
+            },
+            {
+              "key": "C",
+              "text": "half of Charlie's"
+            },
+            {
+              "key": "D",
+              "text": "impossible to determine"
+            }
+          ],
+          "correctOption": "A",
+          "explanationAr": "من العلاقة $v = r\\omega$، ولأن $\\omega$ متساوية لهما بينما بُعد آندي عن المركز ضعف بُعد تشارلي ($r_A = 2r_C$)، فإن سرعته المماسية تساوي ضعف سرعة تشارلي."
+        }
+      ],
+      "linkedQuestionIds": [
+        "final_47-2-final-103_q22",
+        "final_40-2_q25"
+      ]
+    },
+    {
+      "id": "ch10_s4b",
+      "order": 5,
+      "section": "10.3",
+      "skillId": "S10.1",
+      "titleAr": "التسارع المماسي والمركزي والكلي",
+      "titleEn": "Tangential, Centripetal, and Total Acceleration",
+      "pointsAr": [
+        "يرتبط التسارع المماسي بالتسارع الزاوي بالعلاقة $a_t = r\\alpha$ (مسؤول عن تغير مقدار السرعة).",
+        "يساوي التسارع المركزي (نحو المركز) $a_c = a_r = \\frac{v^2}{r} = r\\omega^2$ (مسؤول عن تغير اتجاه السرعة).",
+        "لأن $a_t$ و$a_r$ متعامدان، يكون مقدار التسارع الخطي الكلي $a = \\sqrt{a_t^2 + a_r^2} = r\\sqrt{\\alpha^2 + \\omega^4}$."
+      ],
+      "terms": [
         {
           "symbol": "a_t",
           "ar": "التسارع المماسي",
@@ -208,8 +327,7 @@
           "unit": "m/s²"
         }
       ],
-      "formula": "v = r\\omega, \\qquad a_t = r\\alpha, \\qquad a_c = r\\omega^2, \\qquad a = r\\sqrt{\\alpha^2 + \\omega^4}",
-      "figure": "/figures/lessons/ch10/ch10_s4_fig.webp",
+      "formula": "a_t = r\\alpha,\\qquad a_c = r\\omega^2,\\qquad a = r\\sqrt{\\alpha^2 + \\omega^4}",
       "miniExample": {
         "problemAr": "نقطة على بُعد $r = 0.50\\text{ m}$ من محور قرص يدور بسرعة زاوية $4.0\\text{ rad/s}$ وتسارع زاوي $2.0\\text{ rad/s}^2$. احسب سرعتها المماسية وتسارعها الكلي.",
         "stepsAr": [
@@ -227,50 +345,31 @@
           "inCoordinatorSlides": false,
           "stem": "Consider again the pairs of angular positions for the rigid object in Quick Quiz 10.1 ((a) $3\\text{ rad},\\ 6\\text{ rad}$; (b) $-1\\text{ rad},\\ 1\\text{ rad}$; (c) $1\\text{ rad},\\ 5\\text{ rad}$). If the object starts from rest at the initial angular position, moves counterclockwise with constant angular acceleration, and arrives at the final angular position with the same angular speed in all three cases, for which choice is the angular acceleration the highest?",
           "options": [
-            { "key": "A", "text": "$3\\text{ rad},\\ 6\\text{ rad}$" },
-            { "key": "B", "text": "$-1\\text{ rad},\\ 1\\text{ rad}$" },
-            { "key": "C", "text": "$1\\text{ rad},\\ 5\\text{ rad}$" }
+            {
+              "key": "A",
+              "text": "$3\\text{ rad},\\ 6\\text{ rad}$"
+            },
+            {
+              "key": "B",
+              "text": "$-1\\text{ rad},\\ 1\\text{ rad}$"
+            },
+            {
+              "key": "C",
+              "text": "$1\\text{ rad},\\ 5\\text{ rad}$"
+            }
           ],
           "correctOption": "B",
-          "explanationAr": "من المعادلة $\\omega_f^2 = \\omega_i^2 + 2\\alpha\\Delta\\theta$ وبما أن $\\omega_i = 0$ و$\\omega_f$ متساوية في الحالات الثلاث، يتناسب $\\alpha$ عكسياً مع $\\Delta\\theta$. إذن **أعلى** تسارع زاوي يقابل **أقل** إزاحة زاوية، وهي **(b)** ($\\Delta\\theta = 2\\text{ rad}$)."
-        },
-        {
-          "id": "qq_10_5",
-          "label": "Quick Quiz 10.5",
-          "inCoordinatorSlides": false,
-          "stem": "Andy and Charlie are riding on a merry-go-round. Andy rides on a horse at the outer rim of the circular platform, twice as far from the center as Charlie, who rides on an inner horse. When the merry-go-round is rotating at a constant angular speed, Andy's angular speed is:",
-          "options": [
-            { "key": "A", "text": "twice Charlie's" },
-            { "key": "B", "text": "the same as Charlie's" },
-            { "key": "C", "text": "half of Charlie's" },
-            { "key": "D", "text": "impossible to determine" }
-          ],
-          "correctOption": "B",
-          "explanationAr": "المنصة جسم صلب، وجميع النقاط الواقعة على الجسم الصلب الدائر حول محور ثابت تمتلك **نفس السرعة الزاوية** $\\omega$ بصرف النظر عن بعدها عن المركز."
-        },
-        {
-          "id": "qq_10_6",
-          "label": "Quick Quiz 10.6",
-          "inCoordinatorSlides": false,
-          "stem": "Consider again the merry-go-round situation in Quick Quiz 10.5. When the merry-go-round is rotating at a constant angular speed, Andy's tangential speed is:",
-          "options": [
-            { "key": "A", "text": "twice Charlie's" },
-            { "key": "B", "text": "the same as Charlie's" },
-            { "key": "C", "text": "half of Charlie's" },
-            { "key": "D", "text": "impossible to determine" }
-          ],
-          "correctOption": "A",
-          "explanationAr": "من العلاقة $v = r\\omega$، ولأن $\\omega$ متساوية لهما بينما بُعد آندي عن المركز ضعف بُعد تشارلي ($r_A = 2r_C$)، فإن سرعته المماسية تساوي **ضعف** سرعة تشارلي."
+          "explanationAr": "من المعادلة $\\omega_f^2 = \\omega_i^2 + 2\\alpha\\Delta\\theta$ وبما أن $\\omega_i = 0$ و$\\omega_f$ متساوية في الحالات الثلاث، يتناسب $\\alpha$ عكسياً مع $\\Delta\\theta$. إذن أعلى تسارع زاوي يقابل أقل إزاحة زاوية، وهي (b) ($\\Delta\\theta = 2\\text{ rad}$)."
         }
       ],
       "linkedQuestionIds": [
-        "final_47-2-final-103_q22",
-        "final_46-1_q24"
+        "final_46-1_q24",
+        "final_45-1_q25"
       ]
     },
     {
       "id": "ch10_s5",
-      "order": 5,
+      "order": 6,
       "section": "10.4",
       "skillId": "S10.2",
       "titleAr": "الطاقة الحركية الدورانية وعزم القصور الذاتي",
@@ -278,7 +377,7 @@
       "pointsAr": [
         "يمتلك الجسم الصلب الدائر حول محور ثابت طاقة حركية دورانية: $K_R = \\frac{1}{2}I\\omega^2$ ووحدتها الجول ($\\text{J}$).",
         "عزم القصور الذاتي $I = \\sum_i m_i r_i^2$ ووحدته $\\text{kg}\\cdot\\text{m}^2$، وهو مقياس ممانعة الجسم لتغيير حالته الدورانية (نظير الكتلة $m$).",
-        "يعتمد $I$ على **كتلة الجسم** و**توزيع الكتلة حول محور الدوران** وموضع المحور نفسه؛ فكلما تركزت الكتلة أبعد عن المحور زاد $I$."
+        "يعتمد $I$ على كتلة الجسم وتوزيع الكتلة حول محور الدوران وموضع المحور نفسه؛ فكلما تركزت الكتلة أبعد عن المحور زاد $I$."
       ],
       "terms": [
         {
@@ -311,10 +410,22 @@
           "inCoordinatorSlides": false,
           "stem": "A section of hollow pipe and a solid cylinder have the same radius, mass, and length. They both rotate about their long central axes with the same angular speed. Which object has the higher rotational kinetic energy?",
           "options": [
-            { "key": "A", "text": "the hollow pipe" },
-            { "key": "B", "text": "the solid cylinder" },
-            { "key": "C", "text": "they have the same rotational kinetic energy" },
-            { "key": "D", "text": "impossible to determine" }
+            {
+              "key": "A",
+              "text": "the hollow pipe"
+            },
+            {
+              "key": "B",
+              "text": "the solid cylinder"
+            },
+            {
+              "key": "C",
+              "text": "they have the same rotational kinetic energy"
+            },
+            {
+              "key": "D",
+              "text": "impossible to determine"
+            }
           ],
           "correctOption": "A",
           "explanationAr": "في الأنبوب الأجوف تتركز كل الكتلة تقريباً على بعد $R$ من المحور ($I = MR^2$)، بينما في الأسطوانة المصمتة تتوزع الكتلة من $0$ إلى $R$ ($I = \\frac{1}{2}MR^2$). لذا للأنبوب الأجوف عزم قصور أكبر وبالتالي طاقة حركية دورانية $K_R = \\frac{1}{2}I\\omega^2$ أكبر."
@@ -327,7 +438,7 @@
     },
     {
       "id": "ch10_s6",
-      "order": 6,
+      "order": 7,
       "section": "10.5",
       "skillId": "S10.2",
       "titleAr": "حساب عزم القصور الذاتي للأجسام المتجانسة",
@@ -369,13 +480,13 @@
       },
       "quickChecks": [],
       "linkedQuestionIds": [
-        "final_45-1_q23",
+        "final_36-1_q24",
         "final_40-1_q25"
       ]
     },
     {
       "id": "ch10_s7",
-      "order": 7,
+      "order": 8,
       "section": "10.5",
       "skillId": "S10.2",
       "titleAr": "نظرية المحور الموازي",
@@ -383,7 +494,7 @@
       "pointsAr": [
         "لحساب عزم القصور الذاتي حول محور يوازي المحور المار بمركز الكتلة ويبعد عنه مسافة $D$ نستخدم: $I = I_{\\text{CM}} + MD^2$.",
         "تتيح النظرية الانتقال بسهولة من الجداول القياسية إلى محاور أخرى دون إعادة التكامل.",
-        "عزم القصور الذاتي حول محور لا يمر بمركز الكتلة يكون دائماً **أكبر** من $I_{\\text{CM}}$."
+        "عزم القصور الذاتي حول محور لا يمر بمركز الكتلة يكون دائماً أكبر من $I_{\\text{CM}}$."
       ],
       "terms": [
         {
@@ -416,14 +527,14 @@
     },
     {
       "id": "ch10_s8",
-      "order": 8,
+      "order": 9,
       "section": "10.6",
       "skillId": "S10.3",
       "titleAr": "العزم وذراع العزم",
       "titleEn": "Torque and Moment Arm",
       "pointsAr": [
         "العزم $\\tau$ يقيس قدرة القوة على إحداث دوران حول محور: $\\tau = rF\\sin\\phi = Fd$، حيث $\\phi$ الزاوية بين $\\vec{r}$ و$\\vec{F}$.",
-        "الكمية $d = r\\sin\\phi$ هي **ذراع العزم** (البعد العمودي من محور الدوران إلى خط عمل القوة)، والمركبة العمودية $F\\sin\\phi$ هي وحدها التي تسبب الدوران.",
+        "الكمية $d = r\\sin\\phi$ هي ذراع العزم (البعد العمودي من محور الدوران إلى خط عمل القوة)، والمركبة العمودية $F\\sin\\phi$ هي وحدها التي تسبب الدوران.",
         "وحدة العزم هي $\\text{N}\\cdot\\text{m}$؛ ورغم تشابهها مع وحدة الشغل إلا أن العزم والشغل مفهومان مختلفان تماماً."
       ],
       "terms": [
@@ -463,11 +574,17 @@
           "inCoordinatorSlides": true,
           "stem": "If you are trying to loosen a stubborn screw from a piece of wood with a screwdriver and fail, should you find a screwdriver for which the handle is:",
           "options": [
-            { "key": "A", "text": "longer" },
-            { "key": "B", "text": "fatter" }
+            {
+              "key": "A",
+              "text": "longer"
+            },
+            {
+              "key": "B",
+              "text": "fatter"
+            }
           ],
           "correctOption": "B",
-          "explanationAr": "في المفك يكون محور الدوران على طول الساق، لذا فإن **سمك المقبض (fatter)** هو الذي يزيد نصف القطر (ذراع العزم $d$) ويرفع العزم $\\tau = Fd$ لنفس قوة اليد."
+          "explanationAr": "في المفك يكون محور الدوران على طول الساق، لذا فإن سمك المقبض (fatter) هو الذي يزيد نصف القطر (ذراع العزم $d$) ويرفع العزم $\\tau = Fd$ لنفس قوة اليد."
         },
         {
           "id": "qq_10_9",
@@ -475,11 +592,17 @@
           "inCoordinatorSlides": true,
           "stem": "If you are trying to loosen a stubborn bolt from a piece of metal with a wrench and fail, should you find a wrench for which the handle is:",
           "options": [
-            { "key": "A", "text": "longer" },
-            { "key": "B", "text": "fatter" }
+            {
+              "key": "A",
+              "text": "longer"
+            },
+            {
+              "key": "B",
+              "text": "fatter"
+            }
           ],
           "correctOption": "A",
-          "explanationAr": "في المفتاح (wrench) تُطبق القوة عمودياً على طول المقبض، لذا فإن **طول المقبض (longer)** هو الذي يزيد ذراع العزم $d$ ويضاعف العزم $\\tau = Fd$."
+          "explanationAr": "في المفتاح (wrench) تُطبق القوة عمودياً على طول المقبض، لذا فإن طول المقبض (longer) هو الذي يزيد ذراع العزم $d$ ويضاعف العزم $\\tau = Fd$."
         }
       ],
       "linkedQuestionIds": [
@@ -489,13 +612,13 @@
     },
     {
       "id": "ch10_s9",
-      "order": 9,
+      "order": 10,
       "section": "10.6",
       "skillId": "S10.3",
       "titleAr": "صافي العزم وقاعدة الإشارة",
       "titleEn": "Net Torque and Sign Convention",
       "pointsAr": [
-        "عندما تؤثر عدة قوى على جسم قابل للدوران، يُعد العزم **موجباً** إذا مال إلى تدوير الجسم **عكس عقارب الساعة** (CCW) و**سالباً** إذا مال إلى تدويره **مع عقارب الساعة** (CW).",
+        "عندما تؤثر عدة قوى على جسم قابل للدوران، يُعد العزم موجباً إذا مال إلى تدوير الجسم عكس عقارب الساعة (CCW) وسالباً إذا مال إلى تدويره مع عقارب الساعة (CW).",
         "صافي العزم هو المجموع الجبري لجميع العزوم حول نفس المحور: $\\sum\\tau = \\tau_1 + \\tau_2 + \\dots = F_1 d_1 - F_2 d_2$.",
         "أي قوة يمر خط عملها بمحور الدوران ($d = 0$) لا تُنتج أي عزم حول ذلك المحور."
       ],
@@ -525,7 +648,7 @@
     },
     {
       "id": "ch10_s10",
-      "order": 10,
+      "order": 11,
       "section": "10.7",
       "skillId": "S10.4",
       "titleAr": "قانون نيوتن الثاني للدوران",
@@ -559,15 +682,33 @@
           "inCoordinatorSlides": false,
           "stem": "You turn off your electric drill and find that the time interval for the rotating bit to come to rest due to frictional torque in the drill is $\\Delta t$. You replace the bit with a larger one that results in a doubling of the moment of inertia of the entire rotating mechanism. When this larger bit is rotated at the same angular speed as the first and the drill is turned off, the frictional torque remains the same. The time for this second bit to come to rest is:",
           "options": [
-            { "key": "A", "text": "$4\\Delta t$" },
-            { "key": "B", "text": "$2\\Delta t$" },
-            { "key": "C", "text": "$\\Delta t$" },
-            { "key": "D", "text": "$0.5\\Delta t$" },
-            { "key": "E", "text": "$0.25\\Delta t$" },
-            { "key": "F", "text": "impossible to determine" }
+            {
+              "key": "A",
+              "text": "$4\\Delta t$"
+            },
+            {
+              "key": "B",
+              "text": "$2\\Delta t$"
+            },
+            {
+              "key": "C",
+              "text": "$\\Delta t$"
+            },
+            {
+              "key": "D",
+              "text": "$0.5\\Delta t$"
+            },
+            {
+              "key": "E",
+              "text": "$0.25\\Delta t$"
+            },
+            {
+              "key": "F",
+              "text": "impossible to determine"
+            }
           ],
           "correctOption": "B",
-          "explanationAr": "بما أن $\\alpha = \\tau/I$ وثبات عزم الاحتكاك $\\tau$، فإن مضاعفة $I$ تجعل التسارع الزاوي **النصف** ($\\alpha/2$). ومن $\\omega_f = 0 = \\omega_i - |\\alpha|\\Delta t$ يحتاج التوقف من نفس السرعة الابتدائية إلى **ضعف الزمن** ($2\\Delta t$)."
+          "explanationAr": "بما أن $\\alpha = \\tau/I$ وثبات عزم الاحتكاك $\\tau$، فإن مضاعفة $I$ تجعل التسارع الزاوي النصف ($\\alpha/2$). ومن $\\omega_f = 0 = \\omega_i - |\\alpha|\\Delta t$ يحتاج التوقف من نفس السرعة الابتدائية إلى ضعف الزمن ($2\\Delta t$)."
         }
       ],
       "linkedQuestionIds": [
@@ -577,7 +718,7 @@
     },
     {
       "id": "ch10_s11",
-      "order": 11,
+      "order": 12,
       "section": "10.8",
       "skillId": "S10.4",
       "titleAr": "الشغل والقدرة والطاقة في الحركة الدورانية",
@@ -619,12 +760,30 @@
           "stem": "A rod is attached to the shaft of a motor at the center of the rod so that the rod is perpendicular to the shaft, as in Figure 10.23a. The motor is turned on and performs work $W$ on the rod, accelerating it to an angular speed $\\omega$. The system is brought to rest, and the rod is attached to the shaft of the motor at one end of the rod as in Figure 10.23b. The motor is turned on and performs work $W$ on the rod. The angular speed of the rod in the second situation is:",
           "figure": "/figures/lessons/ch10/qq_10_11.webp",
           "options": [
-            { "key": "A", "text": "$4\\omega$" },
-            { "key": "B", "text": "$2\\omega$" },
-            { "key": "C", "text": "$\\omega$" },
-            { "key": "D", "text": "$0.5\\omega$" },
-            { "key": "E", "text": "$0.25\\omega$" },
-            { "key": "F", "text": "impossible to determine" }
+            {
+              "key": "A",
+              "text": "$4\\omega$"
+            },
+            {
+              "key": "B",
+              "text": "$2\\omega$"
+            },
+            {
+              "key": "C",
+              "text": "$\\omega$"
+            },
+            {
+              "key": "D",
+              "text": "$0.5\\omega$"
+            },
+            {
+              "key": "E",
+              "text": "$0.25\\omega$"
+            },
+            {
+              "key": "F",
+              "text": "impossible to determine"
+            }
           ],
           "correctOption": "D",
           "explanationAr": "عند تثبيت القضيب عند طرفه يصبح عزم قصوره الذاتي $I_b = \\frac{1}{3}ML^2 = 4\\left(\\frac{1}{12}ML^2\\right) = 4I_a$. وبما أن نفس الشغل $W = \\frac{1}{2}I\\omega^2$ يُبذل في الحالتين، فإن $\\omega_b = \\omega/\\sqrt{4} = 0.5\\omega$."
